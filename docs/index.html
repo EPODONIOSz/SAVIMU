@@ -185,11 +185,11 @@ html[dir="ltr"] .prow:hover{transform:translateX(3px)}
 .connect-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
 .top-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 22px}
 .top-card{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--card);padding:16px}
-.top-card::after{content:"";position:absolute;inset-inline-end:-18px;top:-18px;width:44px;height:44px;background:var(--acid-dim);transform:rotate(45deg)}
+.top-card::after{content:"";position:absolute;inset-inline-end:-18px;top:-18px;width:44px;height:44px;background:var(--acid-dim);transform:rotate(45deg);z-index:0}
 .top-card .rank{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:var(--acid)}
 .top-card .srv{font-family:var(--mono);font-size:.7rem;color:var(--txt);direction:ltr;text-align:left;margin:8px 0 10px;word-break:break-all}
 .top-card .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
-.top-card .acts{display:flex;gap:8px;margin-top:12px}
+.top-card .acts{display:flex;gap:8px;margin-top:12px;position:relative;z-index:1}
 .tabs{display:flex;gap:8px;margin:16px 0 12px}
 .tab{cursor:pointer;font-family:var(--fa);font-size:.76rem;font-weight:700;color:var(--txt-70);background:transparent;border:1px solid var(--line-hi);padding:8px 16px;transition:all .2s}
 .tab:hover{border-color:var(--acid);color:var(--acid)}
@@ -713,7 +713,7 @@ document.querySelectorAll(".chip").forEach(ch => ch.addEventListener("click", ()
   document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "false"));
   ch.setAttribute("aria-pressed", "true"); FILTER = ch.dataset.filter; render();
 }));
-q.addEventListener("input", render);
+q.addEventListener("input", () => { if (LINKS.length) render(); });
 document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => {
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", "false"));
   tab.setAttribute("aria-selected", "true"); renderGuide();
