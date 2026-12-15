@@ -8,7 +8,7 @@
 
 **SAVIMU — Telegram MTProto Proxy Collector.** Auto-scan, alive-check and publish, with a GitHub Page, a Telegram bot and a Mini App.
 
-![status](https://img.shields.io/badge/status-live%20pipeline-2B7574) ![phase](https://img.shields.io/badge/phase-3%2F5%20pipeline-2B7574) ![platform](https://img.shields.io/badge/run-GitHub%20Actions%20%2B%20Pages%20%2B%20Workers-0E2931)
+![status](https://img.shields.io/badge/status-live%20site%20%2B%20pipeline-2B7574) ![phase](https://img.shields.io/badge/phase-4%2F5%20site-2B7574) ![platform](https://img.shields.io/badge/run-GitHub%20Actions%20%2B%20Pages%20%2B%20Workers-0E2931)
 
 ---
 
@@ -17,7 +17,7 @@
 - [x] **فاز ۱ — برند کیت:** لوگو، پالت رنگی، توکن‌های طراحی، بنرها و فاوآیکون‌ها → [`brand/`](brand/) و [`brand/BRAND.md`](brand/BRAND.md)
 - [x] **فاز ۲ — ریسِرچ منابع:** منابع جمع‌آوری، فرمت لینک/سکرت‌ها و موتور اعتبارسنجی → چکیدهٔ کامل در [`docs/PIPELINE.md`](docs/PIPELINE.md)
 - [x] **فاز ۳ — پایپ‌لاین:** Collector → Normalizer → Validator (دست‌دادن واقعی MTProto) → Publisher روی شاخهٔ `data`، اجرای هر ۳۰ دقیقه → [`docs/PIPELINE.md`](docs/PIPELINE.md)
-- [ ] **فاز ۴ — صفحهٔ گیت‌هاب:** لیست پروکسی‌های زنده با فیلتر و کپی سریع (`/docs`)
+- [x] **فاز ۴ — صفحهٔ گیت‌هاب:** لیست زنده با فیلتر لایه/نوع، جستجو، کپی و اتصال یک‌کلیکی → **https://epodoniosz.github.io/SAVIMU/**
 - [ ] **فاز ۵ — ربات + مینی‌اپ:** ربات تلگرام و مینی‌اپ روی Cloudflare Workers (KV) با پنل ادمین
 
 ## معماری هدف (مشابه خط تولید Ariston)
@@ -38,7 +38,7 @@
 | `sources.json` | پیکربندی منابع جمع‌آوری (کانال‌ها، ریپوها، APIها) |
 | `scripts/` | پایپ‌لاین: collector، normalize، validate، score، publish |
 | `.github/workflows/pipeline.yml` | گردش‌کار Actions — cron هر ۳۰ دقیقه + اجرای دستی |
-| `docs/` | [`PIPELINE.md`](docs/PIPELINE.md) سند پایپ‌لاین + صفحهٔ گیت‌هاب (فاز ۴) |
+| `docs/` | [`PIPELINE.md`](docs/PIPELINE.md) سند پایپ‌لاین + [سایت زنده](https://epodoniosz.github.io/SAVIMU/) (فاز ۴) |
 | `bot/` | Worker ربات و مینی‌اپ (فاز ۵) |
 | شاخهٔ `data` | خروجی‌های خودکار پایپ‌لاین (links، tiers، stats، heartbeat) |
 
