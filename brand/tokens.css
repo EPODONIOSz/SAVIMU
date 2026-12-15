@@ -1,0 +1,29 @@
+/* SAVIMU design tokens v1.0 — generated brand kit */
+:root {
+  /* Core palette */
+  --savi-ink: #0E2931;
+  --savi-teal-900: #12484C;
+  --savi-teal-500: #2B7574;
+  --savi-crimson: #861211;
+  --savi-mist: #E2E2E0;
+
+  /* Brand gradient (logo) */
+  --savi-brand-from: #7F0F49;
+  --savi-brand-to: #2A0857;
+  --savi-wordmark: #380858;
+
+  /* Semantic */
+  --savi-bg: var(--savi-ink);
+  --savi-surface: var(--savi-teal-900);
+  --savi-text: var(--savi-mist);
+  --savi-text-dim: rgba(226, 226, 224, 0.65);
+  --savi-accent: var(--savi-teal-500);
+  --savi-danger: var(--savi-crimson);
+  --savi-warning: var(--savi-brand-from);
+  --savi-gradient: linear-gradient(135deg, var(--savi-brand-from), var(--savi-brand-to));
+
+  /* Status */
+  --savi-status-alive: var(--savi-teal-500);
+  --savi-status-dead: var(--savi-crimson);
+  --savi-status-checking: var(--savi-brand-from);
+}
