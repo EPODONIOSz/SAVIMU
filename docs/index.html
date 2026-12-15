@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SAVIMU_ — پورت زندهٔ MTProto</title>
-<meta name="description" content="پروکسی‌های زندهٔ MTProto تلگرام — جمع‌آوری از منابع عمومی، تأیید با هندشیک واقعی، اسکن هر ۳۰ دقیقه. رابط سایبر-بروتالیسم.">
-<meta property="og:title" content="SAVIMU_ — پورت زندهٔ MTProto">
+<title>SAVIMU — رادار پروکسی‌های MTProto تلگرام</title>
+<meta name="description" content="رادار زندهٔ پروکسی‌های MTProto تلگرام — جمع‌آوری از منابع عمومی، تأیید با هندشیک واقعی، اسکن هر ۳۰ دقیقه.">
+<meta property="og:title" content="SAVIMU — رادار پروکسی‌های MTProto تلگرام">
 <meta property="og:image" content="assets/banners/og-image.png">
-<meta name="theme-color" content="#050807">
+<meta name="theme-color" content="#F6F1E5">
 <link rel="icon" href="assets/favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -16,12 +16,14 @@
 <link rel="preload" href="assets/fonts/jetbrains-mono.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 :root{
-  --bg:#050807; --card:#0a0d0b; --card-hi:#0e120f;
-  --line:#1f2a24; --line-hi:#2c3a32;
-  --txt:#e6eee8; --txt-70:rgba(230,238,232,.7); --txt-45:rgba(230,238,232,.45); --txt-25:rgba(230,238,232,.25);
-  --acid:#C6F52D; --acid-dim:rgba(198,245,45,.14);
-  --vio:#8B5CF6; --vio-dim:rgba(139,92,246,.16);
-  --cyan:#37E5C8;
+  --bg:#F6F1E5; --bg-hi:#FFFBF2; --card:#FFFFFF; --card-alt:#F0E8D5;
+  --line:#D8CDB4; --line-hi:#C2B48F;
+  --text:#1E2420; --muted:rgba(30,36,32,.62); --faint:rgba(30,36,32,.4);
+  --accent:#0B5E37; --accent-soft:rgba(11,94,55,.09);
+  --signal:#D8480B; --amber:#B98A00; --sky:#2B6CB0;
+  --ok:#0B5E37; --warn:#B45309; --bad:#B02E0A;
+  --r-lg:26px; --r-sm:10px;
+  --sh1:0 2px 10px rgba(30,36,32,.07); --sh2:0 18px 44px -18px rgba(30,36,32,.28);
   --ease:cubic-bezier(.22,.61,.2,1);
   --fa:"Vazirmatn",system-ui,sans-serif;
   --en:"Montserrat","Vazirmatn",sans-serif;
@@ -32,198 +34,173 @@
 @font-face{font-family:"JetBrains Mono";src:url("assets/fonts/jetbrains-mono.ttf") format("truetype");font-weight:100 800;font-display:swap}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--fa);color:var(--txt);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.9}
-::selection{background:var(--acid);color:#0a0d0b}
-:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
-.skip-link{position:absolute;inset-inline-start:12px;top:-48px;z-index:60;background:var(--acid);color:#0a0d0b;padding:8px 16px;transition:top .2s;font-weight:700}
-.skip-link:focus{top:12px}
-.progress{position:fixed;top:0;inset-inline:0;height:3px;z-index:50}
-.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vio),var(--acid))}
-/* CRT scanlines + vignette */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
-body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:radial-gradient(120% 100% at 50% 0%,rgba(139,92,246,.08),transparent 55%),radial-gradient(80% 60% at 80% 100%,rgba(198,245,45,.05),transparent 60%),var(--bg)}
+body{margin:0;font-family:var(--fa);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:2}
+::selection{background:var(--accent);color:var(--bg-hi)}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:6px}
+.skip-link{position:absolute;inset-inline-start:14px;top:-60px;z-index:60;background:var(--text);color:var(--bg-hi);padding:10px 18px;border-radius:var(--r-sm);transition:top .2s;font-weight:700}
+.skip-link:focus{top:14px}
+/* dotted-paper background, like a field journal */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(30,36,32,.09) 1px,transparent 1px);
+  background-size:26px 26px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.15))}
 
-[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
-[data-reveal="scale"]{transform:scale(.95)}
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
 .is-in[data-reveal],.is-in [data-reveal]{opacity:1;transform:none}
 
-.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-.sec-label{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;color:var(--txt-45);margin:0 0 26px}
-.sec-label b{color:var(--acid);font-weight:600}
-.sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
-
-/* corner brackets card (the signature brutalist frame) */
-.card{position:relative;background:var(--card);border:1px solid var(--line);padding:clamp(18px,3vw,30px)}
-.card::before,.card::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none}
-.card::before{top:-1px;inset-inline-start:-1px;border-top:2px solid var(--acid);border-inline-start:2px solid var(--acid)}
-.card::after{bottom:-1px;inset-inline-end:-1px;border-bottom:2px solid var(--vio);border-inline-end:2px solid var(--vio)}
-.hatch{height:10px;background:repeating-linear-gradient(-45deg,var(--acid) 0 12px,#0a0d0b 12px 24px)}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;font-family:var(--fa);font-size:.8rem;font-weight:700;
-  padding:13px 24px;border:1px solid var(--txt-25);color:var(--txt);background:transparent;transition:all .2s;letter-spacing:.02em}
-.btn:hover{border-color:var(--acid);color:var(--acid);box-shadow:4px 4px 0 var(--acid-dim)}
-.btn.solid{background:var(--acid);border-color:var(--acid);color:#0a0d0b}
-.btn.solid:hover{box-shadow:4px 4px 0 var(--vio);transform:translate(-2px,-2px)}
-.btn .arw{font-family:var(--mono)}
-/* terminal tag */
-.tag{display:inline-block;font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;color:var(--acid);background:var(--acid-dim);border:1px solid rgba(198,245,45,.3);padding:4px 10px}
-.tag.v{color:var(--vio);background:var(--vio-dim);border-color:rgba(139,92,246,.4)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 
 /* ============ header ============ */
-header.top{position:sticky;top:0;z-index:40;background:rgba(5,8,7,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top-row{display:flex;align-items:center;gap:18px;padding:12px clamp(16px,4vw,40px);max-width:1200px;margin:0 auto}
-.top-row .logo-link{display:flex;align-items:center}
-.top-row .brandmark{height:34px;width:auto}
-.top-row nav{display:flex;gap:clamp(12px,2.6vw,30px);font-family:var(--mono);font-size:.7rem;letter-spacing:.16em}
-.top-row nav a{color:var(--txt-45);text-decoration:none;transition:color .2s}
-.top-row nav a:hover{color:var(--acid)}
-.top-row nav a b{color:var(--acid);font-weight:400;margin-inline-end:4px}
-.clock{font-family:var(--mono);font-size:.62rem;line-height:1.7;color:var(--txt-45);text-align:center;direction:ltr;min-width:74px}
-.clock b{color:var(--txt);font-weight:500}
-.cta-mini{margin-inline-start:auto}
-@media (max-width:900px){ .top-row .clock,.top-row nav a:not(:last-child),.cta-mini{display:none} }
-
-/* lang switcher */
-.lang{position:relative}
-.lang-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:var(--txt);
-  background:transparent;border:1px solid var(--txt-25);padding:9px 14px;transition:all .2s}
-.lang-btn:hover{border-color:var(--acid);color:var(--acid)}
+header.top{position:sticky;top:0;z-index:40;background:rgba(246,241,229,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;gap:16px;padding:12px clamp(16px,4vw,40px);max-width:1180px;margin:0 auto;row-gap:10px;flex-wrap:wrap}
+.top-row .brandmark{height:36px;width:auto}
+@media (max-width:560px){ .lang-btn{padding:9px 11px} .lang-btn .caret{display:none} }
+.pillnav{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--sh1)}
+.pillnav a{text-decoration:none;color:var(--muted);font-size:.78rem;font-weight:600;padding:7px 18px;border-radius:999px;transition:all .2s}
+.pillnav a:hover{color:var(--accent);background:var(--accent-soft)}
+.pillnav a.hot{background:var(--accent);color:var(--bg-hi)}
+.pillnav a.hot:hover{filter:brightness(1.1)}
+.lang{position:relative;margin-inline-start:auto}
+.lang-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;color:var(--text);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 15px;box-shadow:var(--sh1);transition:border-color .2s}
+.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
 .lang-btn .caret{transition:transform .25s}
 .lang.open .lang-btn .caret{transform:rotate(180deg)}
-.lang-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;min-width:180px;z-index:55;margin:0;padding:6px;list-style:none;
-  background:var(--card-hi);border:1px solid var(--line-hi);box-shadow:8px 8px 0 rgba(0,0,0,.5);
-  display:none;opacity:0;transform:translateY(-6px)}
-.lang.open .lang-menu{display:block;opacity:1;transform:none}
-.lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;cursor:pointer;text-align:start;background:transparent;border:0;padding:9px 12px;font-family:var(--fa);font-size:.8rem;color:var(--txt-70);transition:all .15s}
-.lang-menu button:hover{background:var(--acid-dim);color:var(--acid)}
-.lang-menu button[aria-current="true"]{color:var(--acid);background:var(--acid-dim)}
-.lang-menu .code{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;color:var(--txt-25)}
+.lang-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:190px;z-index:55;margin:0;padding:8px;list-style:none;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh2);display:none}
+.lang.open .lang-menu{display:block}
+.lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;cursor:pointer;text-align:start;background:transparent;border:0;border-radius:12px;padding:9px 13px;font-family:var(--fa);font-size:.8rem;color:var(--muted);transition:all .15s}
+.lang-menu button:hover{background:var(--accent-soft);color:var(--accent)}
+.lang-menu button[aria-current="true"]{color:var(--accent);background:var(--accent-soft);font-weight:700}
+.lang-menu .code{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;color:var(--faint)}
+@media (max-width:900px){ .pillnav{display:none} }
 
-/* ============ hero ============ */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;border:1px solid var(--line);margin-top:26px;min-height:520px}
-.hero-l{padding:clamp(24px,4vw,54px);display:flex;flex-direction:column;justify-content:center;position:relative}
-.hero-l h1{margin:18px 0 0;font-family:var(--en);font-weight:900;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.02;letter-spacing:-.01em;color:var(--txt)}
-.hero-l h1 .u{color:var(--acid)}
-.hero-tag{font-family:var(--mono);font-size:clamp(.75rem,1.6vw,.95rem);letter-spacing:.06em;color:var(--acid);margin:20px 0 0}
-.hero-p{color:var(--txt-70);font-weight:300;font-size:clamp(.85rem,1.7vw,.95rem);max-width:30rem;margin:14px 0 0}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-.hero-r{position:relative;border-inline-start:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:320px}
-.hero-r img.glow{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;filter:saturate(1.15)}
-.hero-r .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 5px);pointer-events:none}
-.hero-r .coord{position:absolute;inset-inline-start:18px;bottom:18px;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;color:var(--acid);background:rgba(5,8,7,.8);border:1px solid rgba(198,245,45,.35);padding:8px 12px;direction:ltr;text-align:left}
-.hero-r .render{position:absolute;inset-inline-start:18px;top:16px;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;color:var(--txt-45);direction:ltr}
-@media (max-width:900px){ .hero{grid-template-columns:1fr} .hero-r{border-inline-start:0;border-top:1px solid var(--line)} }
+/* ============ hero — split map & controls ============ */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(34px,6vh,72px) 0 clamp(30px,5vh,56px)}
+.hero-l .kicker{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid rgba(11,94,55,.2);border-radius:999px;padding:7px 16px;margin:0}
+.hero-l .kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--signal);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero-l h1{margin:22px 0 0;font-weight:900;font-size:clamp(2rem,5.6vw,4.1rem);line-height:1.25;letter-spacing:-.01em}
+.hero-l h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
+.hero-l h1 em::after{content:"";position:absolute;inset-inline:0;bottom:6%;height:12px;background:rgba(216,72,11,.22);z-index:-1;border-radius:4px}
+.hero-l .lede{color:var(--muted);font-weight:300;font-size:clamp(.9rem,1.8vw,1.02rem);max-width:32rem;margin:18px 0 0}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;font-family:var(--fa);font-size:.85rem;font-weight:700;
+  padding:14px 28px;border-radius:999px;border:1.5px solid var(--text);color:var(--text);background:var(--card);box-shadow:var(--sh1);transition:all .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg-hi)}
+.btn.primary:hover{box-shadow:0 14px 30px -12px rgba(11,94,55,.55)}
+.hero-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;color:var(--faint);font-size:.72rem}
+.hero-meta b{display:block;color:var(--text);font-family:var(--mono);font-size:1rem;font-weight:700}
+/* radar card */
+.radar-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh2);padding:clamp(20px,3vw,32px);overflow:hidden}
+.radar{position:relative;aspect-ratio:1;max-width:420px;margin:0 auto}
+.radar svg{width:100%;height:100%;display:block}
+.radar .blip{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(11,94,55,.15);transform:translate(-50%,-50%);animation:blip 2.6s var(--ease) infinite}
+.radar .blip.b2{background:var(--signal);animation-delay:.4s}
+.radar .blip.b3{background:var(--amber);animation-delay:.9s;animation-duration:3.4s}
+.radar .blip.b4{background:var(--sky);animation-delay:1.3s}
+@keyframes blip{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}60%{opacity:.8}100%{opacity:0;transform:translate(-50%,-50%) scale(.6)}}
+.radar-card .radar-cap{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--faint);direction:ltr;flex-wrap:wrap}
+.radar-card .radar-cap b{color:var(--accent)}
+@media (max-width:900px){ .hero{grid-template-columns:1fr} }
 
-/* ============ principles strip ============ */
-.principles{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-top:0}
-.pr{padding:clamp(16px,2.6vw,26px);border-inline-end:1px solid var(--line);position:relative}
-.pr:last-child{border-inline-end:0}
-.pr .glyph{font-family:var(--mono);color:var(--acid);font-size:1rem;display:block;margin-bottom:10px}
-.pr h3{margin:0 0 6px;font-size:.82rem;font-weight:700;letter-spacing:.02em}
-.pr p{margin:0;font-size:.7rem;font-weight:300;color:var(--txt-45);line-height:2}
-@media (max-width:900px){ .principles{grid-template-columns:1fr 1fr} .pr:nth-child(2n){border-inline-end:0} .pr{border-bottom:1px solid var(--line)} .pr:nth-child(3),.pr:nth-child(4){border-bottom:0} }
-@media (max-width:520px){ .principles{grid-template-columns:1fr} .pr{border-inline-end:0;border-bottom:1px solid var(--line)} .pr:last-child{border-bottom:0} }
+/* ============ stat band ============ */
+.band{background:var(--text);color:var(--bg-hi);border-radius:var(--r-lg);padding:clamp(24px,4vw,44px) clamp(20px,4vw,44px);display:grid;grid-template-columns:repeat(4,1fr);gap:22px;box-shadow:var(--sh2)}
+.band .num{font-family:var(--mono);font-weight:700;font-size:clamp(1.5rem,3.4vw,2.3rem);color:#9CE8B8;font-variant-numeric:tabular-nums}
+.band .lbl{font-size:.7rem;opacity:.75;letter-spacing:.06em}
+@media (max-width:760px){ .band{grid-template-columns:1fr 1fr} }
 
-/* ============ live chapter ============ */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--card)}
-.stat{padding:clamp(14px,2.4vh,22px) 16px;border-inline-end:1px solid var(--line);text-align:center}
-.stat:last-child{border-inline-end:0}
-.stat .big{display:block;font-family:var(--mono);font-weight:700;font-size:clamp(1.2rem,3vw,1.9rem);color:var(--acid);font-variant-numeric:tabular-nums}
-.stat .lbl{font-size:.66rem;color:var(--txt-45);letter-spacing:.08em}
-.live-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:22px 0 14px}
+/* ============ live list ============ */
+.sec{padding:clamp(38px,7vh,84px) 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head h2{margin:0;font-size:clamp(1.4rem,3.4vw,2.2rem);font-weight:800}
+.sec-head .hint{color:var(--faint);font-size:.76rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{font-family:var(--fa);font-size:.72rem;cursor:pointer;color:var(--txt-70);background:transparent;border:1px solid var(--line-hi);padding:8px 15px;transition:all .2s}
-.chip:hover{border-color:var(--acid);color:var(--acid)}
-.chip[aria-pressed="true"]{background:var(--acid);border-color:var(--acid);color:#0a0d0b;font-weight:700}
-.search{position:relative;flex:1;min-width:200px;max-width:330px}
-.search input{width:100%;background:#0a0d0b;border:1px solid var(--line-hi);color:var(--txt);font-family:var(--fa);font-size:.8rem;padding:10px 16px;transition:border-color .2s}
-html[dir="ltr"] .search input{padding:10px 16px 10px 38px}
-.search input::placeholder{color:var(--txt-25)}
-.search input:focus{outline:none;border-color:var(--acid)}
-.search svg{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);width:14px;height:14px;fill:none;stroke:var(--txt-25);stroke-width:2}
-.plist{display:flex;flex-direction:column;gap:10px;min-height:280px}
-.prow{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;background:var(--card-hi);border:1px solid var(--line);border-inline-start:3px solid var(--vio);padding:13px 18px;transition:all .2s}
-.prow:hover{border-color:var(--acid);border-inline-start-color:var(--acid);transform:translateX(-3px)}
-html[dir="ltr"] .prow:hover{transform:translateX(3px)}
-.prow .srv{font-family:var(--mono);font-size:.76rem;color:var(--txt);direction:ltr;text-align:left;word-break:break-all}
-.prow .meta{display:flex;gap:10px;align-items:center;margin-top:5px;flex-wrap:wrap}
-.badge{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;padding:3px 9px;border:1px solid}
-.badge.gold{color:var(--acid);border-color:var(--acid);background:var(--acid-dim)}
-.badge.silver{color:#C9B4FF;border-color:rgba(139,92,246,.9);background:var(--vio-dim)}
-.badge.bronze{color:var(--txt-45);border-color:var(--txt-25)}
-.badge.mode{color:var(--txt-45);border-color:var(--line-hi)}
-.rtt{font-family:var(--mono);font-size:.7rem;color:var(--cyan)}
-.act{font-family:var(--fa);font-size:.72rem;font-weight:700;cursor:pointer;text-decoration:none;border:1px solid var(--txt-25);color:var(--txt);background:transparent;padding:8px 15px;transition:all .2s;white-space:nowrap}
-.act:hover{border-color:var(--acid);color:var(--acid)}
-.act.solid{background:var(--acid);border-color:var(--acid);color:#0a0d0b}
-.act.solid:hover{box-shadow:3px 3px 0 var(--vio-dim)}
-.skel{height:64px;border:1px solid var(--line);background:linear-gradient(100deg,var(--card-hi) 40%,#141a16 50%,var(--card-hi) 60%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.chip{font-family:var(--fa);font-size:.74rem;font-weight:600;cursor:pointer;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:9px 18px;border-radius:999px;box-shadow:var(--sh1);transition:all .2s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg-hi)}
+.search{position:relative;flex:1;min-width:210px;max-width:330px}
+.search input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--text);font-family:var(--fa);font-size:.8rem;padding:11px 38px 11px 18px;box-shadow:var(--sh1);transition:border-color .2s}
+html[dir="ltr"] .search input{padding:11px 18px 11px 38px}
+.search input::placeholder{color:var(--faint)}
+.search input:focus{outline:none;border-color:var(--accent)}
+.search svg{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);width:14px;height:14px;fill:none;stroke:var(--faint);stroke-width:2}
+.plist{display:flex;flex-direction:column;gap:12px;min-height:280px}
+.prow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 20px;box-shadow:var(--sh1);transition:transform .2s,box-shadow .2s,border-color .2s}
+@media (max-width:640px){ .prow{grid-template-columns:1fr} .prow > div:last-child{justify-content:flex-start} }
+.prow:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:var(--line-hi)}
+.prow .srv{font-family:var(--mono);font-size:.76rem;color:var(--text);direction:ltr;text-align:left;word-break:break-all}
+.prow .meta{display:flex;gap:10px;align-items:center;margin-top:6px;row-gap:8px;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;padding:4px 10px;border-radius:999px;border:1px solid}
+.badge.gold{color:#7A4A00;border-color:#E4B95B;background:#FBF0D3}
+.badge.silver{color:#4A5568;border-color:#B9C3CE;background:#EEF2F6}
+.badge.bronze{color:#7C4A21;border-color:#D8A877;background:#F7EBDD}
+.badge.mode{color:var(--muted);border-color:var(--line)}
+.rtt{font-family:var(--mono);font-size:.7rem;color:var(--accent)}
+.act{font-family:var(--fa);font-size:.72rem;font-weight:700;cursor:pointer;text-decoration:none;border:1.5px solid var(--line-hi);color:var(--text);background:var(--card);padding:9px 17px;border-radius:999px;transition:all .2s;white-space:nowrap}
+.act:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.act.solid{background:var(--accent);border-color:var(--accent);color:var(--bg-hi)}
+.act.solid:hover{box-shadow:0 10px 22px -10px rgba(11,94,55,.55)}
+.skel{height:68px;border-radius:18px;background:linear-gradient(100deg,var(--card) 40%,var(--card-alt) 50%,var(--card) 60%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;border:1px solid var(--line)}
 @keyframes shimmer{to{background-position:-200% 0}}
-.state-note{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:280px;color:var(--txt-70);font-size:.86rem;font-weight:300;padding:24px}
+.state-note{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:280px;color:var(--muted);font-size:.88rem;font-weight:300;padding:24px}
 .state-note .dot-pulse{display:flex;gap:8px}
-.state-note .dot-pulse i{width:8px;height:8px;background:var(--acid);animation:pulse 1.1s ease-in-out infinite}
-.state-note .dot-pulse i:nth-child(2){animation-delay:.18s;background:var(--vio)}
+.state-note .dot-pulse i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.1s ease-in-out infinite}
+.state-note .dot-pulse i:nth-child(2){animation-delay:.18s;background:var(--signal)}
 .state-note .dot-pulse i:nth-child(3){animation-delay:.36s}
-@keyframes pulse{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
-.state-ico{width:44px;height:44px;border:1px solid var(--line-hi);display:grid;place-items:center}
-.state-ico svg{width:20px;height:20px;stroke:var(--txt-45);fill:none;stroke-width:1.6}
-.updated{font-family:var(--mono);font-size:.66rem;color:var(--txt-25);margin-top:14px;text-align:center}
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(.75)}50%{opacity:1;transform:scale(1)}}
+.state-ico{width:46px;height:46px;border-radius:14px;background:var(--card-alt);display:grid;place-items:center}
+.state-ico svg{width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:1.6}
+.updated{font-family:var(--mono);font-size:.66rem;color:var(--faint);margin-top:16px;text-align:center}
 
-/* ticker */
-.ticker{border-block:1px solid var(--line);background:#070a08;overflow:hidden;direction:ltr}
-.ticker-track{display:flex;width:max-content;animation:tick 46s linear infinite}
-.ticker:hover .ticker-track{animation-play-state:paused}
-.ticker span{font-family:var(--mono);font-size:.7rem;color:var(--txt-45);padding:9px 20px;white-space:nowrap}
-.ticker span b{color:var(--acid);font-weight:500}
-.ticker span i{color:var(--txt-25);font-style:normal;padding-inline-start:12px;white-space:nowrap}
-@keyframes tick{to{transform:translateX(-50%)}}
+/* ============ connect ============ */
+.connect-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,3vw,30px);box-shadow:var(--sh2)}
+.pick-cards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+.pick-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;border:1px solid var(--line);border-radius:16px;padding:13px 16px;transition:border-color .2s,transform .2s}
+.pick-card:hover{border-color:var(--accent);transform:translateX(-3px)}
+html[dir="ltr"] .pick-card:hover{transform:translateX(3px)}
+@media (max-width:640px){
+  .pick-card{grid-template-columns:1fr;gap:10px}
+  .pick-card .acts{justify-content:flex-start}
+}
+.pick-card .rank{font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;color:var(--accent);background:var(--accent-soft);border-radius:10px;padding:7px 10px;white-space:nowrap}
+.pick-card .srv{font-family:var(--mono);font-size:.72rem;color:var(--text);direction:ltr;text-align:left;word-break:break-all}
+.pick-card .sub{display:flex;gap:8px;align-items:center;margin-top:5px;flex-wrap:wrap}
+.pick-card .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tabs{display:flex;gap:8px;margin:18px 0 12px;flex-wrap:wrap}
+.tab{cursor:pointer;font-family:var(--fa);font-size:.76rem;font-weight:700;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:9px 18px;border-radius:999px;transition:all .2s}
+.tab:hover{border-color:var(--accent);color:var(--accent)}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg-hi)}
+.guide{border:1px solid var(--line);border-radius:18px;background:var(--bg-hi);padding:clamp(16px,2.5vw,24px)}
+.guide ol{margin:0;padding:0;list-style:none;counter-reset:st}
+.guide li{display:flex;gap:13px;padding:12px 0;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted)}
+.guide li:first-child{border-top:0}
+.guide li::before{counter-increment:st;content:counter(st,decimal-leading-zero);font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--accent);padding-top:4px}
+.copyfield{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px dashed var(--line-hi);border-radius:12px;background:var(--card);padding:10px 14px;margin-top:10px}
+.copyfield .k{font-size:.68rem;color:var(--muted);white-space:nowrap}
+.copyfield .v{font-family:var(--mono);font-size:.7rem;color:var(--accent);direction:ltr;text-align:left;word-break:break-all;max-width:58%}
+.copyfield button{cursor:pointer;background:var(--accent-soft);border:1px solid rgba(11,94,55,.3);color:var(--accent);font-family:var(--fa);font-size:.66rem;font-weight:700;padding:6px 13px;border-radius:999px;transition:all .2s;white-space:nowrap}
+.copyfield button:hover{background:var(--accent);color:var(--bg-hi)}
+.mini-note{font-size:.68rem;color:var(--faint);margin-top:16px;line-height:2;text-align:center}
+.howto{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,3vw,30px);box-shadow:var(--sh2)}
+.howto .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.howto .cell{border:1px dashed var(--line-hi);border-radius:16px;padding:16px}
+.howto .cell h4{margin:0 0 8px;font-size:.82rem}
+.howto .cell p{margin:0;font-size:.72rem;color:var(--muted);font-weight:300}
+@media (max-width:900px){ .connect-grid{grid-template-columns:1fr} .howto .grid2{grid-template-columns:1fr} }
 
-/* ============ connect chapter ============ */
-.connect-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
-.top-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 22px}
-.top-card{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--card);padding:16px}
-.top-card::after{content:"";position:absolute;inset-inline-end:-18px;top:-18px;width:44px;height:44px;background:var(--acid-dim);transform:rotate(45deg);z-index:0}
-.top-card .rank{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:var(--acid)}
-.top-card .srv{font-family:var(--mono);font-size:.7rem;color:var(--txt);direction:ltr;text-align:left;margin:8px 0 10px;word-break:break-all}
-.top-card .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
-.top-card .acts{display:flex;gap:8px;margin-top:12px;position:relative;z-index:1}
-.tabs{display:flex;gap:8px;margin:16px 0 12px}
-.tab{cursor:pointer;font-family:var(--fa);font-size:.76rem;font-weight:700;color:var(--txt-70);background:transparent;border:1px solid var(--line-hi);padding:8px 16px;transition:all .2s}
-.tab:hover{border-color:var(--acid);color:var(--acid)}
-.tab[aria-selected="true"]{background:var(--acid);border-color:var(--acid);color:#0a0d0b}
-.guide-panel{border:1px solid var(--line);background:var(--card);padding:clamp(16px,2.5vw,24px)}
-.guide-panel ol{margin:0;padding:0;list-style:none;counter-reset:st}
-.guide-panel li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:.8rem;color:var(--txt-70)}
-.guide-panel li:first-child{border-top:0}
-.guide-panel li::before{counter-increment:st;content:">_" counter(st);font-family:var(--mono);font-size:.66rem;color:var(--acid);padding-top:4px;white-space:nowrap}
-.copyfield{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line-hi);background:#070a08;padding:10px 14px;margin-top:10px}
-.copyfield .k{font-size:.68rem;color:var(--txt-45);white-space:nowrap}
-.copyfield .v{font-family:var(--mono);font-size:.7rem;color:var(--acid);direction:ltr;text-align:left;word-break:break-all;max-width:60%}
-.copyfield button{cursor:pointer;background:transparent;border:1px solid var(--txt-25);color:var(--txt);font-family:var(--fa);font-size:.66rem;padding:5px 12px;transition:all .2s;white-space:nowrap}
-.copyfield button:hover{border-color:var(--acid);color:var(--acid)}
-.mini-note{font-family:var(--mono);font-size:.62rem;color:var(--txt-25);margin-top:14px;line-height:2.2;text-align:center}
-.status-block{border:1px solid var(--line);background:var(--card);padding:20px}
-.status-block .st-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:.68rem;color:var(--txt-70);padding:7px 0;border-top:1px solid var(--line)}
-.status-block .st-row:first-of-type{border-top:0}
-.status-block .st-row b{color:var(--acid);font-weight:500}
-.status-block .bar{flex:1;height:6px;background:#0a0d0b;border:1px solid var(--line-hi);margin:0 12px;direction:ltr}
-.status-block .bar i{display:block;height:100%;background:var(--acid);width:0;transition:width 1.2s var(--ease)}
-@media (max-width:900px){ .connect-grid{grid-template-columns:1fr} .stats{grid-template-columns:1fr 1fr} .stat:nth-child(2n){border-inline-end:0} .stat{border-bottom:1px solid var(--line)} .stat:nth-child(3),.stat:nth-child(4){border-bottom:0} .top-grid{grid-template-columns:1fr} }
-
-/* fin + footer */
-.fin{padding:clamp(50px,9vh,110px) 0;display:flex;flex-direction:column;align-items:center;text-align:center}
-.fin img{height:64px;margin-bottom:24px}
-.fin .sub{color:var(--txt-45);font-weight:300;font-size:.8rem;margin-top:12px}
+/* ============ fin ============ */
+.fin{padding:clamp(48px,9vh,110px) 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.fin img{height:60px;margin-bottom:22px}
+.fin .sub{color:var(--muted);font-weight:300;font-size:.8rem;margin-top:10px}
 footer.site-end{border-top:1px solid var(--line)}
-.end-strip{height:14px;background:repeating-linear-gradient(-45deg,var(--acid) 0 16px,#0a0d0b 16px 32px)}
-.end-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:18px clamp(16px,4vw,40px);font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;color:var(--txt-25)}
-.end-row a{color:var(--txt-45);text-decoration:none}
-.end-row a:hover{color:var(--acid)}
-.access{color:var(--acid)}
-.toast{position:fixed;bottom:26px;inset-inline-start:50%;transform:translate(50%,80px);z-index:70;background:var(--card-hi);border:1px solid var(--acid);color:var(--acid);font-family:var(--mono);font-size:.72rem;padding:12px 22px;opacity:0;pointer-events:none;transition:transform .3s var(--ease),opacity .3s;box-shadow:8px 8px 0 rgba(0,0,0,.5)}
+.end-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto;padding:20px clamp(16px,4vw,40px);font-size:.68rem;color:var(--faint)}
+.end-row a{color:var(--muted);text-decoration:none;font-weight:600}
+.end-row a:hover{color:var(--accent)}
+.toast{position:fixed;bottom:26px;inset-inline-start:50%;transform:translate(50%,80px);z-index:70;background:var(--text);color:var(--bg-hi);font-size:.78rem;font-weight:600;padding:13px 24px;border-radius:999px;opacity:0;pointer-events:none;transition:transform .3s var(--ease),opacity .3s;box-shadow:var(--sh2)}
 .toast.show{opacity:1;transform:translate(50%,0)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -234,19 +211,17 @@ footer.site-end{border-top:1px solid var(--line)}
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="skip">پرش به محتوای اصلی</a>
-<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
 <header class="top">
   <div class="top-row">
-    <a class="logo-link" href="#top" aria-label="SAVIMU">
-      <img class="brandmark" src="assets/logo/lockup-on-dark.png" alt="SAVIMU" width="37" height="34">
+    <a href="#top" style="display:inline-flex" aria-label="SAVIMU">
+      <img class="brandmark" src="assets/logo/lockup-on-dark.png" alt="SAVIMU" style="border-radius:10px;background:#0E2931;padding:4px" width="44" height="40">
     </a>
-    <nav aria-label="ناوبری">
-      <a href="#live"><b>/01</b><span data-i18n="navLive">نمای زنده</span></a>
-      <a href="#connect"><b>/02</b><span data-i18n="navConnect">اتصال</span></a>
-      <a href="https://github.com/EPODONIOSz/SAVIMU" target="_blank" rel="noopener"><b>/03</b>GitHub</a>
+    <nav class="pillnav" aria-label="ناوبری">
+      <a href="#live" data-i18n="navLive">نمای زنده</a>
+      <a href="#connect" data-i18n="navConnect">اتصال</a>
+      <a class="hot" href="#connect" data-i18n="navQuick">اتصال سریع</a>
     </nav>
-    <div class="clock" aria-hidden="true"><b id="clockT">--:--:--</b><br>UTC</div>
     <div class="lang" id="lang">
       <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false">
         <span id="langCur">FA</span>
@@ -254,54 +229,71 @@ footer.site-end{border-top:1px solid var(--line)}
       </button>
       <ul class="lang-menu" id="langMenu" role="listbox" aria-label="زبان"></ul>
     </div>
-    <a class="btn solid cta-mini" href="#connect" data-i18n="topCta">اتصال سریع</a>
   </div>
 </header>
 
 <main id="main" class="wrap">
 
 <!-- ============ hero ============ -->
-<section class="hero" id="top" style="margin-top:26px">
+<section class="hero" id="top">
   <div class="hero-l">
-    <span class="tag" data-reveal data-i18n="heroTag">// سیستم جمع‌آوری زنده</span>
-    <h1 data-reveal style="--d:80ms">MTProto<br><span class="u">LIVE_PORT_</span></h1>
-    <p class="hero-tag" data-reveal style="--d:160ms" data-i18n="heroKicker">آینده حداقلی نیست. سیستماتیک است.</p>
-    <p class="hero-p" data-reveal style="--d:240ms" data-i18n="heroSub">هر پروکسی با هندشیک واقعی تلگرام سنجیده می‌شود و کل فهرست هر ۳۰ دقیقه از نو ساخته می‌شود — بدون سرور، بدون واسطه، بدون ادعای بی‌اثبات.</p>
-    <div class="hero-cta" data-reveal style="--d:320ms">
-      <a class="btn solid" href="#live"><span data-i18n="heroCta">مشاهدهٔ فهرست زنده</span> <span class="arw">↗</span></a>
-      <a class="btn" href="https://github.com/EPODONIOSz/SAVIMU" target="_blank" rel="noopener" data-i18n="heroGit">پایپ‌لاین در گیت‌هاب</a>
+    <p class="kicker" data-reveal><span class="dot" aria-hidden="true"></span><span data-i18n="heroTag">رادار زنده — آخرین اسکن: همین حالا</span></p>
+    <h1 data-reveal style="--d:80ms" data-i18n-html="h1">پروکسی تازه، <em>نه فهرست کهنه</em></h1>
+    <p class="lede" data-reveal style="--d:160ms" data-i18n="lede">SAVIMU هر ۳۰ دقیقه منابع عمومی را می‌روبد، هر نامزد را با یک هندشیک واقعی تلگرام می‌آزماید و فقط زنده‌ها را با رده و تأخیر می‌سازد. شما فقط انتخاب می‌کنید.</p>
+    <div class="hero-cta" data-reveal style="--d:240ms">
+      <a class="btn primary" href="#live" data-i18n="ctaLive">دیدن رادار زنده</a>
+      <a class="btn" href="#connect" data-i18n="ctaHow">اتصال در سه قدم</a>
+    </div>
+    <div class="hero-meta" data-reveal style="--d:320ms">
+      <div><b id="mAlive">—</b><span data-i18n="mAlive">زنده در آخرین اسکن</span></div>
+      <div><b>30min</b><span data-i18n="mCycle">چرخهٔ هر اسکن</span></div>
+      <div><b id="mRtt">—</b><span data-i18n="mRtt">میانهٔ تأخیر</span></div>
     </div>
   </div>
-  <div class="hero-r" data-reveal="scale" style="--d:200ms">
-    <img class="glow" src="assets/banners/og-image.png" alt="">
-    <div class="scan" aria-hidden="true"></div>
-    <span class="render" aria-hidden="true">&gt;RENDERING... <b id="renderPct" style="color:var(--acid)">87%</b></span>
-    <span class="coord" id="coord" aria-hidden="true">X:36.1749 Y:-86.7676 Z:46.6627</span>
+  <div class="radar-card" data-reveal="scale" style="--d:200ms">
+    <div class="radar" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="94" fill="none" stroke="rgba(11,94,55,.14)" stroke-width="1"/>
+        <circle cx="100" cy="100" r="66" fill="none" stroke="rgba(11,94,55,.12)" stroke-width="1" stroke-dasharray="3 5"/>
+        <circle cx="100" cy="100" r="38" fill="none" stroke="rgba(11,94,55,.1)" stroke-width="1" stroke-dasharray="3 5"/>
+        <circle cx="100" cy="100" r="10" fill="none" stroke="rgba(11,94,55,.12)" stroke-width="1"/>
+        <line x1="6" y1="100" x2="194" y2="100" stroke="rgba(11,94,55,.1)" stroke-width="1"/>
+        <line x1="100" y1="6" x2="100" y2="194" stroke="rgba(11,94,55,.1)" stroke-width="1"/>
+        <g id="sweep">
+          <path d="M100,100 L100,6 A94,94 0 0,1 172,28 Z" fill="url(#sweepGrad)"/>
+        </g>
+        <defs>
+          <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="rgba(11,94,55,.32)"/>
+            <stop offset="100%" stop-color="rgba(11,94,55,0)"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="blip" style="left:30%;top:34%"></span>
+      <span class="blip b2" style="left:66%;top:28%"></span>
+      <span class="blip b3" style="left:58%;top:66%"></span>
+      <span class="blip b4" style="left:26%;top:62%"></span>
+    </div>
+    <p class="radar-cap"><b>SAVIMU · RADAR</b><span id="radarClock">--:--:-- UTC</span></p>
   </div>
 </section>
 
-<!-- ============ principles ============ -->
-<div class="principles" style="margin-top:0" id="principles">
-  <div class="pr" data-reveal style="--d:0ms"><span class="glyph">[+]</span><h3 data-i18n="p1t">تابع بر فرم</h3><p data-i18n="p1b">هندشیک واقعی یا حذف؛ هیچ چیز نمایشی نیست.</p></div>
-  <div class="pr" data-reveal style="--d:100ms"><span class="glyph">{}</span><h3 data-i18n="p2t">سیستم، نه شانس</h3><p data-i18n="p2b">جمع‌آوری، پاک‌سازی و امتیازدهی همه خودکار است.</p></div>
-  <div class="pr" data-reveal style="--d:200ms"><span class="glyph">&lt;/&gt;</span><h3 data-i18n="p3t">شفافیت کامل</h3><p data-i18n="p3b">خروجی خام خط لوله در شاخهٔ data عمومی است.</p></div>
-  <div class="pr" data-reveal style="--d:300ms"><span class="glyph">+/+</span><h3 data-i18n="p4t">تازگی هر ۳۰ دقیقه</h3><p data-i18n="p4b">اسکن پیوسته، حافظهٔ کوتاه برای پروکسی‌های مرده.</p></div>
-</div>
+<!-- ============ stat band ============ -->
+<section class="band" data-reveal aria-label="آمار">
+  <div><span class="num" id="bAlive">—</span><span class="lbl" data-i18n="bAlive">پروکسی زنده</span></div>
+  <div><span class="num" id="bRate">—</span><span class="lbl" data-i18n="bRate">نرخ زنده‌بودن</span></div>
+  <div><span class="num" id="bChecked">—</span><span class="lbl" data-i18n="bChecked">بررسی‌شده در این دور</span></div>
+  <div><span class="num" id="bRtt">—</span><span class="lbl" data-i18n="bRtt">میانهٔ تأخیر (ms)</span></div>
+</section>
 
-<div class="ticker" aria-hidden="true" style="margin-top:34px"><div class="ticker-track" id="tickerTrack"></div></div>
-
-<!-- ============ live ============ -->
-<section id="live" style="padding-top:clamp(40px,7vh,80px)" aria-labelledby="liveTitle">
-  <p class="sec-label" data-reveal><b>/01</b> <span data-i18n="liveLbl">نمای زنده</span></p>
-  <div class="card" data-reveal="scale">
-    <h2 class="display" id="liveTitle" style="margin:0 0 20px;font-size:clamp(1.5rem,3.4vw,2.4rem);font-weight:800" data-i18n-html="liveTitle">پروکسی‌های <span style="color:var(--acid)">الان</span> زنده‌اند</h2>
-    <div class="stats">
-      <div class="stat"><span class="big" id="stAlive">—</span><span class="lbl" data-i18n="stAlive">زنده</span></div>
-      <div class="stat"><span class="big" id="stRate">—</span><span class="lbl" data-i18n="stRate">نرخ زنده‌بودن</span></div>
-      <div class="stat"><span class="big" id="stRtt">—</span><span class="lbl" data-i18n="stRtt">میانهٔ تأخیر (ms)</span></div>
-      <div class="stat"><span class="big" id="stChecked">—</span><span class="lbl" data-i18n="stChecked">بررسی‌شده</span></div>
-    </div>
-    <div class="live-bar">
+<!-- ============ live list ============ -->
+<section class="sec" id="live" aria-labelledby="liveTitle">
+  <div class="sec-head" data-reveal>
+    <h2 id="liveTitle" data-i18n="liveTitle">رادارِ زنده</h2>
+    <span class="hint" data-i18n="liveHint">با هر بار بازیابی صفحه، تازه‌ترین اسکن می‌آید</span>
+  </div>
+  <div data-reveal style="--d:100ms">
+    <div class="toolbar">
       <div class="chips" role="group" aria-label="فیلتر">
         <button class="chip" data-filter="all" aria-pressed="true" data-i18n="fAll">همه</button>
         <button class="chip" data-filter="fast" aria-pressed="false" data-i18n="fFast">سریع‌ترین‌ها</button>
@@ -316,19 +308,20 @@ footer.site-end{border-top:1px solid var(--line)}
     <div class="plist" id="plist" aria-live="polite"></div>
     <p class="updated" id="updated"></p>
   </div>
-  <div class="hatch" style="margin-top:26px" aria-hidden="true"></div>
 </section>
 
 <!-- ============ connect ============ -->
-<section id="connect" style="padding-top:clamp(40px,7vh,80px)" aria-labelledby="connectTitle">
-  <p class="sec-label" data-reveal><b>/02</b> <span data-i18n="cLbl">پیشنهاد و اتصال</span></p>
+<section class="sec" id="connect" style="padding-top:0" aria-labelledby="connectTitle">
+  <div class="sec-head" data-reveal>
+    <h2 id="connectTitle" data-i18n="cTitle">انتخاب و اتصال</h2>
+    <span class="hint" data-i18n="cHint">سه پیشنهاد بالای فهرست، همیشه تازه</span>
+  </div>
   <div class="connect-grid">
-    <div class="card" data-reveal="scale">
-      <h2 id="connectTitle" style="margin:0 0 8px;font-size:clamp(1.3rem,3vw,2rem);font-weight:800" data-i18n-html="cTitle">سه <span style="color:var(--acid)">تاپ</span>، سه انتخاب</h2>
-      <p style="color:var(--txt-70);font-weight:300;font-size:.86rem;margin:0 0 20px" data-i18n="cLede">سه پروکسیِ برترِ آخرین اسکن — بر اساس رده و تأخیر. اگر یکی ناپایدار بود، سراغ بعدی بروید.</p>
-      <div class="top-grid" id="topGrid"></div>
-      <div class="guide-panel">
-        <strong style="font-size:.88rem" data-i18n="gTitle">راهنمای اضافه‌کردن دستی</strong>
+    <div class="pick" data-reveal>
+      <span class="kicker" style="display:inline-flex;align-items:center;gap:8px;font-size:.7rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:6px 14px" data-i18n="pPicks">پیشنهاد این دور</span>
+      <div class="pick-cards" id="pickCards"></div>
+      <div class="guide">
+        <strong style="font-size:.88rem" data-i18n="gTitle">اضافه‌کردن دستی</strong>
         <div class="tabs" role="tablist" aria-label="پلتفرم">
           <button class="tab" role="tab" data-tab="android" aria-selected="true" data-i18n="tAndroid">اندروید</button>
           <button class="tab" role="tab" data-tab="ios" aria-selected="false" data-i18n="tIos">آی‌او‌اس</button>
@@ -340,22 +333,21 @@ footer.site-end{border-top:1px solid var(--line)}
       <p class="mini-note" data-i18n="cNote">مقادیر هر اسکن عوض می‌شوند؛ همیشه از همین صفحهٔ زنده کپی کنید. سند خط لوله: docs/PIPELINE.md در ریپو.</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:22px">
-      <div class="card" data-reveal="scale" style="--d:120ms">
-        <span class="tag v" data-i18n="stTitle">// وضعیت سیستم</span>
-        <div class="status-block" style="border:0;padding:14px 0 0">
-          <div class="st-row"><span>CPU_USAGE</span><span class="bar"><i id="barCpu"></i></span><b id="pctCpu">—</b></div>
-          <div class="st-row"><span data-i18n="stProxy">PROXY_ALIVE</span><span class="bar"><i id="barAlive"></i></span><b id="pctAlive">—</b></div>
-          <div class="st-row"><span data-i18n="stUptime">UPTIME</span><b style="margin-inline-start:auto" id="stClock">24/7</b></div>
-          <div class="st-row"><span data-i18n="stNet">NETWORK</span><b style="margin-inline-start:auto" data-i18n="stSec">SECURE_</b></div>
+      <div class="howto" data-reveal style="--d:120ms">
+        <span style="display:inline-flex;align-items:center;gap:8px;font-size:.7rem;font-weight:700;color:#A03308;background:rgba(216,72,11,.1);border-radius:999px;padding:6px 14px" data-i18n="hHow">چرا SAVIMU؟</span>
+        <div class="grid2">
+          <div class="cell"><h4 data-i18n="h1t">هندشیک واقعی</h4><p data-i18n="h1b">چیزی که پاسخ ندهد «زنده» نوشته نمی‌شود؛ امضای تلگرام را باید بدهد.</p></div>
+          <div class="cell"><h4 data-i18n="h2t">ردهٔ شفاف</h4><p data-i18n="h2b">طلا/نقره/برنز از پایداری و تأخیر واقعی می‌آید، نه دست‌کاری دستی.</p></div>
+          <div class="cell"><h4 data-i18n="h3t">خروجی خام عمومی</h4><p data-i18n="h3b">کل داده در شاخهٔ data همین ریپوست؛ بدون سرور واسط.</p></div>
+          <div class="cell"><h4 data-i18n="h4t">چرخهٔ ۳۰ دقیقه</h4><p data-i18n="h4b">اسکن پیوسته یعنی فهرست کهنه در کار نیست.</p></div>
         </div>
-        <p style="font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;color:var(--acid);margin:14px 0 0" data-i18n="stOk">> ALL SYSTEMS OPERATIONAL_</p>
       </div>
-      <div class="card" data-reveal="scale" style="--d:220ms">
-        <span class="tag" data-i18n="srcTitle">// داده از کجا می‌آید</span>
-        <p style="color:var(--txt-70);font-weight:300;font-size:.8rem;margin:12px 0 0" data-i18n="srcBody">هر ۳۰ دقیقه یک گردشکار در گیت‌هاب از کانال‌های عمومی تلگرام و ریپوهای اشتراک جمع می‌کند، تکراری‌ها را حذف می‌کند، با هندشیک واقعی آزمایش می‌کند و رده و تأخیر را ثبت می‌کند. این صفحه خروجی زندهٔ همان خط تولید است.</p>
+      <div class="howto" data-reveal style="--d:220ms">
+        <span style="display:inline-flex;align-items:center;gap:8px;font-size:.7rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:6px 14px" data-i18n="hData">داده از کجا می‌آید</span>
+        <p style="color:var(--muted);font-weight:300;font-size:.8rem;margin:12px 0 0" data-i18n="dBody">هر ۳۰ دقیقه یک گردشکار در گیت‌هاب از کانال‌های عمومی تلگرام و ریپوهای اشتراک جمع می‌کند، تکراری‌ها را حذف می‌کند، با هندشیک واقعی آزمایش می‌کند و رده و تأخیر را ثبت می‌کند. این صفحه خروجی زندهٔ همان خط تولید است.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-          <a class="btn" href="https://raw.githubusercontent.com/EPODONIOSz/SAVIMU/data/links.json" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:.68rem" data-i18n="srcLinks">تازه‌ترین فهرست ↗</a>
-          <a class="btn" href="https://github.com/EPODONIOSz/SAVIMU" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:.68rem" data-i18n="srcPipe">مشاهدهٔ پایپ‌لاین ↗</a>
+          <a class="btn" style="font-size:.72rem;padding:10px 18px" href="https://raw.githubusercontent.com/EPODONIOSz/SAVIMU/data/links.json" target="_blank" rel="noopener" data-i18n="dLinks">تازه‌ترین فهرست ↗</a>
+          <a class="btn" style="font-size:.72rem;padding:10px 18px" href="https://github.com/EPODONIOSz/SAVIMU" target="_blank" rel="noopener" data-i18n="dPipe">پایپ‌لاین در گیت‌هاب ↗</a>
         </div>
       </div>
     </div>
@@ -363,19 +355,17 @@ footer.site-end{border-top:1px solid var(--line)}
 </section>
 
 <section class="fin" aria-labelledby="finTitle">
-  <img src="assets/logo/lockup-on-dark.png" alt="SAVIMU" data-reveal="scale">
-  <h2 id="finTitle" data-reveal style="--d:80ms;margin:0;font-size:clamp(1.4rem,3.6vw,2.4rem);font-weight:800" data-i18n-html="finTitle">ممنون که تا <span style="color:var(--acid)">آخرِ خط</span> آمدید</h2>
+  <img src="assets/logo/lockup-on-dark.png" alt="SAVIMU" style="border-radius:14px;background:#0E2931;padding:6px" data-reveal="scale">
+  <h2 id="finTitle" data-reveal style="--d:80ms;margin:0;font-size:clamp(1.4rem,3.6vw,2.3rem);font-weight:800" data-i18n="finTitle">ممنون که تا آخر رادار آمدید</h2>
   <p class="sub" data-reveal style="--d:160ms" data-i18n="finSub">اسکن بعدی، حداکثر ۳۰ دقیقه دیگر.</p>
-  <div style="margin-top:26px" data-reveal style="--d:240ms"><a class="btn" href="#top"><span data-i18n="finTop">بازگشت به بالا</span> <span class="arw">↑</span></a></div>
+  <div style="margin-top:24px" data-reveal style="--d:240ms"><a class="btn" href="#top" data-i18n="finTop">بازگشت به بالا ↑</a></div>
 </section>
 
 </main>
 
 <footer class="site-end">
-  <div class="end-strip" aria-hidden="true"></div>
   <div class="end-row">
-    <span data-i18n="foot">SAVIMU_ · جمع‌آورندهٔ پروکسی‌های زندهٔ MTProto · گیت‌هاب پیجز</span>
-    <span class="access" aria-hidden="true">&gt; ACCESS GRANTED_</span>
+    <span data-i18n="foot">SAVIMU · رادار پروکسی‌های زندهٔ MTProto تلگرام · گیت‌هاب پیجز</span>
     <a href="https://github.com/EPODONIOSz/SAVIMU" target="_blank" rel="noopener" data-i18n="footCode">کد و کیت برند ↗</a>
   </div>
 </footer>
@@ -386,191 +376,185 @@ footer.site-end{border-top:1px solid var(--line)}
 "use strict";
 /* ================= i18n ================= */
 const I18N = {
-  fa:{dir:"rtl",locale:"fa-IR",native:"فارسی",code:"FA",skip:"پرش به محتوای اصلی",navLive:"نمای زنده",navConnect:"اتصال",topCta:"اتصال سریع",
-    heroTag:"// سیستم جمع‌آوری زنده",heroKicker:"آینده حداقلی نیست. سیستماتیک است.",
-    heroSub:"هر پروکسی با هندشیک واقعی تلگرام سنجیده می‌شود و کل فهرست هر ۳۰ دقیقه از نو ساخته می‌شود — بدون سرور، بدون واسطه، بدون ادعای بی‌اثبات.",
-    heroCta:"مشاهدهٔ فهرست زنده",heroGit:"پایپ‌لاین در گیت‌هاب",
-    p1t:"تابع بر فرم",p1b:"هندشیک واقعی یا حذف؛ هیچ چیز نمایشی نیست.",
-    p2t:"سیستم، نه شانس",p2b:"جمع‌آوری، پاک‌سازی و امتیازدهی همه خودکار است.",
-    p3t:"شفافیت کامل",p3b:"خروجی خام خط لوله در شاخهٔ data عمومی است.",
-    p4t:"تازگی هر ۳۰ دقیقه",p4b:"اسکن پیوسته، حافظهٔ کوتاه برای پروکسی‌های مرده.",
-    liveLbl:"نمای زنده",liveTitle:"پروکسی‌های <span style='color:var(--acid)'>الان</span> زنده‌اند",
+  fa:{dir:"rtl",locale:"fa-IR",native:"فارسی",code:"FA",skip:"پرش به محتوای اصلی",navLive:"نمای زنده",navConnect:"اتصال",navQuick:"اتصال سریع",
+    heroTag:"رادار زنده — آخرین اسکن: همین حالا",h1:"پروکسی تازه، <em>نه فهرست کهنه</em>",
+    lede:"SAVIMU هر ۳۰ دقیقه منابع عمومی را می‌روبد، هر نامزد را با یک هندشیک واقعی تلگرام می‌آزماید و فقط زنده‌ها را با رده و تأخیر می‌سازد. شما فقط انتخاب می‌کنید.",
+    ctaLive:"دیدن رادار زنده",ctaHow:"اتصال در سه قدم",mAlive:"زنده در آخرین اسکن",mCycle:"چرخهٔ هر اسکن",mRtt:"میانهٔ تأخیر",
+    bAlive:"پروکسی زنده",bRate:"نرخ زنده‌بودن",bChecked:"بررسی‌شده در این دور",bRtt:"میانهٔ تأخیر (ms)",
+    liveTitle:"رادارِ زنده",liveHint:"با هر بار بازیابی صفحه، تازه‌ترین اسکن می‌آید",
     stAlive:"زنده",stRate:"نرخ زنده‌بودن",stRtt:"میانهٔ تأخیر (ms)",stChecked:"بررسی‌شده",
     fAll:"همه",fFast:"سریع‌ترین‌ها",fGold:"ردهٔ طلا",fTls:"فیک‌تی‌ال‌اس",qPh:"جست‌وجوی سرور…",
     loading:"در حال واکشی تازه‌ترین اسکن از شاخهٔ data…",errState:"خواندن داده ممکن نشد.",retry:"تلاش دوباره",
     empty:"چیزی مطابق فیلتر یا جست‌وجوی شما پیدا نشد.",
     copy:"کپی",connect:"اتصال",copied:"پیوند پروکسی کپی شد",copyFail:"کپی ممکن نشد",copiedField:"مقدار کپی شد",
     sources:"منبع",moreTxt:"مورد زنده؛ ۳۰ مورد نخبه اینجا دیدید.",updated:"آخرین اسکن:",agoMin:"دقیقه پیش",agoHour:"ساعت پیش",justNow:"همین حالا",
-    cLbl:"پیشنهاد و اتصال",cTitle:"سه <span style='color:var(--acid)'>تاپ</span>، سه انتخاب",
-    cLede:"سه پروکسیِ برترِ آخرین اسکن — بر اساس رده و تأخیر. اگر یکی ناپایدار بود، سراغ بعدی بروید.",
-    top:"انتخاب",gTitle:"راهنمای اضافه‌کردن دستی",tAndroid:"اندروید",tIos:"آی‌او‌اس",tDesk:"دسکتاپ",
+    cTitle:"انتخاب و اتصال",cHint:"سه پیشنهاد بالای فهرست، همیشه تازه",pPicks:"پیشنهاد این دور",
+    gTitle:"اضافه‌کردن دستی",tAndroid:"اندروید",tIos:"آی‌او‌اس",tDesk:"دسکتاپ",
     stepsAndroid:["تلگرام را باز کنید: تنظیمات ← داده و حافظه ← پروکسی.","روی «افزودن پروکسی» بزنید و نوع MTProto را انتخاب کنید.","فیلدهای پایین را کپی و پر کنید، بعد پروکسی را فعال کنید."],
     stepsIos:["تنظیمات ← داده و حافظه ← پروکسی را باز کنید.","پروکسی را روشن و «افزودن پروکسی ← MTProto» را بزنید.","فیلدها را از پایین کپی کنید و ذخیره بزنید."],
     stepsDesk:["تنظیمات ← پیشرفته ← اتصال را باز کنید.","«استفاده از پروکسی» و نوع MTProto را انتخاب کنید.","فیلدها را کپی و پر کنید و دوباره وصل شوید."],
     kServer:"سرور",kPort:"پورت",kSecret:"رمز MTProto",
     cNote:"مقادیر هر اسکن عوض می‌شوند؛ همیشه از همین صفحهٔ زنده کپی کنید. سند خط لوله: docs/PIPELINE.md در ریپو.",
-    stTitle:"// وضعیت سیستم",stProxy:"PROXY_ALIVE",stUptime:"UPTIME",stNet:"NETWORK",stSec:"SECURE_",stOk:"> ALL SYSTEMS OPERATIONAL_",
-    srcTitle:"// داده از کجا می‌آید",
-    srcBody:"هر ۳۰ دقیقه یک گردشکار در گیت‌هاب از کانال‌های عمومی تلگرام و ریپوهای اشتراک جمع می‌کند، تکراری‌ها را حذف می‌کند، با هندشیک واقعی آزمایش می‌کند و رده و تأخیر را ثبت می‌کند. این صفحه خروجی زندهٔ همان خط تولید است.",
-    srcLinks:"تازه‌ترین فهرست ↗",srcPipe:"مشاهدهٔ پایپ‌لاین ↗",
-    finTitle:"ممنون که تا <span style='color:var(--acid)'>آخرِ خط</span> آمدید",finSub:"اسکن بعدی، حداکثر ۳۰ دقیقه دیگر.",finTop:"بازگشت به بالا",
-    foot:"SAVIMU_ · جمع‌آورندهٔ پروکسی‌های زندهٔ MTProto · گیت‌هاب پیجز",footCode:"کد و کیت برند ↗"},
-  en:{dir:"ltr",locale:"en-US",native:"English",code:"EN",skip:"Skip to main content",navLive:"Live view",navConnect:"Connect",topCta:"Quick connect",
-    heroTag:"// LIVE COLLECTION SYSTEM",heroKicker:"The future isn’t minimal. It’s systematic.",
-    heroSub:"Every proxy is measured with a real Telegram handshake and the whole list is rebuilt every 30 minutes — no servers, no middlemen, no unproven claims.",
-    heroCta:"Explore the live list",heroGit:"Pipeline on GitHub",
-    p1t:"Function over form",p1b:"A real handshake or removal; nothing decorative.",
-    p2t:"System, not luck",p2b:"Collection, dedup and scoring are all automatic.",
-    p3t:"Radical transparency",p3b:"Raw pipeline output is public on the data branch.",
-    p4t:"Fresh every 30 min",p4b:"Continuous scans; short memory for dead proxies.",
-    liveLbl:"Live view",liveTitle:"Working proxies, <span style='color:var(--acid)'>right now</span>",
+    hHow:"چرا SAVIMU؟",h1t:"هندشیک واقعی",h1b:"چیزی که پاسخ ندهد «زنده» نوشته نمی‌شود؛ امضای تلگرام را باید بدهد.",
+    h2t:"ردهٔ شفاف",h2b:"طلا/نقره/برنز از پایداری و تأخیر واقعی می‌آید، نه دست‌کاری دستی.",
+    h3t:"خروجی خام عمومی",h3b:"کل داده در شاخهٔ data همین ریپوست؛ بدون سرور واسط.",
+    h4t:"چرخهٔ ۳۰ دقیقه",h4b:"اسکن پیوسته یعنی فهرست کهنه در کار نیست.",
+    hData:"داده از کجا می‌آید",
+    dBody:"هر ۳۰ دقیقه یک گردشکار در گیت‌هاب از کانال‌های عمومی تلگرام و ریپوهای اشتراک جمع می‌کند، تکراری‌ها را حذف می‌کند، با هندشیک واقعی آزمایش می‌کند و رده و تأخیر را ثبت می‌کند. این صفحه خروجی زندهٔ همان خط تولید است.",
+    dLinks:"تازه‌ترین فهرست ↗",dPipe:"پایپ‌لاین در گیت‌هاب ↗",
+    finTitle:"ممنون که تا آخر رادار آمدید",finSub:"اسکن بعدی، حداکثر ۳۰ دقیقه دیگر.",finTop:"بازگشت به بالا ↑",
+    foot:"SAVIMU · رادار پروکسی‌های زندهٔ MTProto تلگرام · گیت‌هاب پیجز",footCode:"کد و کیت برند ↗"},
+  en:{dir:"ltr",locale:"en-US",native:"English",code:"EN",skip:"Skip to main content",navLive:"Live view",navConnect:"Connect",navQuick:"Quick connect",
+    heroTag:"Live radar — last scan: just now",h1:"Fresh proxies, <em>not stale lists</em>",
+    lede:"Every 30 minutes SAVIMU sweeps public sources, tests each candidate with a real Telegram handshake, and ranks only the survivors with tier and latency. You just pick.",
+    ctaLive:"Open the live radar",ctaHow:"Connect in three steps",mAlive:"alive in last scan",mCycle:"per scan cycle",mRtt:"median latency",
+    bAlive:"live proxies",bRate:"alive rate",bChecked:"checked this round",bRtt:"median latency (ms)",
+    liveTitle:"The live radar",liveHint:"every page reload brings the latest scan",
     stAlive:"Alive",stRate:"Alive rate",stRtt:"Median latency (ms)",stChecked:"Checked",
     fAll:"All",fFast:"Fastest",fGold:"Gold tier",fTls:"FakeTLS",qPh:"Search server…",
     loading:"Fetching the latest scan from the data branch…",errState:"Couldn’t read the data.",retry:"Retry",
     empty:"Nothing matches your filter or search.",
     copy:"Copy",connect:"Connect",copied:"Proxy link copied",copyFail:"Copy failed",copiedField:"Value copied",
     sources:"sources",moreTxt:"alive; the top 30 are shown here.",updated:"Last scan:",agoMin:"min ago",agoHour:"h ago",justNow:"just now",
-    cLbl:"Picks & connect",cTitle:"Three <span style='color:var(--acid)'>tops</span>, three picks",
-    cLede:"The three best proxies from the latest scan — by tier and latency. If one drops, take the next.",
-    top:"PICK",gTitle:"Add a proxy manually",tAndroid:"Android",tIos:"iOS",tDesk:"Desktop",
+    cTitle:"Pick & connect",cHint:"three picks on top, always fresh",pPicks:"This round’s picks",
+    gTitle:"Add manually",tAndroid:"Android",tIos:"iOS",tDesk:"Desktop",
     stepsAndroid:["Open Telegram: Settings → Data and Storage → Proxy.","Tap Add proxy and choose MTProto.","Copy the fields below, fill them in and enable."],
     stepsIos:["Open Settings → Data and Storage → Proxy.","Turn the proxy on, tap Add proxy → MTProto.","Copy the fields below and save."],
     stepsDesk:["Open Settings → Advanced → Connection.","Choose Use proxy → MTProto.","Fill in the fields and reconnect."],
     kServer:"Server",kPort:"Port",kSecret:"MTProto secret",
     cNote:"Values change with every scan — always copy from this live page. Pipeline docs: docs/PIPELINE.md in the repo.",
-    stTitle:"// SYSTEM STATUS",stProxy:"PROXY_ALIVE",stUptime:"UPTIME",stNet:"NETWORK",stSec:"SECURE_",stOk:"> ALL SYSTEMS OPERATIONAL_",
-    srcTitle:"// WHERE THE DATA COMES FROM",
-    srcBody:"Every 30 minutes a GitHub workflow sweeps public Telegram channels and proxy-sharing repos, deduplicates, tests each candidate with a real handshake, and records tier and latency. This page is the live output of that pipeline.",
-    srcLinks:"Latest list ↗",srcPipe:"See the pipeline ↗",
-    finTitle:"Thanks for scrolling to <span style='color:var(--acid)'>the end of the wire</span>",finSub:"Next scan in at most 30 minutes.",finTop:"Back to top",
-    foot:"SAVIMU_ · Telegram MTProto live proxy collector · GitHub Pages",footCode:"Code & brand kit ↗"},
-  ru:{dir:"ltr",locale:"ru-RU",native:"Русский",code:"RU",skip:"Перейти к содержанию",navLive:"Живой список",navConnect:"Подключение",topCta:"Быстрое подключение",
-    heroTag:"// СИСТЕМА ЖИВОГО СБОРА",heroKicker:"Будущее не минималистично. Оно системно.",
-    heroSub:"Каждый прокси проходит реальное рукопожатие Telegram, и весь список пересобирается каждые 30 минут — без серверов, посредников и недоказанных заявлений.",
-    heroCta:"Открыть живой список",heroGit:"Конвейер на GitHub",
-    p1t:"Функция важнее формы",p1b:"Реальное рукопожатие или удаление; ничего декоративного.",
-    p2t:"Система, не случай",p2b:"Сбор, дедупликация и оценка — полностью автоматически.",
-    p3t:"Радикальная прозрачность",p3b:"Сырой вывод конвейера открыт в ветке data.",
-    p4t:"Свежесть каждые 30 мин",p4b:"Непрерывные сканы; короткая память для мёртвых.",
-    liveLbl:"Живой список",liveTitle:"Рабочие прокси — <span style='color:var(--acid)'>прямо сейчас</span>",
+    hHow:"Why SAVIMU?",h1t:"A real handshake",h1b:"What doesn’t answer is never marked alive; it must prove the Telegram signature.",
+    h2t:"Transparent tiers",h2b:"Gold/silver/bronze comes from real stability and latency, not manual curation.",
+    h3t:"Raw output, public",h3b:"The whole dataset lives on this repo’s data branch; no middleman servers.",
+    h4t:"A 30-minute cycle",h4b:"Continuous scans mean there is no such thing as a stale list.",
+    hData:"Where the data comes from",
+    dBody:"Every 30 minutes a GitHub workflow sweeps public Telegram channels and proxy-sharing repos, deduplicates, tests each candidate with a real handshake, and records tier and latency. This page is the live output of that pipeline.",
+    dLinks:"Latest list ↗",dPipe:"Pipeline on GitHub ↗",
+    finTitle:"Thanks for riding the radar to the end",finSub:"Next scan in at most 30 minutes.",finTop:"Back to top ↑",
+    foot:"SAVIMU · Telegram MTProto live proxy radar · GitHub Pages",footCode:"Code & brand kit ↗"},
+  ru:{dir:"ltr",locale:"ru-RU",native:"Русский",code:"RU",skip:"Перейти к содержанию",navLive:"Живой радар",navConnect:"Подключение",navQuick:"Быстрое подключение",
+    heroTag:"Живой радар — последний скан: только что",h1:"Свежие прокси, <em>а не устаревшие списки</em>",
+    lede:"Каждые 30 минут SAVIMU обходит открытые источники, проверяет каждый кандидат реальным рукопожатием Telegram и ранжирует выживших по уровню и задержке. Вам остаётся выбрать.",
+    ctaLive:"Открыть живой радар",ctaHow:"Подключение в три шага",mAlive:"живых в последнем скане",mCycle:"цикл скана",mRtt:"медианная задержка",
+    bAlive:"живых прокси",bRate:"доля живых",bChecked:"проверено в этом круге",bRtt:"медианная задержка (мс)",
+    liveTitle:"Живой радар",liveHint:"каждая перезагрузка страницы приносит свежий скан",
     stAlive:"Живых",stRate:"Доля живых",stRtt:"Медианная задержка (мс)",stChecked:"Проверено",
     fAll:"Все",fFast:"Самые быстрые",fGold:"Золотой уровень",fTls:"FakeTLS",qPh:"Поиск сервера…",
     loading:"Загружаем свежий скан из ветки data…",errState:"Не удалось прочитать данные.",retry:"Повторить",
     empty:"Под фильтр или поиск ничего не подошло.",
     copy:"Копировать",connect:"Подключить",copied:"Ссылка на прокси скопирована",copyFail:"Не удалось скопировать",copiedField:"Значение скопировано",
     sources:"источников",moreTxt:"живых; здесь показаны лучшие 30.",updated:"Последний скан:",agoMin:"мин назад",agoHour:"ч назад",justNow:"только что",
-    cLbl:"Выбор и подключение",cTitle:"Три <span style='color:var(--acid)'>лучших</span> — три выбора",
-    cLede:"Три лучших прокси последнего скана — по уровню и задержке. Если один подвёл, берите следующий.",
-    top:"ВЫБОР",gTitle:"Добавить прокси вручную",tAndroid:"Android",tIos:"iOS",tDesk:"Компьютер",
+    cTitle:"Выбор и подключение",cHint:"три лучших сверху, всегда свежие",pPicks:"Выбор этого круга",
+    gTitle:"Добавить вручную",tAndroid:"Android",tIos:"iOS",tDesk:"Компьютер",
     stepsAndroid:["Откройте Telegram: Настройки → Данные и память → Прокси.","Нажмите «Добавить прокси» и выберите MTProto.","Скопируйте поля ниже, заполните и включите."],
     stepsIos:["Откройте Настройки → Данные и память → Прокси.","Включите прокси и нажмите «Добавить прокси → MTProto».","Скопируйте поля ниже и сохраните."],
     stepsDesk:["Откройте Настройки → Продвинутые → Соединение.","Выберите «Использовать прокси → MTProto».","Заполните поля и переподключитесь."],
     kServer:"Сервер",kPort:"Порт",kSecret:"MTProto-секрет",
     cNote:"Значения меняются с каждым сканом — копируйте только с этой живой страницы. Документация: docs/PIPELINE.md в репозитории.",
-    stTitle:"// СОСТОЯНИЕ СИСТЕМЫ",stProxy:"PROXY_ALIVE",stUptime:"UPTIME",stNet:"NETWORK",stSec:"SECURE_",stOk:"> ALL SYSTEMS OPERATIONAL_",
-    srcTitle:"// ОТКУДА ДАННЫЕ",
-    srcBody:"Каждые 30 минут workflow в GitHub собирает прокси из публичных Telegram-каналов и репозиториев, убирает дубли, проверяет каждый реальным рукопожатием и записывает уровень и задержку. Эта страница — живой вывод того конвейера.",
-    srcLinks:"Свежий список ↗",srcPipe:"Посмотреть конвейер ↗",
-    finTitle:"Спасибо, что долистали <span style='color:var(--acid)'>до конца провода</span>",finSub:"Следующий скан — максимум через 30 минут.",finTop:"Наверх",
-    foot:"SAVIMU_ · сборщик живых MTProto-прокси · GitHub Pages",footCode:"Код и брендбук ↗"},
-  tr:{dir:"ltr",locale:"tr-TR",native:"Türkçe",code:"TR",skip:"Ana içeriğe atla",navLive:"Canlı liste",navConnect:"Bağlan",topCta:"Hızlı bağlan",
-    heroTag:"// CANLI TOPLAMA SİSTEMİ",heroKicker:"Gelecek minimal değil. Sistematik.",
-    heroSub:"Her proxy gerçek bir Telegram el sıkışmasıyla ölçülür ve listenin tamamı 30 dakikada bir yeniden kurulur — sunucu yok, aracı yok, kanıtsız iddia yok.",
-    heroCta:"Canlı listeye göz at",heroGit:"GitHub’da hat",
-    p1t:"Biçimden çok işlev",p1b:"Gerçek el sıkışma ya da çıkarma; süs yok.",
-    p2t:"Şans değil sistem",p2b:"Toplama, tekilleştirme ve puanlama tamamen otomatik.",
-    p3t:"Radikal şeffaflık",p3b:"Ham hat çıktısı data dalında herkese açık.",
-    p4t:"30 dakikada bir tazelik",p4b:"Kesintisiz taramalar; ölü proxylere kısa hafıza.",
-    liveLbl:"Canlı liste",liveTitle:"Şu anda <span style='color:var(--acid)'>çalışan</span> proxyler",
-    stAlive:"Canlı",stRate:"Canlı oranı",stRtt:"Ortalama gecikme (ms)",stChecked:"Denenmiş",
+    hHow:"Почему SAVIMU?",h1t:"Реальное рукопожатие",h1b:"Что не ответило — никогда не помечается живым; нужна подлинная подпись Telegram.",
+    h2t:"Прозрачные уровни",h2b:"Золото/серебро/бронза — из реальной стабильности и задержки, без ручного отбора.",
+    h3t:"Сырой вывод открыт",h3b:"Весь набор данных — в ветке data этого репозитория; без серверов-посредников.",
+    h4t:"Цикл в 30 минут",h4b:"Непрерывные сканы — устаревших списков не бывает.",
+    hData:"Откуда данные",
+    dBody:"Каждые 30 минут workflow в GitHub собирает прокси из публичных Telegram-каналов и репозиториев, убирает дубли, проверяет каждый реальным рукопожатием и записывает уровень и задержку. Эта страница — живой вывод того конвейера.",
+    dLinks:"Свежий список ↗",dPipe:"Конвейер на GitHub ↗",
+    finTitle:"Спасибо, что прошли радар до конца",finSub:"Следующий скан — максимум через 30 минут.",finTop:"Наверх ↑",
+    foot:"SAVIMU · радар живых MTProto-прокси Telegram · GitHub Pages",footCode:"Код и брендбук ↗"},
+  tr:{dir:"ltr",locale:"tr-TR",native:"Türkçe",code:"TR",skip:"Ana içeriğe atla",navLive:"Canlı radar",navConnect:"Bağlan",navQuick:"Hızlı bağlan",
+    heroTag:"Canlı radar — son tarama: şimdi",h1:"Taze proxyler, <em>bayat listeler değil</em>",
+    lede:"SAVIMU her 30 dakikada bir açık kaynakları tarar, her adayı gerçek bir Telegram el sıkışmasıyla sınar ve hayatta kalanları kademe ve gecikmeyle sıralar. Sadece seçmenız yeterli.",
+    ctaLive:"Canlı radarı aç",ctaHow:"Üç adımda bağlan",mAlive:"son taramada canlı",mCycle:"tarama döngüsü",mRtt:"medyan gecikme",
+    bAlive:"canlı proxy",bRate:"canlı oranı",bChecked:"bu turda denenmiş",bRtt:"medyan gecikme (ms)",
+    liveTitle:"Canlı radar",liveHint:"her sayfa yenilemesi en güncel taramayı getirir",
+    stAlive:"Canlı",stRate:"Canlı oranı",stRtt:"Medyan gecikme (ms)",stChecked:"Denenmiş",
     fAll:"Tümü",fFast:"En hızlılar",fGold:"Altın kademe",fTls:"FakeTLS",qPh:"Sunucu ara…",
     loading:"data dalından en son tarama çekiliyor…",errState:"Veri okunamadı.",retry:"Tekrar dene",
     empty:"Filtreniz veya aramanızla eşleşen bir şey yok.",
     copy:"Kopyala",connect:"Bağlan",copied:"Proxy bağlantısı kopyalandı",copyFail:"Kopyalama başarısız",copiedField:"Değer kopyalandı",
     sources:"kaynak",moreTxt:"canlı; burada en iyi 30 tanesi var.",updated:"Son tarama:",agoMin:"dk önce",agoHour:"sa önce",justNow:"şimdi",
-    cLbl:"Seçkiler ve bağlantı",cTitle:"Üç <span style='color:var(--acid)'>zirve</span>, üç seçim",
-    cLede:"Son taramanın en iyi üç proxy’si — kademe ve gecikmeye göre. Biri düşerse sıradakini alın.",
-    top:"SEÇİM",gTitle:"Proxy’yi elle ekle",tAndroid:"Android",tIos:"iOS",tDesk:"Masaüstü",
+    cTitle:"Seçim ve bağlantı",cHint:"en üstde üç seçim, hep taze",pPicks:"Bu turun seçkileri",
+    gTitle:"Elle ekle",tAndroid:"Android",tIos:"iOS",tDesk:"Masaüstü",
     stepsAndroid:["Telegram’ı açın: Ayarlar → Veri ve Depolama → Proxy.","Add proxy’a dokunun, MTProto’yu seçin.","Alttaki alanları kopyalayıp doldurun ve etkinleştirin."],
     stepsIos:["Ayarlar → Veri ve Depolama → Proxy yolunu izleyin.","Proxy’yi açın, Add proxy → MTProto’ya dokunun.","Alttaki alanları kopyalayıp kaydedin."],
     stepsDesk:["Ayarlar → Gelişmiş → Bağlantı’yı açın.","Use proxy → MTProto’yu seçin.","Alanları doldurun ve yeniden bağlanın."],
     kServer:"Sunucu",kPort:"Port",kSecret:"MTProto sırrı",
     cNote:"Değerler her taramada değişir — her zaman bu canlı sayfadan kopyalayın. Hat belgeleri: repoda docs/PIPELINE.md.",
-    stTitle:"// SİSTEM DURUMU",stProxy:"PROXY_ALIVE",stUptime:"UPTIME",stNet:"NETWORK",stSec:"SECURE_",stOk:"> ALL SYSTEMS OPERATIONAL_",
-    srcTitle:"// VERİLER NEREDEN GELİYOR",
-    srcBody:"30 dakikada bir GitHub workflow’u herkese açık Telegram kanallarını ve proxy depolarını tarar, kopyaları ayıklar, her adayı gerçek el sıkışmayla sınar ve kademe ile gecikmeyi kaydeder. Bu sayfa o hattın canlı çıktısıdır.",
-    srcLinks:"En güncel liste ↗",srcPipe:"Hattı gör ↗",
-    finTitle:"<span style='color:var(--acid)'>Telin sonuna</span> kadar kaydırdığınız için teşekkürler",finSub:"Sonraki tarama en geç 30 dakika içinde.",finTop:"Başa dön",
-    foot:"SAVIMU_ · canlı MTProto proxy toplayıcısı · GitHub Pages",footCode:"Kod ve marka kiti ↗"},
-  ar:{dir:"rtl",locale:"ar-EG",native:"العربية",code:"AR",skip:"انتقل إلى المحتوى",navLive:"القائمة الحية",navConnect:"اتصال",topCta:"اتصال سريع",
-    heroTag:"// نظام جمع حيّ",heroKicker:"المستقبل ليس بسيطًا. إنه منهجي.",
-    heroSub:"كل بروكسي يُقاس بمصافحة تيليجرام حقيقية، وتُبنى القائمة كاملة من جديد كل ٣٠ دقيقة — بلا خوادم، بلا وسطاء، بلا ادعاءات بلا دليل.",
-    heroCta:"استعرض القائمة الحية",heroGit:"الخط على GitHub",
-    p1t:"الوظيفة قبل الشكل",p1b:"مصافحة حقيقية أو إزالة؛ لا شيء زخرفي.",
-    p2t:"منهج لا حظ",p2b:"الجمع وإزالة التكرار والتقييم كلها آلية.",
-    p3t:"شفافية راديكالية",p3b:"مخرجات الخط الخام علنية في فرع data.",
-    p4t:"انتعاش كل ٣٠ دقيقة",p4b:"فحوص متواصلة؛ ذاكرة قصيرة للميتة.",
-    liveLbl:"القائمة الحية",liveTitle:"بروكسيات <span style='color:var(--acid)'>تعمل الآن</span>",
+    hHow:"Neden SAVIMU?",h1t:"Gerçek el sıkışma",h1b:"Cevap vermeyen asla canlı işaretlenmez; gerçek Telegram imzası şart.",
+    h2t:"Şeffaf kademeler",h2b:"Altın/gümüş/bronz gerçek kararlılık ve gecikmeden gelir; elle seçilmez.",
+    h3t:"Ham çıktı herkese açık",h3b:"Bütün veri bu deponun data dalında; aracı sunucu yok.",
+    h4t:"30 dakikalık döngü",h4b:"Kesintisiz taramalar sayesinde bayat liste diye bir şey yok.",
+    hData:"Veriler nereden geliyor",
+    dBody:"30 dakikada bir GitHub workflow’u herkese açık Telegram kanallarını ve proxy depolarını tarar, kopyaları ayıklar, her adayı gerçek el sıkışmayla sınar ve kademe ile gecikmeyi kaydeder. Bu sayfa o hattın canlı çıktısıdır.",
+    dLinks:"En güncel liste ↗",dPipe:"GitHub’da hat ↗",
+    finTitle:"Radari sonuna kadar süpürdüğünüz için teşekkürler",finSub:"Sonraki tarama en geç 30 dakika içinde.",finTop:"Başa dön ↑",
+    foot:"SAVIMU · Telegram canlı MTProto proxy radarı · GitHub Pages",footCode:"Kod ve marka kiti ↗"},
+  ar:{dir:"rtl",locale:"ar-EG",native:"العربية",code:"AR",skip:"انتقل إلى المحتوى",navLive:"الرادار الحي",navConnect:"اتصال",navQuick:"اتصال سريع",
+    heroTag:"رادار حي — آخر فحص: الآن",h1:"بروكسيات طازجة، <em>لا قوائم باهتة</em>",
+    lede:"كل ٣٠ دقيقة يفتش SAVIMU المصادر العامة، ويختبر كل مرشح بمصافحة تيليجرام حقيقية، ويرتّب الناجين حسب الطبقة والتأخير. عليك الاختيار فقط.",
+    ctaLive:"افتح الرادار الحي",ctaHow:"اتصال في ثلاث خطوات",mAlive:"حية في آخر فحص",mCycle:"دورة الفحص",mRtt:"وسيع التأخير",
+    bAlive:"بروكسي حي",bRate:"نسبة الحيوية",bChecked:"مفحوص في هذا الدور",bRtt:"وسيع التأخير (ms)",
+    liveTitle:"الرادار الحي",liveHint:"كل إعادة تحميل تجلب أحدث فحص",
     stAlive:"حية",stRate:"نسبة الحيوية",stRtt:"وسيع التأخير (ms)",stChecked:"المفحوصة",
     fAll:"الكل",fFast:"الأسرع",fGold:"الطبقة الذهبية",fTls:"FakeTLS",qPh:"ابحث عن خادم…",
     loading:"جارٍ جلب أحدث فحص من فرع data…",errState:"تعذّر قراءة البيانات.",retry:"أعد المحاولة",
     empty:"لا شيء يطابق عامل التصفية أو بحثك.",
     copy:"نسخ",connect:"اتصال",copied:"تم نسخ رابط البروكسي",copyFail:"فشل النسخ",copiedField:"تم نسخ القيمة",
     sources:"مصادر",moreTxt:"حية؛ أبرز ٣٠ هنا.",updated:"آخر فحص:",agoMin:"د قبل",agoHour:"س قبل",justNow:"الآن",
-    cLbl:"المختارات والاتصال",cTitle:"ثلاثة <span style='color:var(--acid)'>قِمم</span>، ثلاثة اختيارات",
-    cLede:"أفضل ثلاثة بروكسيات من آخر فحص — حسب الطبقة والتأخير. إن سقط أحدها فانتقل للتالي.",
-    top:"اختيار",gTitle:"أضف بروكسي يدويًا",tAndroid:"أندرويد",tIos:"آي أو إس",tDesk:"سطح المكتب",
+    cTitle:"اختر واتصل",cHint:"ثلاثة اختيارات في الأعلى، طازجة دائمًا",pPicks:"مختارات هذا الدور",
+    gTitle:"أضف يدويًا",tAndroid:"أندرويد",tIos:"آي أو إس",tDesk:"سطح المكتب",
     stepsAndroid:["افتح تيليجرام: الإعدادات ← البيانات والتخزين ← البروكسي.","اضغط «إضافة بروكسي» واختر MTProto.","انسخ الحقول أدناه واملأها ثم فعّل."],
     stepsIos:["الإعدادات ← البيانات والتخزين ← البروكسي.","شغّل البروكسي واضغط «إضافة بروكسي ← MTProto».","انسخ الحقول أدناه واحفظ."],
     stepsDesk:["الإعدادات ← متقدم ← الاتصال.","اختر «استخدام بروكسي ← MTProto».","املأ الحقول وأعد الاتصال."],
     kServer:"الخادم",kPort:"المنفذ",kSecret:"سر MTProto",
     cNote:"القيم تتغير كل فحص — انسخ دائمًا من هذه الصفحة الحية. وثائق الخط: docs/PIPELINE.md في المستودع.",
-    stTitle:"// حالة النظام",stProxy:"PROXY_ALIVE",stUptime:"UPTIME",stNet:"NETWORK",stSec:"SECURE_",stOk:"> ALL SYSTEMS OPERATIONAL_",
-    srcTitle:"// من أين تأتي البيانات",
-    srcBody:"كل ٣٠ دقيقة، سير عمل في GitHub يجمع من قنوات تيليجرام العامة ومستودعات المشاركة، ويحذف المكرر، ويختبر كل مرشح بمصافحة حقيقية، ويسجل الطبقة والتأخير. هذه الصفحة هي المخرج الحي لذلك الخط.",
-    srcLinks:"أحدث قائمة ↗",srcPipe:"شاهد الخط ↗",
-    finTitle:"شكرًا لأنك وصلت إلى <span style='color:var(--acid)'>آخر السلك</span>",finSub:"الفحص التالي بعد ٣٠ دقيقة كحد أقصى.",finTop:"عودة إلى البداية",
-    foot:"SAVIMU_ · مجمع بروكسيات MTProto الحية · GitHub Pages",footCode:"الكود وهوية العلامة ↗"},
-  zh:{dir:"ltr",locale:"zh-CN",native:"中文",code:"ZH",skip:"跳到正文",navLive:"实时列表",navConnect:"连接",topCta:"快速连接",
-    heroTag:"// 实时收集系统",heroKicker:"未来不是极简的。是系统化的。",
-    heroSub:"每个代理都经过真实的 Telegram 握手测量，整个列表每 30 分钟重建一次 — 没有服务器，没有中间人，没有无凭据的声称。",
-    heroCta:"查看实时列表",heroGit:"GitHub 上的流水线",
-    p1t:"功能先于形式",p1b:"真实握手或移除；没有装饰。",
-    p2t:"系统而非运气",p2b:"收集、去重和评分全部自动化。",
-    p3t:"彻底透明",p3b:"原始流水线输出在 data 分支公开。",
-    p4t:"每 30 分钟刷新",p4b:"连续扫描；对失效代理保持短暂记忆。",
-    liveLbl:"实时列表",liveTitle:"<span style='color:var(--acid)'>此刻可用</span>的代理",
+    hHow:"لماذا SAVIMU؟",h1t:"مصافحة حقيقية",h1b:"ما لا يجب لا يُوسم حيًا أبدًا؛ يجب أن يُبرز توقيع تيليجرام الأصلي.",
+    h2t:"طبقات شفافة",h2b:"الذهب/الفضة/البرونز من ثبات وتأخير حقيقيين، لا من تنسيق يدوي.",
+    h3t:"مخرجات خام علنية",h3b:"كل البيانات في فرع data لهذا المستودع؛ بلا خوادم وسطى.",
+    h4t:"دورة ٣٠ دقيقة",h4b:"فحوص متواصلة تعني لا قوائم باهتة.",
+    hData:"من أين تأتي البيانات",
+    dBody:"كل ٣٠ دقيقة، سير عمل في GitHub يجمع من قنوات تيليجرام العامة ومستودعات المشاركة، ويحذف المكرر، ويختبر كل مرشح بمصافحة حقيقية، ويسجل الطبقة والتأخير. هذه الصفحة هي المخرج الحي لذلك الخط.",
+    dLinks:"أحدث قائمة ↗",dPipe:"الخط على GitHub ↗",
+    finTitle:"شكرًا لأنك أكملت الرادار حتى النهاية",finSub:"الفحص التالي بعد ٣٠ دقيقة كحد أقصى.",finTop:"عودة إلى البداية ↑",
+    foot:"SAVIMU · رادار بروكسيات MTProto الحية لتيليجرام · GitHub Pages",footCode:"الكود وهوية العلامة ↗"},
+  zh:{dir:"ltr",locale:"zh-CN",native:"中文",code:"ZH",skip:"跳到正文",navLive:"实时雷达",navConnect:"连接",navQuick:"快速连接",
+    heroTag:"实时雷达 — 最新扫描：刚刚",h1:"新鲜代理，<em>不是陈旧列表</em>",
+    lede:"SAVIMU 每 30 分钟扫一遍公开来源，用真实 Telegram 握手测试每个候选，并按层级和延迟为幸存者排序。您只需选择。",
+    ctaLive:"打开实时雷达",ctaHow:"三步连接",mAlive:"最新扫描存活",mCycle:"扫描周期",mRtt:"中位延迟",
+    bAlive:"存活代理",bRate:"存活率",bChecked:"本轮已检测",bRtt:"中位延迟 (ms)",
+    liveTitle:"实时雷达",liveHint:"每次刷新页面都会带来最新扫描",
     stAlive:"存活",stRate:"存活率",stRtt:"中位延迟 (ms)",stChecked:"已检测",
     fAll:"全部",fFast:"最快",fGold:"金牌",fTls:"FakeTLS",qPh:"搜索服务器…",
     loading:"正在从 data 分支获取最新扫描…",errState:"读取数据失败。",retry:"重试",
     empty:"没有符合筛选或搜索的结果。",
     copy:"复制",connect:"连接",copied:"代理链接已复制",copyFail:"复制失败",copiedField:"已复制",
     sources:"个来源",moreTxt:"个存活；这里展示前 30 个。",updated:"上次扫描:",agoMin:"分钟前",agoHour:"小时前",justNow:"刚刚",
-    cLbl:"精选与连接",cTitle:"三个<span style='color:var(--acid)'>顶配</span>，三种选择",
-    cLede:"来自最新扫描的三个最佳代理 — 按层级和延迟。若一个失联，就换下一个。",
-    top:"精选",gTitle:"手动添加代理",tAndroid:"安卓",tIos:"iOS",tDesk:"桌面",
+    cTitle:"选择并连接",cHint:"顶部三个精选，始终新鲜",pPicks:"本轮精选",
+    gTitle:"手动添加",tAndroid:"安卓",tIos:"iOS",tDesk:"桌面",
     stepsAndroid:["打开 Telegram：设置 → 数据和存储 → 代理。","点「添加代理」并选择 MTProto。","复制下方字段填写并启用。"],
     stepsIos:["打开 设置 → 数据和存储 → 代理。","开启代理，点「添加代理 → MTProto」。","复制下方字段并保存。"],
     stepsDesk:["打开 设置 → 高级 → 连接。","选择「使用代理 → MTProto」。","填写字段并重新连接。"],
     kServer:"服务器",kPort:"端口",kSecret:"MTProto 密钥",
     cNote:"数值随每次扫描变化 — 请始终从这个实时页面复制。流水线文档：仓库中的 docs/PIPELINE.md。",
-    stTitle:"// 系统状态",stProxy:"PROXY_ALIVE",stUptime:"UPTIME",stNet:"NETWORK",stSec:"SECURE_",stOk:"> ALL SYSTEMS OPERATIONAL_",
-    srcTitle:"// 数据从哪里来",
-    srcBody:"每 30 分钟，一个 GitHub workflow 扫描公开 Telegram 频道与代理分享仓库，去重，用真实握手测试每个候选，并记录层级与延迟。本页面就是该流水线的实时输出。",
-    srcLinks:"最新列表 ↗",srcPipe:"查看流水线 ↗",
-    finTitle:"感谢你滚到<span style='color:var(--acid)'>线路的尽头</span>",finSub:"下一次扫描最多 30 分钟后。",finTop:"回到顶部",
-    foot:"SAVIMU_ · Telegram MTProto 实时代理收集器 · GitHub Pages",footCode:"代码与品牌套件 ↗"},
+    hHow:"为什么选 SAVIMU？",h1t:"真实握手",h1b:"无响应的永远不会被标为存活；必须给出真正的 Telegram 签名。",
+    h2t:"透明层级",h2b:"金/银/铜来自真实稳定性与延迟，不是人工挑选。",
+    h3t:"原始输出公开",h3b:"全部数据在本仓库的 data 分支；没有中间服务器。",
+    h4t:"30 分钟周期",h4b:"连续扫描意味着不存在陈旧列表。",
+    hData:"数据从哪里来",
+    dBody:"每 30 分钟，一个 GitHub workflow 扫描公开 Telegram 频道与代理分享仓库，去重，用真实握手测试每个候选，并记录层级与延迟。本页面就是该流水线的实时输出。",
+    dLinks:"最新列表 ↗",dPipe:"GitHub 上的流水线 ↗",
+    finTitle:"感谢你把雷达滚到最后",finSub:"下一次扫描最多 30 分钟后。",finTop:"回到顶部 ↑",
+    foot:"SAVIMU · Telegram MTProto 实时代理雷达 · GitHub Pages",footCode:"代码与品牌套件 ↗"},
 };
 let LANG = "fa";
 const T = () => I18N[LANG];
-const fmtN = (n, o) => new Intl.NumberFormat(T().locale, o).format(n);
+const fmtN = n => new Intl.NumberFormat(T().locale).format(n);
 const fmtD = iso => new Intl.DateTimeFormat(T().locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
-function agoStr(iso) {
+const agoStr = iso => {
   const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
   if (m < 1) return T().justNow;
   if (m < 60) return fmtN(m) + " " + T().agoMin;
   return fmtN(Math.round(m / 60)) + " " + T().agoHour;
-}
+};
 function applyLang(l) {
   LANG = l;
   const t = T();
@@ -582,20 +566,13 @@ function applyLang(l) {
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t[el.dataset.i18nPh]; el.setAttribute("aria-label", t[el.dataset.i18nPh]); });
   document.querySelectorAll(".lang-menu button").forEach(b => b.setAttribute("aria-current", b.dataset.lang === l ? "true" : "false"));
   localStorage.setItem("savi-lang", l);
-  if (ST) { paintStats(ST, true); }
-  renderTop(); renderGuide(); render();
-  const when = ST?.generated_at || LK?.generated_at;
-  if (when) document.getElementById("updated").textContent = t.updated + " " + fmtD(when) + " — " + agoStr(when);
+  paintAll();
 }
 const langBox = document.getElementById("lang");
 const langMenu = document.getElementById("langMenu");
 langMenu.innerHTML = Object.entries(I18N).map(([k, v]) =>
   `<li><button type="button" data-lang="${k}"><span>${v.native}</span><span class="code">${v.code}</span></button></li>`).join("");
-document.getElementById("langBtn").addEventListener("click", e => {
-  e.stopPropagation();
-  const open = langBox.classList.toggle("open");
-  document.getElementById("langBtn").setAttribute("aria-expanded", open);
-});
+document.getElementById("langBtn").addEventListener("click", e => { e.stopPropagation(); langBox.classList.toggle("open"); });
 document.addEventListener("click", () => langBox.classList.remove("open"));
 langMenu.addEventListener("click", e => {
   const b = e.target.closest("button[data-lang]");
@@ -604,14 +581,12 @@ langMenu.addEventListener("click", e => {
   langBox.classList.remove("open");
 });
 
-/* reveal + progress + clock */
+/* reveal + clock */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
 document.querySelectorAll("[data-reveal]").forEach(el => io.observe(el));
-const bar = document.getElementById("progressBar");
-addEventListener("scroll", () => { const h = document.documentElement; bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%"; }, { passive: true });
-const clockEl = document.getElementById("clockT");
-setInterval(() => { clockEl.textContent = new Date().toISOString().slice(11, 19); }, 1000);
-clockEl.textContent = new Date().toISOString().slice(11, 19);
+const radarClock = document.getElementById("radarClock");
+const tickClock = () => { radarClock.textContent = new Date().toISOString().slice(11, 19) + " UTC"; };
+setInterval(tickClock, 1000); tickClock();
 
 /* data */
 const DATA_BASE = "https://raw.githubusercontent.com/EPODONIOSz/SAVIMU/data/";
@@ -621,7 +596,7 @@ async function getJSON(path) {
   }
   throw new Error("fetch failed");
 }
-let LINKS = [], ST = null, LK = null, FILTER = "all";
+let LINKS = [], ST = null, FILTER = "all";
 const plist = document.getElementById("plist");
 const q = document.getElementById("q");
 const tierBadge = t2 => t2 === "gold" ? '<span class="badge gold">GOLD</span>' : t2 === "silver" ? '<span class="badge silver">SILVER</span>' : '<span class="badge bronze">BRONZE</span>';
@@ -648,28 +623,29 @@ function render() {
   const shown = rows.slice(0, 30);
   plist.innerHTML = shown.map(p => `
     <div class="prow">
-      <div class="who">
+      <div>
         <div class="srv">${p.server}</div>
         <div class="meta">${tierBadge(p.tier)}${modeBadge(p.mode)}
           <span class="rtt">${p.rtt_ms ? fmtN(Math.round(p.rtt_ms)) + " ms" : "—"}</span>
           <span class="badge mode">${fmtN(p.sources.length)} ${T().sources}</span>
         </div>
       </div>
-      <div class="acts">
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
         <button class="act" data-copy="${p.link.replace(/"/g, "&quot;")}">${T().copy}</button>
         <a class="act solid" href="${p.link}">${T().connect}</a>
       </div>
     </div>`).join("") +
     (rows.length > shown.length ? `<p class="updated">${fmtN(rows.length)} ${T().moreTxt}</p>` : "");
 }
-function renderTop() {
-  const g = document.getElementById("topGrid");
+function renderPicks() {
+  const g = document.getElementById("pickCards");
   if (!LINKS.length) return;
   g.innerHTML = top3().map((p, i) => `
-    <div class="top-card">
-      <span class="rank">${T().top} 0${fmtN(i + 1)}</span>
-      <div class="srv">${p.server}</div>
-      <div class="row">${tierBadge(p.tier)}<span class="rtt">${p.rtt_ms ? fmtN(Math.round(p.rtt_ms)) + " ms" : "—"}</span></div>
+    <div class="pick-card">
+      <span class="rank">TOP 0${fmtN(i + 1)}</span>
+      <div><div class="srv">${p.server}</div>
+        <div class="sub">${tierBadge(p.tier)}${modeBadge(p.mode)}<span class="rtt">${p.rtt_ms ? fmtN(Math.round(p.rtt_ms)) + " ms" : "—"}</span></div>
+      </div>
       <div class="acts">
         <button class="act" data-copy="${p.link.replace(/"/g, "&quot;")}">${T().copy}</button>
         <a class="act solid" href="${p.link}">${T().connect}</a>
@@ -687,10 +663,6 @@ function renderGuide() {
     <div class="copyfield"><span class="k">${t.kPort}</span><span class="v">${p.port}</span><button data-copy="${p.port}">${t.copy}</button></div>
     <div class="copyfield"><span class="k">${t.kSecret}</span><span class="v">${p.secret}</span><button data-copy="${p.secret}">${t.copy}</button></div>` : "";
 }
-const renderTicker = () => {
-  const names = LINKS.filter(p => p.alive).slice(0, 14).map(p => `<span><b>${p.server}</b><i>${p.rtt_ms ? fmtN(Math.round(p.rtt_ms)) + " ms" : ""}</i></span>`).join("");
-  document.getElementById("tickerTrack").innerHTML = names + names;
-};
 const toast = document.getElementById("toast");
 let toastT;
 const showToast = m => { toast.textContent = m; toast.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("show"), 2200); };
@@ -718,42 +690,24 @@ document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", (
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", "false"));
   tab.setAttribute("aria-selected", "true"); renderGuide();
 }));
-function animate(el, target, suffix = "") {
-  const dur = 1100;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = fmtN(target) + suffix; return; }
-  const t0 = performance.now();
-  requestAnimationFrame(function tick(t) {
-    const k = Math.min(1, (t - t0) / dur), e2 = 1 - Math.pow(1 - k, 3);
-    el.textContent = fmtN(Math.round(target * e2)) + suffix;
-    if (k < 1) requestAnimationFrame(tick);
-  });
-}
-function paintStats(s, instant) {
-  const pct = Math.round(s.alive_rate ?? 0) + (LANG === "fa" ? "٪" : "%");
-  if (instant) {
-    document.getElementById("stAlive").textContent = fmtN(s.alive ?? 0);
-    document.getElementById("stRate").textContent = pct;
-    document.getElementById("stRtt").textContent = fmtN(Math.round(s.median_rtt_ms ?? 0));
-    document.getElementById("stChecked").textContent = fmtN(s.checked ?? 0);
-    const a = document.getElementById("barAlive"); if (a) { a.style.width = (s.alive_rate ?? 0) + "%"; document.getElementById("pctAlive").textContent = pct; }
-    return;
-  }
-  animate(document.getElementById("stAlive"), s.alive ?? 0);
-  animate(document.getElementById("stRate"), s.alive_rate ?? 0, LANG === "fa" ? "٪" : "%");
-  animate(document.getElementById("stRtt"), Math.round(s.median_rtt_ms ?? 0));
-  animate(document.getElementById("stChecked"), s.checked ?? 0);
-  requestAnimationFrame(() => { document.getElementById("barAlive").style.width = (s.alive_rate ?? 0) + "%"; document.getElementById("pctAlive").textContent = pct; });
+function paintAll() {
+  if (!ST) return;
+  const pct = Math.round(ST.alive_rate ?? 0) + (LANG === "fa" ? "٪" : "%");
+  document.getElementById("mAlive").textContent = fmtN(ST.alive ?? 0);
+  document.getElementById("mRtt").textContent = fmtN(Math.round(ST.median_rtt_ms ?? 0)) + " ms";
+  document.getElementById("bAlive").textContent = fmtN(ST.alive ?? 0);
+  document.getElementById("bRate").textContent = pct;
+  document.getElementById("bChecked").textContent = fmtN(ST.checked ?? 0);
+  document.getElementById("bRtt").textContent = fmtN(Math.round(ST.median_rtt_ms ?? 0));
+  const when = (ST?.generated_at || LINKS.generated_at);
+  if (when) document.getElementById("updated").textContent = T().updated + " " + fmtD(when) + " — " + agoStr(when);
 }
 async function loadLive() {
   loadingState();
   try {
     const [st, lk] = await Promise.all([getJSON("stats.json"), getJSON("links.json")]);
-    ST = st; LK = lk; LINKS = lk.links || [];
-    paintStats(st);
-    document.getElementById("barCpu").style.width = "23%"; document.getElementById("pctCpu").textContent = fmtN(23) + (LANG === "fa" ? "٪" : "%");
-    render(); renderTop(); renderGuide(); renderTicker();
-    const when = st.generated_at || lk.generated_at;
-    if (when) document.getElementById("updated").textContent = T().updated + " " + fmtD(when) + " — " + agoStr(when);
+    ST = st; LINKS = lk.links || [];
+    paintAll(); render(); renderPicks(); renderGuide();
   } catch (err) { errorState(); }
 }
 applyLang(localStorage.getItem("savi-lang") in I18N ? localStorage.getItem("savi-lang") : "fa");
