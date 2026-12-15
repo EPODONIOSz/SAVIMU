@@ -1,0 +1,45 @@
+{
+  "name": "SAVIMU",
+  "version": "1.0",
+  "core": {
+    "ink": {
+      "hex": "#0E2931",
+      "role": "deepest background / hero"
+    },
+    "teal-900": {
+      "hex": "#12484C",
+      "role": "surface / gradient end"
+    },
+    "teal-500": {
+      "hex": "#2B7574",
+      "role": "primary accent / status alive"
+    },
+    "crimson": {
+      "hex": "#861211",
+      "role": "danger / status dead"
+    },
+    "mist": {
+      "hex": "#E2E2E0",
+      "role": "text on dark / light surface"
+    }
+  },
+  "brand": {
+    "gradient-from": {
+      "hex": "#7F0F49",
+      "role": "logo gradient start"
+    },
+    "gradient-to": {
+      "hex": "#2A0857",
+      "role": "logo gradient end"
+    },
+    "wordmark": {
+      "hex": "#380858",
+      "role": "wordmark ink"
+    }
+  },
+  "status": {
+    "alive": "#2B7574",
+    "dead": "#861211",
+    "checking": "#7F0F49"
+  }
+}

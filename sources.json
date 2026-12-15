@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "updated": "2026-12-15",
+  "channels": [
+    { "name": "ProxyMTProto",   "enabled": true, "note": "regular proxy posts, DigitalResistance feed" },
+    { "name": "mtpro_xyz",      "enabled": true, "note": "official mtpro.xyz channel, ~213k members" },
+    { "name": "TelMTProto",     "enabled": true, "note": "fa/en high-speed proxy feed" },
+    { "name": "MTProtoProxies", "enabled": true, "note": "tgFans network free list" },
+    { "name": "mtp4tg",         "enabled": true, "note": "public resources + own servers" }
+  ],
+  "repos": [
+    { "repo": "ALIILAPRO/MTProtoProxy",      "files": ["mtproto.txt"],                 "branches": ["main", "master"], "enabled": true },
+    { "repo": "SoliSpirit/mtproto",          "files": ["all_proxies.txt", "verified.txt"], "branches": ["main", "master"], "enabled": true },
+    { "repo": "Grim1313/mtproto-for-telegram", "files": ["README.md"],                "branches": ["main", "master"], "enabled": true, "note": "fallback probe; source-health reports if unreachable" }
+  ],
+  "apis": [
+    { "name": "mtpro.xyz", "url": "https://mtpro.xyz/api/?type=mtproto", "enabled": false, "note": "Cloudflare-403 from some networks; retest from Actions runner before enabling" }
+  ],
+  "user_channels": [],
+  "limits": {
+    "channel_pages": 2,
+    "request_delay_s": [1.5, 3.0],
+    "max_per_source": 400,
+    "http_timeout_s": 15
+  }
+}

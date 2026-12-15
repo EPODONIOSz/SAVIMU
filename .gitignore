@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/
+
+# Secrets — never commit
+.env
+*.env
+wrangler.toml.bak
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Pipeline transient outputs (data goes to the data branch)
+artifacts/
+publish/
