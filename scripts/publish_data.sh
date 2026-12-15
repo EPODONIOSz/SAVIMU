@@ -16,9 +16,11 @@ git fetch origin data --depth 1 2>/dev/null || true
 TMPDIR_DATA="$(mktemp -d)"
 cp publish/*.json publish/*.txt "$TMPDIR_DATA"/
 
-# orphan branch with a clean tree
+# orphan branch with a clean tree — git rm clears tracked files, git clean
+# clears untracked leftovers (artifacts/, publish/) that would otherwise leak in
 git checkout --orphan data-tmp
 git rm -rf --quiet . 2>/dev/null || true
+git clean -fdx -q
 
 cp "$TMPDIR_DATA"/* .
 rm -rf "$TMPDIR_DATA"
