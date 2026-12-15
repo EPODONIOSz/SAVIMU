@@ -256,6 +256,8 @@ footer.site-end{border-top:1px solid var(--line)}
 .access{color:var(--acid)}
 .toast{position:fixed;bottom:26px;inset-inline-start:50%;transform:translate(50%,80px);z-index:70;background:var(--card-hi);border:1px solid var(--acid);color:var(--acid);font-family:var(--mono);font-size:.72rem;padding:12px 22px;opacity:0;pointer-events:none;transition:transform .3s var(--ease),opacity .3s;box-shadow:8px 8px 0 rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translate(50%,0)}
+header.top{transition:transform .32s var(--ease),box-shadow .32s}
+header.top.tuck{transform:translateY(-102%);box-shadow:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
@@ -652,7 +654,21 @@ langMenu.addEventListener("click", e => {
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
 document.querySelectorAll("[data-reveal]").forEach(el => io.observe(el));
 const bar = document.getElementById("progressBar");
-addEventListener("scroll", () => { const h = document.documentElement; bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%"; }, { passive: true });
+const topbar = document.querySelector("header.top");
+let lastY = 0, ticking = false;
+addEventListener("scroll", () => {
+  const h = document.documentElement;
+  bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const y = h.scrollTop;
+    if (y > 160 && y > lastY + 4) topbar.classList.add("tuck");
+    else if (y < lastY - 4 || y <= 160) topbar.classList.remove("tuck");
+    lastY = y;
+    ticking = false;
+  });
+}, { passive: true });
 const clockEl = document.getElementById("clockT");
 setInterval(() => { clockEl.textContent = new Date().toISOString().slice(11, 19); }, 1000);
 clockEl.textContent = new Date().toISOString().slice(11, 19);
