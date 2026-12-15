@@ -50,7 +50,7 @@ a{color:inherit}
 h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.01em}
 p{margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--sp)}
-[id]{scroll-margin-top:92px}
+[id]{scroll-margin-top:20px}
 .skip-link{position:fixed;inset-inline-start:14px;top:10px;z-index:80;background:var(--acc);color:#06222a;padding:10px 18px;font-weight:700;border-radius:var(--r);display:none}
 .skip-link:focus-visible{display:block}
 .progress{position:fixed;top:0;inset-inline:0;height:2px;z-index:60}
@@ -90,14 +90,9 @@ p{margin:0}
 .rtt{font-family:var(--mono);font-size:.68rem;color:var(--acc)}
 
 /* header */
-header.top{position:sticky;top:0;z-index:50;background:rgba(8,26,32,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);transition:background .3s var(--ease),box-shadow .3s var(--ease)}
-header.top.condensed{background:rgba(6,20,25,.95);box-shadow:0 16px 34px -30px #000;border-bottom-color:var(--acc-line)}
-.top-row{display:flex;align-items:center;gap:clamp(12px,2.4vw,26px);padding:11px var(--sp);max-width:1180px;margin:0 auto;
-  transition:padding .3s var(--ease)}
-header.top.condensed .top-row{padding-block:6px}
-.brand img{transition:height .3s var(--ease)}
-header.top.condensed .brand img{height:22px}
+header.top{position:relative;z-index:50;background:#081A20;
+  border-bottom:2px solid var(--acc)}
+.top-row{display:flex;align-items:center;gap:clamp(12px,2.4vw,26px);padding:11px var(--sp);max-width:1180px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
 .brand img{height:26px;width:auto;display:block}
 .brand .word{font-family:var(--en);font-weight:800;font-size:1.02rem;letter-spacing:.14em;color:var(--mist)}
@@ -347,8 +342,7 @@ body::before{background:
 ::selection{background:var(--acc);color:#06222a}
 
 /* header */
-header.top{background:#081A20;backdrop-filter:none;border-bottom:2px solid var(--acc)}
-header.top.condensed{background:#06161B;box-shadow:0 4px 0 rgba(95,199,192,.22)}
+header.top{background:#081A20;border-bottom:2px solid var(--acc)}
 .brand .word{font-family:var(--mono);font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .top-row nav a{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
 .top-row nav a::after{height:2px}
@@ -1016,7 +1010,7 @@ function renderTierBars() {
 }
 function renderTicker() {
   const names = alive().slice(0, 10).map(p => `<span><b>${esc(p.server)}</b><i>${p.rtt_ms ? fmtN(Math.round(p.rtt_ms)) + " ms" : ""}</i></span>`).join("");
-  $("#tickerTrack").innerHTML = names + names;
+  $("#tickerTrack").innerHTML = names;
 }
 
 /* ================= connect wizard ================= */
@@ -1199,18 +1193,10 @@ async function loadLive() {
 /* ================= chrome ================= */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
 $$("[data-reveal]").forEach(el => io.observe(el));
-const bar = $("#progressBar"), topbar = $("header.top");
-let ticking = false;
+const bar = $("#progressBar");
 addEventListener("scroll", () => {
   const h = document.documentElement;
   bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
-  if (ticking) return;
-  ticking = true;
-  requestAnimationFrame(() => {
-    const y = h.scrollTop;
-    topbar.classList.toggle("condensed", y > 160);
-    ticking = false;
-  });
 }, { passive: true });
 const clockEl = $("#clockT");
 const tickClock = () => { clockEl.textContent = new Date().toISOString().slice(11, 19); };
