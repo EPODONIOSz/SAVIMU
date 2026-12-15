@@ -51,8 +51,8 @@ h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.01em}
 p{margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--sp)}
 [id]{scroll-margin-top:92px}
-.skip-link{position:absolute;inset-inline-start:14px;top:-60px;z-index:80;background:var(--acc);color:#06222a;padding:10px 18px;font-weight:700;border-radius:var(--r);transition:top .2s}
-.skip-link:focus{top:14px}
+.skip-link{position:fixed;inset-inline-start:14px;top:10px;z-index:80;background:var(--acc);color:#06222a;padding:10px 18px;font-weight:700;border-radius:var(--r);display:none}
+.skip-link:focus-visible{display:block}
 .progress{position:fixed;top:0;inset-inline:0;height:2px;z-index:60}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--grad-a),var(--acc))}
 [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .75s var(--ease),transform .75s var(--ease);transition-delay:var(--d,0ms)}
@@ -91,9 +91,13 @@ p{margin:0}
 
 /* header */
 header.top{position:sticky;top:0;z-index:50;background:rgba(8,26,32,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);transition:transform .34s var(--ease)}
-header.top.tuck{transform:translateY(-103%)}
-.top-row{display:flex;align-items:center;gap:clamp(12px,2.4vw,26px);padding:11px var(--sp);max-width:1180px;margin:0 auto}
+  border-bottom:1px solid var(--line);transition:background .3s var(--ease),box-shadow .3s var(--ease)}
+header.top.condensed{background:rgba(6,20,25,.95);box-shadow:0 16px 34px -30px #000;border-bottom-color:var(--acc-line)}
+.top-row{display:flex;align-items:center;gap:clamp(12px,2.4vw,26px);padding:11px var(--sp);max-width:1180px;margin:0 auto;
+  transition:padding .3s var(--ease)}
+header.top.condensed .top-row{padding-block:6px}
+.brand img{transition:height .3s var(--ease)}
+header.top.condensed .brand img{height:22px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
 .brand img{height:26px;width:auto;display:block}
 .brand .word{font-family:var(--en);font-weight:800;font-size:1.02rem;letter-spacing:.14em;color:var(--mist)}
@@ -156,14 +160,12 @@ header.top.tuck{transform:translateY(-103%)}
 .console-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:.6rem;color:var(--txt-25);direction:ltr}
 @media (max-width:900px){ .hero-grid{grid-template-columns:1fr} .console-mark img{height:76px} }
 
-/* marquee */
-.marquee{border-block:1px solid var(--line);background:rgba(18,72,76,.16);overflow:hidden;direction:ltr}
-.marquee-track{display:flex;width:max-content;animation:slide 52s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
+/* ticker strip (static, wraps — no clipping) */
+.marquee{border-block:1px solid var(--line);background:rgba(18,72,76,.16);direction:ltr;overflow:hidden}
+.marquee-track{display:flex;flex-wrap:wrap;row-gap:2px}
 .marquee span{font-family:var(--mono);font-size:.68rem;color:var(--txt-45);padding:9px 18px;white-space:nowrap;display:inline-flex;gap:10px}
 .marquee span b{color:var(--txt-70);font-weight:500}
 .marquee span i{color:var(--acc);font-style:normal}
-@keyframes slide{to{transform:translateX(-50%)}}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px);counter-reset:s}
@@ -326,6 +328,14 @@ footer.site-end{border-top:1px solid var(--line);background:rgba(11,34,42,.5)}
 .m-row span{color:var(--txt-45);flex:0 0 auto}
 .m-row b{font-family:var(--mono);font-size:.72rem;font-weight:500;direction:ltr;text-align:right;word-break:break-all}
 .m-acts{display:flex;gap:10px;margin-top:16px}
+@media (max-width:560px){
+  .eyebrow,.kicker,.badge,.clock,.rtt,.lang-btn,.lang-menu .code,.console-bar,.console-rows,.console-foot,.marquee span,
+  .updated,.stat .l,.fact .l,.st-row,.link-tab,.m-row b,.btn.mono,.act,.chip,.prow .srv,.pick .srv,.step-btn{font-size:12.5px}
+  .eyebrow,.kicker{letter-spacing:.11em}
+  .badge{letter-spacing:.08em}
+  .step::before,.step-btn .num{font-size:12.5px}
+  .top-cta{font-size:.78rem}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
@@ -868,7 +878,7 @@ function renderTierBars() {
     <div class="st-row"><span>${k}</span><span class="bar"><i style="width:${Math.round(v / total * 100)}%"></i></span><b>${fmtN(v)}</b></div>`).join("");
 }
 function renderTicker() {
-  const names = alive().slice(0, 14).map(p => `<span><b>${esc(p.server)}</b><i>${p.rtt_ms ? fmtN(Math.round(p.rtt_ms)) + " ms" : ""}</i></span>`).join("");
+  const names = alive().slice(0, 10).map(p => `<span><b>${esc(p.server)}</b><i>${p.rtt_ms ? fmtN(Math.round(p.rtt_ms)) + " ms" : ""}</i></span>`).join("");
   $("#tickerTrack").innerHTML = names + names;
 }
 
@@ -1058,7 +1068,7 @@ async function loadLive() {
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
 $$("[data-reveal]").forEach(el => io.observe(el));
 const bar = $("#progressBar"), topbar = $("header.top");
-let lastY = 0, ticking = false;
+let ticking = false;
 addEventListener("scroll", () => {
   const h = document.documentElement;
   bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
@@ -1066,9 +1076,8 @@ addEventListener("scroll", () => {
   ticking = true;
   requestAnimationFrame(() => {
     const y = h.scrollTop;
-    if (y > 160 && y > lastY + 4) topbar.classList.add("tuck");
-    else if (y < lastY - 4 || y <= 160) topbar.classList.remove("tuck");
-    lastY = y; ticking = false;
+    topbar.classList.toggle("condensed", y > 160);
+    ticking = false;
   });
 }, { passive: true });
 const clockEl = $("#clockT");
