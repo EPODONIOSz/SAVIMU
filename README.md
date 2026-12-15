@@ -8,15 +8,15 @@
 
 **SAVIMU — Telegram MTProto Proxy Collector.** Auto-scan, alive-check and publish, with a GitHub Page, a Telegram bot and a Mini App.
 
-![status](https://img.shields.io/badge/status-building-7F0F49) ![phase](https://img.shields.io/badge/phase-1%2F5%20brand%20kit-2B7574) ![platform](https://img.shields.io/badge/run-GitHub%20Pages%20%2B%20Cloudflare%20Workers-0E2931)
+![status](https://img.shields.io/badge/status-live%20pipeline-2B7574) ![phase](https://img.shields.io/badge/phase-3%2F5%20pipeline-2B7574) ![platform](https://img.shields.io/badge/run-GitHub%20Actions%20%2B%20Pages%20%2B%20Workers-0E2931)
 
 ---
 
 ## نقشهٔ راه (Roadmap)
 
 - [x] **فاز ۱ — برند کیت:** لوگو، پالت رنگی، توکن‌های طراحی، بنرها و فاوآیکون‌ها → [`brand/`](brand/) و [`brand/BRAND.md`](brand/BRAND.md)
-- [ ] **فاز ۲ — ریسِرچ منابع:** شناسایی منابع جمع‌آوری/اسکن پروکسی MTProto (لیست‌های عمومی، کانال‌ها، ریپوهای متن‌باز، اسکن رنج IP)
-- [ ] **فاز ۳ — پایپ‌لاین:** Collector → Normalizer → Validator (پینگ/تست زنده بودن) → Publisher روی شاخهٔ `data`
+- [x] **فاز ۲ — ریسِرچ منابع:** منابع جمع‌آوری، فرمت لینک/سکرت‌ها و موتور اعتبارسنجی → چکیدهٔ کامل در [`docs/PIPELINE.md`](docs/PIPELINE.md)
+- [x] **فاز ۳ — پایپ‌لاین:** Collector → Normalizer → Validator (دست‌دادن واقعی MTProto) → Publisher روی شاخهٔ `data`، اجرای هر ۳۰ دقیقه → [`docs/PIPELINE.md`](docs/PIPELINE.md)
 - [ ] **فاز ۴ — صفحهٔ گیت‌هاب:** لیست پروکسی‌های زنده با فیلتر و کپی سریع (`/docs`)
 - [ ] **فاز ۵ — ربات + مینی‌اپ:** ربات تلگرام و مینی‌اپ روی Cloudflare Workers (KV) با پنل ادمین
 
@@ -35,10 +35,12 @@
 | مسیر | نقش |
 | --- | --- |
 | `brand/` | برند کیت رسمی — [راهنمای برند](brand/BRAND.md) |
-| `.github/workflows/` | پایپ‌لاین‌های Actions (فاز ۳) |
-| `docs/` | صفحهٔ گیت‌هاب (فاز ۴) |
+| `sources.json` | پیکربندی منابع جمع‌آوری (کانال‌ها، ریپوها، APIها) |
+| `scripts/` | پایپ‌لاین: collector، normalize، validate، score، publish |
+| `.github/workflows/pipeline.yml` | گردش‌کار Actions — cron هر ۳۰ دقیقه + اجرای دستی |
+| `docs/` | [`PIPELINE.md`](docs/PIPELINE.md) سند پایپ‌لاین + صفحهٔ گیت‌هاب (فاز ۴) |
 | `bot/` | Worker ربات و مینی‌اپ (فاز ۵) |
-| شاخهٔ `data` | خروجی‌های خودکار پایپ‌لاین |
+| شاخهٔ `data` | خروجی‌های خودکار پایپ‌لاین (links، tiers، stats، heartbeat) |
 
 ## برند
 

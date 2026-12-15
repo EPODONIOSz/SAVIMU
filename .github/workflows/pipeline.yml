@@ -1,0 +1,62 @@
+name: pipeline
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: >
+          pip install --quiet requests
+          "git+https://github.com/alimghmi/mtproxychecker.git"
+
+      - name: Collect candidates
+        run: python scripts/collector.py --sources sources.json --out artifacts/candidates_raw.json
+
+      - name: Normalize and dedupe
+        run: python scripts/normalize.py --in artifacts/candidates_raw.json --out artifacts/candidates.json
+
+      - name: Validate (real MTProto handshake)
+        run: python scripts/validate.py --in artifacts/candidates.json --out artifacts/validated.json
+
+      - name: Fetch previous state
+        run: |
+          mkdir -p publish
+          if git fetch origin data --depth 1 2>/dev/null && git show origin/data:state.json > artifacts/state_prev.json 2>/dev/null; then
+            echo "previous state loaded"
+          else
+            echo "{}" > artifacts/state_prev.json
+            echo "first run — no previous state"
+          fi
+
+      - name: Score and build data files
+        run: python scripts/score.py --in artifacts/validated.json --state artifacts/state_prev.json --out publish
+
+      - name: Push data branch
+        run: bash scripts/publish_data.sh
+
+      - name: Upload debug artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-artifacts
+          path: artifacts/
+          retention-days: 5
