@@ -20,3 +20,6 @@ Thumbs.db
 # Pipeline transient outputs (data goes to the data branch)
 artifacts/
 publish/
+
+# Local agent workspace
+.mlai/
