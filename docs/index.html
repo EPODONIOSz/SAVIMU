@@ -51,6 +51,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 
 .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 .sec-label{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;color:var(--txt-45);margin:0 0 26px}
+.sec-label span{letter-spacing:.08em;white-space:nowrap}
 .sec-label b{color:var(--acid);font-weight:600}
 .sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
 
@@ -103,12 +104,14 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 /* ============ header ============ */
 header.top{position:sticky;top:0;z-index:40;background:rgba(5,8,7,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top-row{display:flex;align-items:center;gap:18px;padding:12px clamp(16px,4vw,40px);max-width:1200px;margin:0 auto}
+[id]{scroll-margin-top:84px}
 .top-row .logo-link{display:flex;align-items:center}
 .top-row .brandmark{height:34px;width:auto}
 .top-row nav{display:flex;gap:clamp(12px,2.6vw,30px);font-family:var(--mono);font-size:.7rem;letter-spacing:.16em}
-.top-row nav a{color:var(--txt-45);text-decoration:none;transition:color .2s}
+.top-row nav a{color:var(--txt-45);text-decoration:none;transition:color .2s;display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
 .top-row nav a:hover{color:var(--acid)}
-.top-row nav a b{color:var(--acid);font-weight:400;margin-inline-end:4px}
+.top-row nav a::before{content:attr(data-idx);color:var(--acid);font-weight:400}
+.top-row nav a span{letter-spacing:.02em}
 .clock{font-family:var(--mono);font-size:.62rem;line-height:1.7;color:var(--txt-45);text-align:center;direction:ltr;min-width:74px}
 .clock b{color:var(--txt);font-weight:500}
 .cta-mini{margin-inline-start:auto}
@@ -270,9 +273,9 @@ footer.site-end{border-top:1px solid var(--line)}
       <img class="brandmark" src="assets/logo/lockup-on-dark.png" alt="SAVIMU" width="37" height="34">
     </a>
     <nav aria-label="ناوبری">
-      <a href="#live"><b>/01</b><span data-i18n="navLive">نمای زنده</span></a>
-      <a href="#connect"><b>/02</b><span data-i18n="navConnect">اتصال</span></a>
-      <a href="https://github.com/EPODONIOSz/SAVIMU" target="_blank" rel="noopener"><b>/03</b>GitHub</a>
+      <a href="#live" data-idx="/01"><span data-i18n="navLive">نمای زنده</span></a>
+      <a href="#connect" data-idx="/02"><span data-i18n="navConnect">اتصال</span></a>
+      <a href="https://github.com/EPODONIOSz/SAVIMU" data-idx="/03" target="_blank" rel="noopener"><span>GitHub</span></a>
     </nav>
     <div class="clock" aria-hidden="true"><b id="clockT">--:--:--</b><br>UTC</div>
     <div class="lang" id="lang">
@@ -296,7 +299,7 @@ footer.site-end{border-top:1px solid var(--line)}
     <p class="hero-tag" data-reveal style="--d:160ms" data-i18n="heroKicker">آینده حداقلی نیست. سیستماتیک است.</p>
     <p class="hero-p" data-reveal style="--d:240ms" data-i18n="heroSub">هر پروکسی با هندشیک واقعی تلگرام سنجیده می‌شود و کل فهرست هر ۳۰ دقیقه از نو ساخته می‌شود — بدون سرور، بدون واسطه، بدون ادعای بی‌اثبات.</p>
     <div class="hero-cta" data-reveal style="--d:320ms">
-      <a class="btn solid" href="#live"><span data-i18n="heroCta">مشاهدهٔ فهرست زنده</span> <span class="arw">↗</span></a>
+      <a class="btn solid" href="#live"><span data-i18n="heroCta">شروع روایت</span> <span class="arw">↗</span></a>
       <a class="btn" href="https://github.com/EPODONIOSz/SAVIMU" target="_blank" rel="noopener" data-i18n="heroGit">پایپ‌لاین در گیت‌هاب</a>
     </div>
   </div>
@@ -430,7 +433,7 @@ const I18N = {
   fa:{dir:"rtl",locale:"fa-IR",native:"فارسی",code:"FA",skip:"پرش به محتوای اصلی",navLive:"نمای زنده",navConnect:"اتصال",topCta:"اتصال سریع",
     heroTag:"// سیستم جمع‌آوری زنده",heroKicker:"آینده حداقلی نیست. سیستماتیک است.",
     heroSub:"هر پروکسی با هندشیک واقعی تلگرام سنجیده می‌شود و کل فهرست هر ۳۰ دقیقه از نو ساخته می‌شود — بدون سرور، بدون واسطه، بدون ادعای بی‌اثبات.",
-    heroCta:"مشاهدهٔ فهرست زنده",heroGit:"پایپ‌لاین در گیت‌هاب",
+    heroCta:"شروع روایت",heroGit:"پایپ‌لاین در گیت‌هاب",
     p1t:"تابع بر فرم",p1b:"هندشیک واقعی یا حذف؛ هیچ چیز نمایشی نیست.",
     p2t:"سیستم، نه شانس",p2b:"جمع‌آوری، پاک‌سازی و امتیازدهی همه خودکار است.",
     p3t:"شفافیت کامل",p3b:"خروجی خام خط لوله در شاخهٔ data عمومی است.",
