@@ -934,7 +934,7 @@ let LINKS = [], ST = null, FILTER = "all", PICK = 0, LINKMODE = "tg", PLATFORM =
 /* ================= data ================= */
 const DATA_BASE = "https://raw.githubusercontent.com/EPODONIOSz/SAVIMU/data/";
 async function getJSON(path) {
-  for (const base of [DATA_BASE, "./data/"]) {
+  for (const base of ["./data/", DATA_BASE]) {
     try { const r = await fetch(base + path, { cache: "no-store" }); if (r.ok) return r.json(); } catch { /* try next base */ }
   }
   throw new Error("fetch failed");
