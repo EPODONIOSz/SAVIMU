@@ -1,38 +1,58 @@
-# SAVIMU Bot Worker (P5.0)
+# SAVIMU Bot Worker (P6.0)
 
-ربات تلگرام **@SAVIMU_vbot** + مینی‌اپ + پنل ادمین روی Cloudflare Workers.
+ربات تلگرام **@SAVIMU_vbot** + سرچ اینلاین + رأی/ذخیره + کارت کانال + مینی‌اپ + پنل ادمین روی Cloudflare Workers.
+معماری پورت‌شده از ربات اریستون (D8–D12) با انطباق به دامنهٔ پروکسی SAVIMU.
 
 ## معماری
 
 ```
 Telegram webhook ──▶ Worker (savimu-bot.ariston-vbot.workers.dev)
-                       ├── POST /webhook/<secret>   وبهوک بات (secret_token header)
-                       ├── GET  /app                مینی‌اپ (RTL فارسی، پالت برند)
-                       ├── GET  /panel              پنل ادمین (initData + cfg:admin)
-                       ├── GET  /api/data           خروجی پایپ‌لاین (کش KV ۱۰ دقیقه + stale fallback)
-                       ├── GET  /api/stats           خلاصهٔ آمار
-                       ├── GET  /health              سلامت سرویس
-                       ├── POST /api/admin/*         overview / broadcast / cache-clear / test-notify / digest-run
-                       ├── cron 30 20 * * * (۲۴:۰۰ تهران) → دایجست روزانه
-                       │   ⚠️ سقف ۵ کرونِ پلن رایگان اکانت پر است؛ دایجست فعلاً ادمین‌ترگیگر است
-                       │   (/digest یا دکمهٔ پنل) — scheduled در کد خفته و با آزادشدن جا خودکار فعال می‌شود
-                       └── KV (savimu-kv): cache:data · cache:data:stale · subs · cfg:admin · digest:last_sent
+                       ├── POST /webhook/<secret>   وبهوک (message + callback_query + inline_query)
+                       ├── GET  /app                مینی‌اپ (تب فهرست/مال من، رأی، ذخیره، فیلترها)
+                       ├── GET  /panel              پنل ادمین (تایل کاربران/کانال + Audit + کارت کانال)
+                       ├── GET  /api/data           خروجی پایپ‌لاین (کش KV ۱۰ دقیقه + stale fallback + hash هر ردیف)
+                       ├── GET  /api/votes?h=…      شمارش رأی به‌صورت batch (عمومی)
+                       ├── GET  /api/profile        پروفایل کاربر (initData) — رأی‌ها و ذخیره‌ها
+                       ├── GET  /api/favs           فهرست ذخیره‌شده‌ها (با پاک‌سازی مرده‌ها)
+                       ├── POST /api/vote          ثبت رأی 👍/👎 (initData)
+                       ├── POST /api/fav           toggle ذخیره ⭐ (initData، سقف ۵۰)
+                       ├── POST /api/admin/*       overview / broadcast / cache-clear / test-notify / digest-run / channel-card
+                       ├── cron 30 20 * * * (۲۴:۰۰ تهران) → دایجست + کارت کانال + favDeathScan + lateRunCheck
+                       │   ⚠️ سقف ۵ کرونِ پلن رایگان اکانت پر است؛ فعلاً ادمین‌ترگیگر
+                       │   (/digest و /post یا دکمه‌های پنل) — scheduled در کد خفته و با آزادشدن جا خودکار فعال می‌شود
+                       └── KV (savimu-kv): cache:data(:stale) · subs · user:<id> · fb:<hash> · cfg:bot · cfg:admin ·
+                           idx:users · audit:log · digest:last_sent · ch:card:lastday · fs:lastday · lr:lastalert
 
 منبع داده: شاخهٔ data — best.json / stats.json / heartbeat.json / sources-health.json
 ```
+
+## قابلیت‌های P6.0 (DNA اریستون)
+
+- **منوی اصلی** با دکمه‌های کال‌بکی (برترین‌ها / وضعیت / مال من / گزارش روزانه / مینی‌اپ / راهنما / زبان)
+- **سرچ اینلاین**: `@SAVIMU_vbot gold faketls` یا `نقره` یا متن آزاد سرور — تا ۲۰ کارت با دکمهٔ اتصال، `is_personal`
+- **صفحه‌بندی /best** (۳ پروکسی در صفحه، ناوبری ◀️▶️) + هر کارت: دکمهٔ اتصال، **رأی 👍/👎** (زیر هر کارت، به‌روزرسانی زنده) و **⭐ ذخیره**
+- **/my** — ذخیره‌شده‌های کاربر؛ هش‌های مرده خودکار حذف و اعلام می‌شوند
+- **i18n fa/en** — `/lang en` یا دکمهٔ زبان؛ پیش‌فرض فارسی
+- **کارت روزانهٔ کانال** — `/channel @name` (ادمین) + `/post` یا دکمهٔ پنل؛ گارد یک‌بار-در-روز
+- **favDeathScan** — هر شب اسکن ذخیره‌شده‌های همهٔ کاربران؛ منقضی‌ها حذف و به کاربر اطلاع داده می‌شود (الگوی Ariston)
+- **lateRunCheck** — اگر اسنپ‌شات data بیش از ۱۲۰ دقیقه کهنه شود، ادمین‌ها هشدار می‌گیرند (گارد هر ۶ ساعت)
+- **Audit log** — شروع/عضویت/رأی/ذخیره/برودکست/کانال… (سقف ۶۰، TTL ۹۰ روز) در پنل ادمین
+- **دستورهای ادمین**: `/digest` `/post` `/channel` `/broadcast <متن>` `/audit` `/panel`
 
 ## دستورهای بات
 
 | دستور | کارکرد |
 |---|---|
-| `/start` | خوش‌آمد + دکمهٔ مینی‌اپ و گیت‌هاب |
-| `/best` | ده پروکسی برتر (طلا) با دکمهٔ اتصال `t.me/proxy` |
-| `/status` | وضعیت پایپ‌لاین (زنده، رده‌ها، RTT، منابع، آخرین ران) |
-| `/subscribe` | عضویت در دایجست روزانه (هر شب ۲۴:۰۰ تهران) |
-| `/unsubscribe` | لغو عضویت |
-| `/app` | دکمهٔ باز کردن مینی‌اپ |
-| `/panel` | پنل مدیریت — فقط ادمین‌های `cfg:admin` (رد شدن، ID فرستنده را نشان می‌دهد) |
-| `/digest` | ارسال دستی دایجست روزانه به مشترکین — فقط ادمین (جای کرون تا آزادشدن سقف) |
+| `/start` | منوی اصلی |
+| `/best [gold\|silver\|bronze]` | برترین‌های زنده با رأی/ذخیره و صفحه‌بندی |
+| `/my` | پروکسی‌های ذخیره‌شدهٔ من |
+| `/status` | وضعیت پایپ‌لاین (زنده، رده‌ها، RTT، قرنطینه/نجات، منابع، سن ران) |
+| `/subscribe` / `/unsubscribe` | دایجست روزانه (۲۴:۰۰ تهران) |
+| `/lang fa\|en` | زبان |
+| `/app` | مینی‌اپ |
+| `/help` | راهنما |
+| `/panel` | پنل مدیریت — فقط ادمین‌های `cfg:admin` |
+| `/digest` `/post` `/channel` `/broadcast` `/audit` | فقط ادمین |
 
 ## ادمین‌ها
 
@@ -44,7 +64,7 @@ Telegram webhook ──▶ Worker (savimu-bot.ariston-vbot.workers.dev)
 درج در CF با REST API (بدون wrangler):
 
 ```bash
-# metadata: bindings (KV + secret_text BOT_TOKEN/WEBHOOK_SECRET) + triggers crons
+# metadata: bindings (KV + secret_text BOT_TOKEN/WEBHOOK_SECRET)
 # پارت: worker.js با filename صریح و content-type application/javascript+module
 curl -X PUT "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/scripts/savimu-bot" \
   -H "Authorization: Bearer $CF_API_TOKEN" \
@@ -56,13 +76,15 @@ curl -X PUT "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/s
 - در آپلودهای بعدی `keep_bindings: ["secret_text"]` برای حفظ سکرت‌ها.
 - `filename=worker.js` صریح باشد وگرنه «No such module».
 - فعال‌سازی workers.dev: `POST /workers/scripts/savimu-bot/subdomain {"enabled":true}`.
+- وبهوک: `allowed_updates=["message","callback_query","inline_query"]`.
 
 ## تست‌ها
 
-`node test_worker.mjs` — ۴۵ ادعا: مارکرها، parse اسکریپت inline (تلهٔ escape D8.0.1)،
-api/data زنده/قفل + پارس سکرت از داخل link (فرم best.json)، stale fallback،
-verify دوگانهٔ initData (رسمی/legacy/دست‌کاری/غیرادمین)،
-وبهوک (سکرت غلط/دستور ناشناس)، subscribe/unsubscribe، دایجست (ارسال + idempotent + ادمین‌ترگیگر).
+`node test_worker.mjs` — ۸۵ ادعا: مارکرها و نسخه‌ها، parse اسکریپت inline (تلهٔ escape D8.0.1)،
+api/data زنده/قفل + پارس سکرت از داخل link + hash ردیف‌ها، stale fallback،
+verify دوگانهٔ initData، وبهوک، subscribe/unsubscribe، دایجست (idempotent + ادمین‌ترگیگر)،
+صفحه‌بندی best، رأی/ذخیره با کال‌بک، سرچ اینلاین (fa/en/خالی)، /my + پاک‌سازی مرده‌ها،
+APIهای کاربر (profile/fav/vote/votes-batch + auth)، زبان، audit، کارت کانال، تایم‌کویی تهران.
 
 ## قرارداد
 
