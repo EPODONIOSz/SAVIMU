@@ -1,26 +1,4388 @@
 {
-  "version": 1,
-  "updated": "2026-12-15",
-  "channels": [
-    { "name": "ProxyMTProto",   "enabled": true, "note": "regular proxy posts, DigitalResistance feed" },
-    { "name": "mtpro_xyz",      "enabled": true, "note": "official mtpro.xyz channel, ~213k members" },
-    { "name": "TelMTProto",     "enabled": true, "note": "fa/en high-speed proxy feed" },
-    { "name": "MTProtoProxies", "enabled": true, "note": "tgFans network free list" },
-    { "name": "mtp4tg",         "enabled": true, "note": "public resources + own servers" }
-  ],
-  "repos": [
-    { "repo": "ALIILAPRO/MTProtoProxy",      "files": ["mtproto.txt"],                 "branches": ["main", "master"], "enabled": true },
-    { "repo": "SoliSpirit/mtproto",          "files": ["all_proxies.txt", "verified.txt"], "branches": ["main", "master"], "enabled": true },
-    { "repo": "Grim1313/mtproto-for-telegram", "files": ["README.md"],                "branches": ["main", "master"], "enabled": true, "note": "fallback probe; source-health reports if unreachable" }
-  ],
-  "apis": [
-    { "name": "mtpro.xyz", "url": "https://mtpro.xyz/api/?type=mtproto", "enabled": false, "note": "Cloudflare-403 from some networks; retest from Actions runner before enabling" }
-  ],
-  "user_channels": [],
-  "limits": {
-    "channel_pages": 2,
-    "request_delay_s": [1.5, 3.0],
-    "max_per_source": 400,
-    "http_timeout_s": 15
+ "version": 2,
+ "updated": "2026-12-16",
+ "counts": {
+  "channels_text_verified": 220,
+  "channels_button_feed": 280,
+  "repos": 115,
+  "repo_files": 204,
+  "total_sources": 615
+ },
+ "channels": [
+  {
+   "name": "proxyskull",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 562 text proxy links"
+  },
+  {
+   "name": "zprxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 562 text proxy links"
+  },
+  {
+   "name": "proxymtprotoir",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 450 text proxy links"
+  },
+  {
+   "name": "foxyproxytg",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 446 text proxy links"
+  },
+  {
+   "name": "kupuproxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 414 text proxy links"
+  },
+  {
+   "name": "proxy_telegramt",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 382 text proxy links"
+  },
+  {
+   "name": "socks5_proxy24",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 376 text proxy links"
+  },
+  {
+   "name": "v2xay",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 329 text proxy links"
+  },
+  {
+   "name": "whiddify",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 328 text proxy links"
+  },
+  {
+   "name": "rjsxrd",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 324 text proxy links"
+  },
+  {
+   "name": "rtproto",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 313 text proxy links"
+  },
+  {
+   "name": "proxy_qavi",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 303 text proxy links"
+  },
+  {
+   "name": "netcoreofficial_kanal",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 286 text proxy links"
+  },
+  {
+   "name": "proxytel_fast",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 279 text proxy links"
+  },
+  {
+   "name": "ohvpn",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 270 text proxy links"
+  },
+  {
+   "name": "vpnmasi",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 270 text proxy links"
+  },
+  {
+   "name": "proxy_telegram6",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 260 text proxy links"
+  },
+  {
+   "name": "taziyanteam",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 245 text proxy links"
+  },
+  {
+   "name": "azarbayjab1",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 239 text proxy links"
+  },
+  {
+   "name": "iroproxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 238 text proxy links"
+  },
+  {
+   "name": "v222ray",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 234 text proxy links"
+  },
+  {
+   "name": "v2raycollector",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 232 text proxy links"
+  },
+  {
+   "name": "infotech_vk",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 224 text proxy links"
+  },
+  {
+   "name": "addaptvpn",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 217 text proxy links"
+  },
+  {
+   "name": "proxyvpn11",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 214 text proxy links"
+  },
+  {
+   "name": "proxylistfree",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 213 text proxy links"
+  },
+  {
+   "name": "internet_free_t0p",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 200 text proxy links"
+  },
+  {
+   "name": "solvpn",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 195 text proxy links"
+  },
+  {
+   "name": "farsiproxi",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 191 text proxy links"
+  },
+  {
+   "name": "russia_vp",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 176 text proxy links"
+  },
+  {
+   "name": "proxytelegram",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 171 text proxy links"
+  },
+  {
+   "name": "irproxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 171 text proxy links"
+  },
+  {
+   "name": "tolakwttt",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 167 text proxy links"
+  },
+  {
+   "name": "mtproxy4free",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 160 text proxy links"
+  },
+  {
+   "name": "tgmtproxylol",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 160 text proxy links"
+  },
+  {
+   "name": "vavanproxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 157 text proxy links"
+  },
+  {
+   "name": "mt_proxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 155 text proxy links"
+  },
+  {
+   "name": "anonymouskeys",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 152 text proxy links"
+  },
+  {
+   "name": "v2ray3",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 152 text proxy links"
+  },
+  {
+   "name": "express_freevpn",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 149 text proxy links"
+  },
+  {
+   "name": "proxystoremt11",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 145 text proxy links"
+  },
+  {
+   "name": "qrv2ray",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 142 text proxy links"
+  },
+  {
+   "name": "mtp_roto",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 139 text proxy links"
+  },
+  {
+   "name": "setproxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 139 text proxy links"
+  },
+  {
+   "name": "unlimitconfig",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 136 text proxy links"
+  },
+  {
+   "name": "free_nettm",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 132 text proxy links"
+  },
+  {
+   "name": "filtershekan_channel",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 131 text proxy links"
+  },
+  {
+   "name": "harfbzaniiim",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 130 text proxy links"
+  },
+  {
+   "name": "darkproxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 119 text proxy links"
+  },
+  {
+   "name": "shadowproxy66",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 118 text proxy links"
+  },
+  {
+   "name": "ada_free_connect",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 115 text proxy links"
+  },
+  {
+   "name": "pinkproxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 111 text proxy links"
+  },
+  {
+   "name": "limemtprotoproxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 110 text proxy links"
+  },
+  {
+   "name": "memtproxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 108 text proxy links"
+  },
+  {
+   "name": "mproxyfree",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 108 text proxy links"
+  },
+  {
+   "name": "mtproto_mtproxy_telegram",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 108 text proxy links"
+  },
+  {
+   "name": "gargabil",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 106 text proxy links"
+  },
+  {
+   "name": "mtpproxyirani",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 104 text proxy links"
+  },
+  {
+   "name": "phantomcreatevpn",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 104 text proxy links"
+  },
+  {
+   "name": "v2proxypvn",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 103 text proxy links"
+  },
+  {
+   "name": "free_vpn02",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 98 text proxy links"
+  },
+  {
+   "name": "vpn_ocean",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 98 text proxy links"
+  },
+  {
+   "name": "iranconnecting",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 80 text proxy links"
+  },
+  {
+   "name": "happvpn",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 76 text proxy links"
+  },
+  {
+   "name": "free_vpn123456",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 75 text proxy links"
+  },
+  {
+   "name": "telpj",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 72 text proxy links"
+  },
+  {
+   "name": "proxypj",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 72 text proxy links"
+  },
+  {
+   "name": "hi_proxy_iran",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 70 text proxy links"
+  },
+  {
+   "name": "ggvpnhop",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 68 text proxy links"
+  },
+  {
+   "name": "ultrasurf_12",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 62 text proxy links"
+  },
+  {
+   "name": "drproxy_channel",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 60 text proxy links"
+  },
+  {
+   "name": "ghostconfigz",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 60 text proxy links"
+  },
+  {
+   "name": "proxy_khabarr",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 60 text proxy links"
+  },
+  {
+   "name": "proxyzeno",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 60 text proxy links"
+  },
+  {
+   "name": "v2box_meli",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 60 text proxy links"
+  },
+  {
+   "name": "v2hubir",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 60 text proxy links"
+  },
+  {
+   "name": "v2ray_fd",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 60 text proxy links"
+  },
+  {
+   "name": "kamkarstore",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 59 text proxy links"
+  },
+  {
+   "name": "shadowsocks_phs",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 58 text proxy links"
+  },
+  {
+   "name": "v2ray_vpn_ir",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 58 text proxy links"
+  },
+  {
+   "name": "proxy_baad",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 54 text proxy links"
+  },
+  {
+   "name": "ipcf_proxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 52 text proxy links"
+  },
+  {
+   "name": "slashvpnfree",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 50 text proxy links"
+  },
+  {
+   "name": "ar14n24b",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 48 text proxy links"
+  },
+  {
+   "name": "v2rayroom",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 48 text proxy links"
+  },
+  {
+   "name": "v2rayvpn_wiregaurd",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 48 text proxy links"
+  },
+  {
+   "name": "bingo_vpn_chane",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 46 text proxy links"
+  },
+  {
+   "name": "proxy_seven",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 45 text proxy links"
+  },
+  {
+   "name": "ixiconfig",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 44 text proxy links"
+  },
+  {
+   "name": "configihapp",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 43 text proxy links"
+  },
+  {
+   "name": "vpnmega1",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 40 text proxy links"
+  },
+  {
+   "name": "hassan_saboorii",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 40 text proxy links"
+  },
+  {
+   "name": "mtproxyt",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 40 text proxy links"
+  },
+  {
+   "name": "myporoxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 40 text proxy links"
+  },
+  {
+   "name": "proxies_telega",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 40 text proxy links"
+  },
+  {
+   "name": "xoox_vpn",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 40 text proxy links"
+  },
+  {
+   "name": "allproconf",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 39 text proxy links"
+  },
+  {
+   "name": "kyravpn",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 38 text proxy links"
+  },
+  {
+   "name": "mtpro_xyz",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 38 text proxy links"
+  },
+  {
+   "name": "proxymtproto_tel",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 38 text proxy links"
+  },
+  {
+   "name": "pizmod",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 37 text proxy links"
+  },
+  {
+   "name": "entrynet",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 36 text proxy links"
+  },
+  {
+   "name": "hiddify_nexttt",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 36 text proxy links"
+  },
+  {
+   "name": "outlineopenkey",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 36 text proxy links"
+  },
+  {
+   "name": "tproxyru",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 36 text proxy links"
+  },
+  {
+   "name": "configsduke",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 34 text proxy links"
+  },
+  {
+   "name": "exclusive_vpn_100",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 34 text proxy links"
+  },
+  {
+   "name": "quantom_vpn_100",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 34 text proxy links"
+  },
+  {
+   "name": "telmtproto",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 33 text proxy links"
+  },
+  {
+   "name": "proxxyqq",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 33 text proxy links"
+  },
+  {
+   "name": "vpn_click",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 33 text proxy links"
+  },
+  {
+   "name": "halyava_vpnz",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 32 text proxy links"
+  },
+  {
+   "name": "notorvpn",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 32 text proxy links"
+  },
+  {
+   "name": "nim_vpn_ir",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 32 text proxy links"
+  },
+  {
+   "name": "protoproxy01",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 32 text proxy links"
+  },
+  {
+   "name": "onessr",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 32 text proxy links"
+  },
+  {
+   "name": "proxymtproto",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 31 text proxy links"
+  },
+  {
+   "name": "config_fre",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 30 text proxy links"
+  },
+  {
+   "name": "dalton_ping",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 30 text proxy links"
+  },
+  {
+   "name": "vpn_shield",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 30 text proxy links"
+  },
+  {
+   "name": "client_incy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 28 text proxy links"
+  },
+  {
+   "name": "oneclickvpnkeys",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 28 text proxy links"
+  },
+  {
+   "name": "proxytelegram_rus",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 28 text proxy links"
+  },
+  {
+   "name": "v2rayng_021",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 28 text proxy links"
+  },
+  {
+   "name": "v2ryng01",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 28 text proxy links"
+  },
+  {
+   "name": "confing_proxi1",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 27 text proxy links"
+  },
+  {
+   "name": "azadionet",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 26 text proxy links"
+  },
+  {
+   "name": "mtpproxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 26 text proxy links"
+  },
+  {
+   "name": "netaccount",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 26 text proxy links"
+  },
+  {
+   "name": "telemt_free_proxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 26 text proxy links"
+  },
+  {
+   "name": "unblock_tech",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 26 text proxy links"
+  },
+  {
+   "name": "forall_proxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 25 text proxy links"
+  },
+  {
+   "name": "safenetir",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 23 text proxy links"
+  },
+  {
+   "name": "abc_vpn_configs",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 22 text proxy links"
+  },
+  {
+   "name": "fastnettools",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 22 text proxy links"
+  },
+  {
+   "name": "proxycrone",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 22 text proxy links"
+  },
+  {
+   "name": "webproxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 22 text proxy links"
+  },
+  {
+   "name": "crackbest2",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 21 text proxy links"
+  },
+  {
+   "name": "mtprotoproxies",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "proxyshub",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "autoaiproxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "daily_configs",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "npvfreeall",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "proxy_first_ru",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "proxyfreemtproto",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "telehelp",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "timenewsai",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "turbo_vpn_100",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "v2ray_iran",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "best_vpn_100",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "factory_vpn_100",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "global_vpn_100",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "golden_vpn_100",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "iranbadguys",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "mugt_vpn_100",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "proxy_vpn_100",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "rocket_vpn_100",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "telekom_vpn_100",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "tm_vpn_100",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "unique_vpn_100",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "universal_vpn_100",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "yeketak_vpn_100",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "vpn_tm_100",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 20 text proxy links"
+  },
+  {
+   "name": "bunker_kota",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 19 text proxy links"
+  },
+  {
+   "name": "accarmtproto",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 19 text proxy links"
+  },
+  {
+   "name": "configpluse",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 19 text proxy links"
+  },
+  {
+   "name": "mtproto_proxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 19 text proxy links"
+  },
+  {
+   "name": "mtproxystar",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 19 text proxy links"
+  },
+  {
+   "name": "theanixy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 19 text proxy links"
+  },
+  {
+   "name": "happkeyshuboriginal",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 18 text proxy links"
+  },
+  {
+   "name": "iproxychannel",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 18 text proxy links"
+  },
+  {
+   "name": "npv_tunnela",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 18 text proxy links"
+  },
+  {
+   "name": "proxyfree_ru",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 18 text proxy links"
+  },
+  {
+   "name": "v2raymelliii",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 18 text proxy links"
+  },
+  {
+   "name": "proxy_mtproto_vpns_free",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 17 text proxy links"
+  },
+  {
+   "name": "url_free_tg",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 17 text proxy links"
+  },
+  {
+   "name": "v2rayfree",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 17 text proxy links"
+  },
+  {
+   "name": "proxyfree",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 17 text proxy links"
+  },
+  {
+   "name": "mtproxy22_v2ray",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 16 text proxy links"
+  },
+  {
+   "name": "volantvpn",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 16 text proxy links"
+  },
+  {
+   "name": "kuntmxr",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 16 text proxy links"
+  },
+  {
+   "name": "mtp4tg",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 16 text proxy links"
+  },
+  {
+   "name": "net2proxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 16 text proxy links"
+  },
+  {
+   "name": "linktaklink",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 16 text proxy links"
+  },
+  {
+   "name": "kiava",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 15 text proxy links"
+  },
+  {
+   "name": "v2raynplus",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 15 text proxy links"
+  },
+  {
+   "name": "beshkan_proxy",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 12 text proxy links"
+  },
+  {
+   "name": "lexernet",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 11 text proxy links"
+  },
+  {
+   "name": "safenet_server",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 11 text proxy links"
+  },
+  {
+   "name": "sorenab2",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 11 text proxy links"
+  },
+  {
+   "name": "kvn_ot_rkn",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 10 text proxy links"
+  },
+  {
+   "name": "mtrproxytg",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 10 text proxy links"
+  },
+  {
+   "name": "oxnet_ir",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 10 text proxy links"
+  },
+  {
+   "name": "shadowflux2",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 10 text proxy links"
+  },
+  {
+   "name": "v2rayngvless",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 10 text proxy links"
+  },
+  {
+   "name": "freed0mconfigs",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 8 text proxy links"
+  },
+  {
+   "name": "napsternet_confing1",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 8 text proxy links"
+  },
+  {
+   "name": "persianvpnhub",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 8 text proxy links"
+  },
+  {
+   "name": "proxysnipe",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 8 text proxy links"
+  },
+  {
+   "name": "gidroski",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 7 text proxy links"
+  },
+  {
+   "name": "proxse11",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 6 text proxy links"
+  },
+  {
+   "name": "spikevpn",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 6 text proxy links"
+  },
+  {
+   "name": "xpnteam",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 6 text proxy links"
+  },
+  {
+   "name": "warpbs",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 6 text proxy links"
+  },
+  {
+   "name": "proxy_kafee",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 4 text proxy links"
+  },
+  {
+   "name": "vpn_free_pro",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 4 text proxy links"
+  },
+  {
+   "name": "dailycfg",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 3 text proxy links"
+  },
+  {
+   "name": "dadavpnn",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 3 text proxy links"
+  },
+  {
+   "name": "smartconfigs",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 3 text proxy links"
+  },
+  {
+   "name": "club_profsor",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 2 text proxy links"
+  },
+  {
+   "name": "freevpn444",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 2 text proxy links"
+  },
+  {
+   "name": "imarastey",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 2 text proxy links"
+  },
+  {
+   "name": "netzone_ir",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 2 text proxy links"
+  },
+  {
+   "name": "proxy_v2box",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 2 text proxy links"
+  },
+  {
+   "name": "yastorovsky",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 2 text proxy links"
+  },
+  {
+   "name": "yia1122",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 2 text proxy links"
+  },
+  {
+   "name": "h63bro",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 1 text proxy links"
+  },
+  {
+   "name": "proxii",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 1 text proxy links"
+  },
+  {
+   "name": "proxytgtestperiod5",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 1 text proxy links"
+  },
+  {
+   "name": "tg_ws_proxy_rs",
+   "enabled": true,
+   "tier": "text-verified",
+   "note": "auto-verified 2026-12-16: 1 text proxy links"
+  },
+  {
+   "name": "proxy",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "proxyfn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "proxytg",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "imtproto",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "proxy_pj",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "rojproxy",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "GAP_Proxy",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "gap_proxy",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "mtproto34",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "tmproxytg",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "webproxys",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "xrayproxy",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "happ_proxy",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpn_proxyz",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "MtpProxy_TM",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "adsproxynab",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "iRoProxySup",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "iiproxyiran",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "iroproxysup",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "itsallproxy",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "meli_proxyy",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "proxy_badss",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "proxyfiners",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "proxygogogo",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2trayproxy",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "bislullproxy",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "meli_proxyy1",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "proxy_hiddfy",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "proxycroneGP",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "proxycronegp",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "proxyymeliii",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "youneedproxy",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "foxyproxyadmin",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "iiproxyIranTab",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "meko_mtprotofix",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "proxygodratmand",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "share_proxy_001",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "mtproxy_everyday",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpn_proxy_custom",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "new_proxy_channel",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "tab_sponsor_proxy",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "free_proxy_configs",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "new_proxy_channell",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "proxy_tm_unlimited",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "proxymtproto_russia",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "proxyandvpnofficial1",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "nationalproxytelegram",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpns",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "TGJHS",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "VPNX4",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "jkvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "socks",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "tgcnz",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "wbnet",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "x0net",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "ADVPNN",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "MTFVPN",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "fnet00",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "isvvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "jd_vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "ookvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "rvpnus",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "srcvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "tg_x64",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "trvpn1",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vmessq",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpn451",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpn_xw",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnhat",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnx1x",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnx44",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "wvfvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "xv2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "znetai",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "Ash_Net",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "IDOLvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "ISVvpn2",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "Max4VPN",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "NTGreen",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "Pov2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "ablnet7",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "achavpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "arv2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "azadnet",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "cov2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "filmnet",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "freekvn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "frv2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "h110vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "hat_vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "hin_vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "i3V2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "ipv2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "ixv2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "joonvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "kia_net",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "max4vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "mrvpnam",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "msv2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "netnewz",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "ruvovpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "son_vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "tgmonet",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "tgx_log",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "uinqvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2ray03",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2rayan",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2rayn5",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2raytz",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vlessdo",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpn4iri",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpn_443",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpn_cat",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnaloo",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnferi",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpngoma",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnlime",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnpool",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "wlrustg",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "xbitvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "xiv2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "AmirSNet",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "DefyxVPN",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "IRVLESS4",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "LiLi_VPN",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "LoudeVPN",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "MgVpn_ch",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "ModulVPN",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "OwtlaNet",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "Roxifree",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "SRCVPNGP",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "Sobi_Vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "V2ray_Ai",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "V2ray_ai",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "ZhilaVPN",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "abdy_vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "accarvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "asak_vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "avaalvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "configms",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "cook_vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "defyxvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "eliv2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "evay_vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "flyv2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "frev2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "fvnetvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "g0dv2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "gtsvpntm",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "iSafeNet",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "iSafenet",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "irCONFIG",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "isafenet",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "keyvless",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "lagvpn13",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "lvchavpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "mappfree",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "mdvpn184",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "modulvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "moft_vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "mtconfig",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "net2prox",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "scalavpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "telegram",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "uniqvpnn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2_vmess",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2ray030",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2ray033",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2ray_83",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2ray_ar",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2ray_tz",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2rayngn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2rayroz",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2rayvlp",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vlessdoo",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vlessrus",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vmessorg",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vmessvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpn4ir_1",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpn_alex",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpn_arta",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpn_ioss",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnhouse",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnlearn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnplanB",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnruss1",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnsanya",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnsmega",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "xrayfree",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "ADV2RAYNG",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "AmyraxVPN",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "Config_Ad",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "CyberVPNs",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "GOD_V2RAY",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "NET_SPOOF",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "OWNVPNIOS",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "OWNVPNWIN",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "SIL3NTVPN",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "SP_KIANET",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "Sp_KiaNet",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "Stevenvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "V2Ray_4IR",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "ajiasuvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "argo_vpn1",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "argo_vpnn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "autoaivpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "bidal_vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "config_Ad",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "config_ad",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "digiv2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "drvpn_net",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "enjov_vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "entrynetn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "fox_vpn66",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "foxie_vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "free1_vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "free_incy",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "freeirant",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "freeland8",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "freevpnjd",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "godvpn888",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "gp_config",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "hamedvpns",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "hormozvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "injastvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "iplanvpnn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "iranv2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "iranvpnet",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "jokerrvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "maramivpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "melov2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "msv2raynp",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "netblocks",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "nethoster",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "netifyvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "networkti",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "paper_vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "qulianvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "raviranet",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "rezaetvpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "saghivpnx",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "savagenet",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "sobyv2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "spike_vpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "splatevpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "svfreenet",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "swiftgram",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "taynnovpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "tls_v2ray",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "ultranett",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2freevpn",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2ray1_ng",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2ray_4ir",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2ray_new",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2ray_sub",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2rayng_v",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2rayngte",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2raytun0",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2rayvpn2",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "v2rayvpn8",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vipvpnsia",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vmessir4n",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vmessiran",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "volantnet",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpn_beast",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpn_hubtm",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpn_skolp",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpn_solve",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnhubtmt",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnnfngnb",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnplusee",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnprosec",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnprosub",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "vpnstable",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "zhujuenet",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "AetheraVPN",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "CONFIGMOFT",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "FluxVPNSup",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
+  },
+  {
+   "name": "FreeJennie",
+   "enabled": true,
+   "tier": "alive-button-feed",
+   "note": "alive 2026-12-16; proxies posted via inline buttons (no text links) — health-tracked"
   }
+ ],
+ "repos": [
+  {
+   "repo": "0xRadikal/Free-Telegram-Proxy",
+   "files": [
+    "all/tg.txt",
+    "classic/tg.txt",
+    "countries/AE.txt",
+    "countries/CA.txt",
+    "countries/EE.txt",
+    "countries/GR.txt",
+    "countries/HK.txt",
+    "countries/LT.txt",
+    "countries/LU.txt",
+    "countries/LV.txt",
+    "countries/RO.txt",
+    "countries/SG.txt",
+    "countries/US.txt",
+    "faketls/tg.txt",
+    "fast/tg.txt",
+    "resilient/tg.txt",
+    "secure/tg.txt",
+    "stable/tg.txt",
+    "top50.txt",
+    "verified/tg.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "10ium/VpnClashFaCollector",
+   "files": [
+    "src/telegram/Myporoxy/messages.txt",
+    "src/telegram/darkproxy/messages.txt",
+    "src/telegram/neo_proxy/messages.txt",
+    "src/telegram/persianvpnhub/messages.txt",
+    "src/telegram/theAnixy/messages.txt",
+    "sub/Capoit/tg_windows.txt",
+    "sub/ConfigWireguard/tg_windows.txt",
+    "sub/DarcProxy/tg_android.txt",
+    "sub/DarcProxy/tg_windows.txt",
+    "sub/Father_vpn/tg.txt",
+    "sub/Masyakata/tg_android.txt",
+    "sub/Myporoxy/tg.txt",
+    "sub/ProxySkull/tg.txt",
+    "sub/SPEEDS_VPN1/tg_windows.txt",
+    "sub/V2Ray_Tz/tg_android.txt",
+    "sub/all/tg_android.txt",
+    "sub/neo_proxy/tg.txt",
+    "sub/theAnixy/tg.txt",
+    "sub/v2FreeHub/tg_android.txt",
+    "sub/vasl_bashim/tg_android.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "2FrogsStudio/mtproto-installer",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "7kylor/mtprotoproxy-go",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "ALIILAPRO/MTProtoProxy",
+   "files": [
+    "mtproto.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "AlexMelanFromRingo/tg-proxy",
+   "files": [
+    "docs/FAKE_TLS.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "AnnenkovLabs/girl-agent",
+   "files": [
+    "CHANGELOG.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Argh94/Proxy-List",
+   "files": [
+    "MTProto.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Argh94/telegram-proxy-scraper",
+   "files": [
+    "proxy.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Au1rxx/free-ssr-v2ray",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "BomBilka1/tgwsproxy",
+   "files": [
+    "docs/EN/README.docker.md",
+    "docs/RU/README.docker.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Chistovik92/HydraVPN",
+   "files": [
+    "docs/ROUTING.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Chumbayoumba/free-mtproto-proxy",
+   "files": [
+    "mtproto.json",
+    "proxy-list.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Chumbayoumba/free-telegram-proxy-russia-2026",
+   "files": [
+    "proxy-list.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Daigren/tg-ws-proxy-android",
+   "files": [
+    "docs/EN/README.docker.md",
+    "docs/RU/README.docker.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "DepMSK37/proxy-list",
+   "files": [
+    "proxy_eu.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Dushnilin/tachyon-ui",
+   "files": [
+    "CHANGELOG.ru.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "ERITEK/The-VPS-of-Eli",
+   "files": [
+    "tools/golden/expected/mtp_list.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Egor051/vpnbot",
+   "files": [
+    "docs/proxy.md",
+    "docs/proxy.ru.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "ErfanBahramali/tping",
+   "files": [
+    "proxies.example.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "FLAT447/v2ray-lists",
+   "files": [
+    "blacklist.txt",
+    "sources/output/blacklist.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Flowseal/tg-ws-proxy",
+   "files": [
+    "docs/EN/README.docker.md",
+    "docs/RU/README.docker.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "FunNikitos/Vlessich",
+   "files": [
+    "docs/plan-stage-1.md",
+    "docs/plan-stage-9.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Internet-Helper/MTProto-MTProxy-Telegram",
+   "files": [
+    "README.en.md",
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Jolids/Zapret-Hub",
+   "files": [
+    "runtime/tg-ws-proxy/docs/README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Kirillka645/KupuProxy",
+   "files": [
+    "proxy-feeds/aliilapro_mtproto.txt",
+    "proxy-feeds/dubblebyte_all.txt",
+    "proxy-feeds/dubblebyte_proxies.json",
+    "proxy-feeds/kort_all.txt",
+    "proxy-feeds/kort_eu.txt",
+    "proxy-feeds/kort_ru.txt",
+    "proxy-feeds/kort_verified.json",
+    "proxy-feeds/mtproto_merged.txt",
+    "proxy-feeds/radikal_top100.txt",
+    "proxy-feeds/shablin_valid.json",
+    "proxy-feeds/shablin_valid.txt",
+    "proxy-feeds/tgmtproxy.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Liafanx/MTProxyL",
+   "files": [
+    "api.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Liki4/subconverter-rs",
+   "files": [
+    "fuzz/seeds/explode/telegram_proxy.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "LoneKingCode/free-proxy-db",
+   "files": [
+    "proxies/mtproto.json",
+    "proxies/mtproto.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "MS-Prime-Tech-Services/Telegram-Proxy-Manager",
+   "files": [
+    "docs/proxy_links.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Mistgate/mistgate",
+   "files": [
+    "docs/zh/guide/mtproto.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Nimku/Mtproxy-finder-app",
+   "files": [
+    "proxy-feeds/kort_ru.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Rainman69/MTPCH",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "SadinKai/mtproto-proxy-finder",
+   "files": [
+    "examples/sample_working.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "SamNet-dev/MTProxyMax",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Shayanthn/V2ray-Tester-Pro",
+   "files": [
+    "TELEGRAM_PROXY_SETUP.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "SkyDeaD/mtproto-reality-stack",
+   "files": [
+    "docs/04-services.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "SoliSpirit/SolVPN",
+   "files": [
+    "MTProto/all_proxies.txt",
+    "MTProto/verified.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "SoliSpirit/mtproto",
+   "files": [
+    "README.md",
+    "README_CN.md",
+    "README_FA.md",
+    "README_RU.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "T-r-3-M-0-L-0/Zapret2_based_by_bol-van",
+   "files": [
+    "tg-ws-proxy/docs/EN/FakeTlsNginx.md",
+    "tg-ws-proxy/docs/RU/FakeTlsNginx.md",
+    "tg-ws-proxy/docs/RU/README.docker.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Telegram-FZ-LLC/Telegram-Proxy",
+   "files": [
+    "proxies.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "TelegramMessenger/MTProxy",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Therealwh/MTPproxyLIST",
+   "files": [
+    "verified/proxy_all_tme_verified.txt",
+    "verified/proxy_all_verified.json",
+    "verified/proxy_all_verified.txt",
+    "verified/proxy_eu_verified.txt",
+    "verified/proxy_ru_verified.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Therealwh/MTProtoSERVER",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Unknown-sir/ironpanel",
+   "files": [
+    "docs/V2_0_5_PROTOCOL_DOMAINS.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "UzPython/telegram_proxy",
+   "files": [
+    "start_proxy.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "V2RayRoot/V2Root-Marketplace",
+   "files": [
+    "Config/mtproto.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "Vauth/mlmvpn_free",
+   "files": [
+    "docs/TELEGRAM-PROXY.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "WireCatLabs/cli-docs",
+   "files": [
+    "translations/tg/configuration-reference.es.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "WireCatLabs/tg-cli",
+   "files": [
+    "docs/configuration-reference.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "alex-celerius/tg-ws-proxy-ios",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "alexdoesh/mtproxy",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "aneek0/heroku-mcp",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "avatarDD/zapret-gui",
+   "files": [
+    ".claude/skills/telegram-tunnel/SKILL.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "bumbaRasch/telegram-proxy",
+   "files": [
+    "deploy.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "darkvibez456/mtproto-proxy-auto",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "deadboyccc/Burrow",
+   "files": [
+    "docs/DEPLOY.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "digitalchild/easy-server-scripts",
+   "files": [
+    "telegram-proxy/README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "dpibreaker/mtbolt",
+   "files": [
+    "docs/deployment/ipv6.md",
+    "docs/deployment/ipv6.ru.md",
+    "docs/getting-started/quickstart.ru.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "dpteam/AutoZapret",
+   "files": [
+    "docs/research/fluxroute.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "dxdyt/blog-web",
+   "files": [
+    "content/posts/MTProxy.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "eilvelia/pony-mtproxy",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "featherbisonunveil/tgws-proxy-1-7-3",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "foxhole-team/foxhole-guard",
+   "files": [
+    "foxhole-sample-smart-config/foxhole-smart-config.sample.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "free18/v2ray",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "freessr0/FREE-SSR",
+   "files": [
+    "README.MD"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "frstrtr/p2poolBCH",
+   "files": [
+    "TELEGRAM_BOT.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "goth7mog/MTProxy",
+   "files": [
+    "digitalocean/README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "greenpandorik/tgproxy-panel",
+   "files": [
+    "docs/setup.ru.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "hamismartsystems/Hami-Telegram-Proxy",
+   "files": [
+    "docs/domain_cloudflare_ssl.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "hardkor88/tg-ws-proxy-android-deepSeek-edition-",
+   "files": [
+    "docs/RU/README.docker.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "harichu/vps",
+   "files": [
+    "proxy/mtproxy_docker.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "inferno1978/Chimera-Project",
+   "files": [
+    "docs/faq/AI_ACCESS_TG_FAQ.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "itsproxyro/MTProxy-WEB",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "ivanovkonstantin949-png/tg-ws-proxy-service",
+   "files": [
+    "NOTES.md",
+    "docs/EN/README.docker.md",
+    "docs/RU/README.docker.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "janeblower/ours",
+   "files": [
+    "docs/usage/protocols/mtproto.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "kiineld/telemt-panel",
+   "files": [
+    "docs/superpowers/specs/2026-08-08-telemt-panel-design.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "kort0881/telegram-proxy-collector",
+   "files": [
+    "proxy_all.txt",
+    "proxy_list.txt",
+    "verified/proxy_all_verified.txt",
+    "verified/proxy_domain_verified.txt",
+    "verified/proxy_links.txt",
+    "verified/proxy_links_clean.txt",
+    "verified/proxy_ru_verified.txt",
+    "verified/proxy_us_verified.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "linux8a/Docker-Cuba",
+   "files": [
+    "mtproto-proxy/README.MD"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "liuchaowen/hugo-blog-papermod",
+   "files": [
+    "content/post/tech/2026-08-04/mtproto-fix-by-meko.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "mateo-ki/vproxy",
+   "files": [
+    "src/collector/telegram.rs"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "maybeknott/LumiNet",
+   "files": [
+    "docs/api/README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "mehdi-hexing/mehdi-hexing",
+   "files": [
+    "docs/topics/KataBumpMTProtoSetup.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "meniam/tg-cli",
+   "files": [
+    "docs/cli/daemon-and-auth.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "miaopasixx/tools-docx",
+   "files": [
+    "docs/posts/2024/005.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "mlmvpn/mlmvpn_android",
+   "files": [
+    "docs/TELEGRAM-PROXY.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "mreliseyyt/proxy-giver",
+   "files": [
+    "old.proxies.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "nickan/tg-ws-proxy-linux",
+   "files": [
+    "docs/RU/README.docker.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "nolaxe/install-MTProxy",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "novikovLDN/ATCbot",
+   "files": [
+    "docs/SUPPORT_TEMPLATES.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "peshk0v/Zapret-Zen",
+   "files": [
+    "runtime/tg-ws-proxy/docs/RU/FakeTlsNginx.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "phishdestroy/TgWitness",
+   "files": [
+    "docs/CONNECTION-SECURITY.md",
+    "docs/ru/CONNECTION-SECURITY.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "pohape/telegram-ru-proxy",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "rahgozar94725/MTProto-Checker",
+   "files": [
+    "CLAUDE.md",
+    "CONTEXT.md",
+    "SPEC.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "retroFWN/MTProto-ui",
+   "files": [
+    "docs.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "rsrini7/Learnings",
+   "files": [
+    "News/Security/Wireless-Device-Security-WhisperPair-CVE-2025-36911-2026.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "rxzsu/tg-ws-proxy-rust",
+   "files": [
+    "docs/FakeTlsNginx.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "shablin/mtproto-proxy",
+   "files": [
+    "data/raw_proxy.txt",
+    "data/valid_proxy.json",
+    "data/valid_proxy.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "shiyi-log/MTProxyL",
+   "files": [
+    "CHANGELOG.md",
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "slonprivacy/legal-docs",
+   "files": [
+    "ru/knowledge/subscription/payment-without-telegram.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "teamgram/tginternals",
+   "files": [
+    "api/links.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "teleproxy/teleproxy",
+   "files": [
+    "docs/deployment/ipv6.md",
+    "docs/deployment/ipv6.ru.md",
+    "docs/getting-started/quickstart.ru.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "tgnav/tgwiki",
+   "files": [
+    "src/proxy.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "thekhabaroff/MTProto",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "tlgrcli/tlgr",
+   "files": [
+    "AGENT.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "ugDeDe/sharedd",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "urtaevS/scripts",
+   "files": [
+    "proxy/README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "vimagick/dockerfiles",
+   "files": [
+    "mtproto.zig/README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "watzon/tgmcp",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "whoahaow/rjsxrd",
+   "files": [
+    "source/config/tg_proxies.txt"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "wikinikht/YADRO",
+   "files": [
+    "docs/EN/README.docker.md",
+    "docs/RU/README.docker.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "yzewe/mtproto-checker",
+   "files": [
+    "README.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "zakky8/mtproto-proxy-pro",
+   "files": [
+    "design/2026-06-23-mtproto-proxy-pro-design.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "zapret-discordyoutube/todo",
+   "files": [
+    "Zapret/mtproto/03-telemt.md",
+    "mtproxy/faketls-relay-diagnosis.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  },
+  {
+   "repo": "zhiyu1998/rrorange-and-friends-weekly",
+   "files": [
+    "docs/posts/2024/005.md"
+   ],
+   "branches": [
+    "HEAD"
+   ],
+   "enabled": true,
+   "note": "auto-verified 2026-12-16"
+  }
+ ],
+ "apis": [
+  {
+   "name": "mtpro.xyz",
+   "url": "https://mtpro.xyz/api/?type=mtproto",
+   "enabled": false,
+   "note": "Cloudflare-403 from some networks; retest from Actions runner before enabling"
+  }
+ ],
+ "user_channels": [],
+ "limits": {
+  "channel_pages": 2,
+  "request_delay_s": [
+   0.3,
+   0.8
+  ],
+  "max_per_source": 400,
+  "http_timeout_s": 15,
+  "collect_workers": 16
+ }
 }

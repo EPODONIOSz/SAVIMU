@@ -15,7 +15,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -28,14 +28,21 @@ jobs:
           pip install --quiet requests
           "git+https://github.com/alimghmi/mtproxychecker.git"
 
-      - name: Collect candidates
-        run: python scripts/collector.py --sources sources.json --out artifacts/candidates_raw.json
+      - name: Fetch admin panel pipeline config
+        run: |
+          mkdir -p artifacts
+          curl -fsS --max-time 20 "https://savimu-bot.ariston-vbot.workers.dev/api/pipeline-cfg" -o artifacts/pcfg.json \
+            || echo '{}' > artifacts/pcfg.json
+          echo "pipeline config:"; cat artifacts/pcfg.json
+
+      - name: Collect candidates (parallel)
+        run: python scripts/collector.py --sources sources.json --pcfg artifacts/pcfg.json --out artifacts/candidates_raw.json
 
       - name: Normalize and dedupe
         run: python scripts/normalize.py --in artifacts/candidates_raw.json --out artifacts/candidates.json
 
       - name: Validate (real MTProto handshake)
-        run: python scripts/validate.py --in artifacts/candidates.json --out artifacts/validated.json
+        run: python scripts/validate.py --in artifacts/candidates.json --pcfg artifacts/pcfg.json --out artifacts/validated.json
 
       - name: Fetch previous state
         run: |
@@ -48,7 +55,7 @@ jobs:
           fi
 
       - name: Score and build data files
-        run: python scripts/score.py --in artifacts/validated.json --state artifacts/state_prev.json --out publish
+        run: python scripts/score.py --in artifacts/validated.json --state artifacts/state_prev.json --pcfg artifacts/pcfg.json --out publish
 
       - name: Push data branch
         run: bash scripts/publish_data.sh

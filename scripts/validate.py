@@ -46,17 +46,35 @@ def main():
     ap.add_argument("--connect-timeout", type=float, default=3.0)
     ap.add_argument("--response-timeout", type=float, default=4.0)
     ap.add_argument("--limit", type=int, help="check only first N candidates (tests)")
+    ap.add_argument("--pcfg", default="", help="pipeline config JSON from the admin panel")
     args = ap.parse_args()
+
+    workers = args.workers
+    connect_t = args.connect_timeout
+    response_t = args.response_timeout
+    if args.pcfg:
+        try:
+            pc = json.load(open(args.pcfg, encoding="utf-8"))
+            if pc.get("validate_workers") is not None:
+                workers = max(1, int(pc["validate_workers"]))
+            if pc.get("connect_timeout") is not None:
+                connect_t = float(pc["connect_timeout"])
+            if pc.get("response_timeout") is not None:
+                response_t = float(pc["response_timeout"])
+            if pc.get("validate_limit") is not None:
+                args.limit = int(pc["validate_limit"])
+        except Exception:  # noqa: BLE001 — panel config is best-effort
+            pass
 
     data = json.load(open(args.inp, encoding="utf-8"))
     candidates = data["candidates"]
     if args.limit:
         candidates = candidates[: args.limit]
 
-    opts = CheckOptions(connect_timeout=args.connect_timeout,
-                        response_timeout=args.response_timeout)
+    opts = CheckOptions(connect_timeout=connect_t,
+                        response_timeout=response_t)
     results = []
-    with cf.ThreadPoolExecutor(max_workers=args.workers) as pool:
+    with cf.ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {pool.submit(check_one, c, opts): c for c in candidates}
         for fut in cf.as_completed(futures):
             results.append(fut.result(timeout=30))
