@@ -40,7 +40,23 @@ def main():
     ap.add_argument("--state", default="artifacts/state_prev.json")
     ap.add_argument("--out", default="publish")
     ap.add_argument("--run-id", default="")
+    ap.add_argument("--pcfg", default="", help="pipeline config JSON from the admin panel")
     args = ap.parse_args()
+
+    gold_rtt_ms = GOLD_RTT_MS
+    gold_streak_min = 3
+    quarantine_after = QUARANTINE_AFTER
+    if args.pcfg:
+        try:
+            pc = json.load(open(args.pcfg, encoding="utf-8"))
+            if pc.get("gold_rtt_ms") is not None:
+                gold_rtt_ms = int(pc["gold_rtt_ms"])
+            if pc.get("gold_streak_min") is not None:
+                gold_streak_min = int(pc["gold_streak_min"])
+            if pc.get("quarantine_after") is not None:
+                quarantine_after = int(pc["quarantine_after"])
+        except Exception:  # noqa: BLE001 — panel config is best-effort
+            pass
 
     data = json.load(open(args.inp, encoding="utf-8"))
     try:
@@ -66,7 +82,7 @@ def main():
                 rec["quarantined"] = False
                 rescued.append(k)
             streak, rtt = rec["streak"], r.get("rtt_ms")
-            if streak >= 3 and rtt is not None and rtt <= GOLD_RTT_MS:
+            if streak >= gold_streak_min and rtt is not None and rtt <= gold_rtt_ms:
                 r["tier"] = "gold"
             elif streak >= 1:
                 r["tier"] = "silver"
@@ -77,7 +93,7 @@ def main():
             rec["dead_streak"] = int(rec.get("dead_streak", 0)) + 1
             rec["dead_total"] = int(rec.get("dead_total", 0)) + 1
             rec["streak"] = 0
-            if rec["dead_streak"] >= QUARANTINE_AFTER:
+            if rec["dead_streak"] >= quarantine_after:
                 rec["quarantined"] = True
         rec["first_seen"] = rec.get("first_seen") or r.get("first_seen")
         proxies[k] = rec
