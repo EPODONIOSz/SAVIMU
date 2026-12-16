@@ -12,7 +12,7 @@
  * (No raw "\n" escapes inside the embedded HTML template literals — see Ariston D8.0.1 lesson.)
  */
 
-const BUILD = "P6.0";
+const BUILD = "P6.1";
 const WORKER_BASE = "https://savimu-bot.ariston-vbot.workers.dev";
 const APP_URL = WORKER_BASE + "/app";
 const PANEL_URL = WORKER_BASE + "/panel";
@@ -218,7 +218,24 @@ const FA = {
   card_head: "📡 کارت روزانهٔ SAVIMU", card_top: "🥇 سه پروکسی برتر امروز:", card_nochan: "کانالی برای ارسال ثبت نشده است.",
   dead_note: "⚠️ سلام! بعضی از پروکسی‌های ذخیره‌شدهٔ تو منقضی شدند و از لیستت حذف کردم ({n} مورد). برای جایگزین تازه: /best",
   late_note: "🚨 هشدار: اسنپ‌شات data بیش از {m} دقیقه کهنه است — پایپ‌لاین یا سکدولر گیر دارد.",
-  unknown: "دستور نشناختم — /help رو بزن 😊"
+  unknown: "دستور نشناختم — /help رو بزن 😊",
+  panel_head: "🛠 پنل مدیریت SAVIMU",
+  panel_denied: "🚫 این بخش فقط برای مدیرهای ربات باز می‌شه.\n🪪 ID شما: {id}",
+  p_stats: "📊 آمار زنده", p_sources: "🩺 منابع", p_subs: "👥 مشترکین", p_audit: "🧾 Audit",
+  p_digest: "🌙 دایجست روزانه", p_card: "📺 کارت کانال", p_notify: "🔔 تست اعلان", p_cache: "🧹 پاک‌سازی کش",
+  p_bc: "📢 برودکست", p_set: "⚙️ تنظیمات", p_back: "◀️ بازگشت به منو", p_cancel: "❌ لغو",
+  p_bc_ask: "📢 متن برودکست را بفرست (HTML یا ساده). لغو با دکمهٔ زیر:",
+  p_bc_prev: "پیش‌نمایش برودکست — ارسال به {n} مشترکین؟",
+  p_bc_done: "📣 برودکست انجام شد — موفق {ok} · ناموفق {bad}",
+  p_bc_none: "پیش‌نویس برودکست پیدا نشد — از منو دوباره شروع کن.",
+  p_cache_ok: "🧹 کش پاک شد — بار بعدی مستقیم از شاخهٔ data می‌خواند",
+  p_notify_ok: "🔔 پیام تستی برایت فرستادم — چک کن",
+  p_subs_head: "👥 مشترکین دایجست ({n}) · کاربران شناخته‌شده: {u}",
+  p_sources_head: "🩺 سلامت منابع:",
+  p_digest_ask: "🌙 دایجست روزانه به همهٔ مشترکین اجرا شود؟",
+  p_digest_done: "📣 دایجست اجرا شد — ارسال‌شده: {s} · ناموفق: {f}{sk}",
+  p_set_head: "⚙️ تنظیمات فعلی:\n\n• کانال: {ch}\n• ساعات سکوت: {q}\n• آستانهٔ ران عقب: {lm} دقیقه\n\nتغییر: از وب‌پنل یا دستور /channel",
+  p_set_qoff: "خاموش", p_set_qon: "فعال {a}:00 تا {b}:00"
 };
 const EN = {
   start: "👋 Welcome to SAVIMU!\n\nLive MTProto proxy collector for Telegram — real MTProto handshake validation, republished every 30 minutes.\n\nPick from the menu or search: <code>@SAVIMU_vbot gold</code>",
@@ -253,7 +270,24 @@ const EN = {
   card_head: "📡 SAVIMU daily card", card_top: "🥇 Today's top three:", card_nochan: "No channel configured.",
   dead_note: "⚠️ Heads up: some of your saved proxies expired and were removed ({n}). Fresh ones: /best",
   late_note: "🚨 Alert: the data snapshot is {m}+ minutes stale — the pipeline or its scheduler is stuck.",
-  unknown: "Didn't get that — try /help 😊"
+  unknown: "Didn't get that — try /help 😊",
+  panel_head: "🛠 SAVIMU admin panel",
+  panel_denied: "🚫 Admins only.\n🪪 Your ID: {id}",
+  p_stats: "📊 Live stats", p_sources: "🩺 Sources", p_subs: "👥 Subscribers", p_audit: "🧾 Audit",
+  p_digest: "🌙 Daily digest", p_card: "📺 Channel card", p_notify: "🔔 Test notify", p_cache: "🧹 Clear cache",
+  p_bc: "📢 Broadcast", p_set: "⚙️ Settings", p_back: "◀️ Back", p_cancel: "❌ Cancel",
+  p_bc_ask: "📢 Send the broadcast text (HTML or plain). Cancel with the button below:",
+  p_bc_prev: "Broadcast preview — send to {n} subscribers?",
+  p_bc_done: "📣 Broadcast done — {ok} ok · {bad} failed",
+  p_bc_none: "Broadcast draft not found — start again from the menu.",
+  p_cache_ok: "🧹 Cache cleared — next read goes straight to the data branch",
+  p_notify_ok: "🔔 Sent you a test message — check it",
+  p_subs_head: "👥 Digest subscribers ({n}) · known users: {u}",
+  p_sources_head: "🩺 Source health:",
+  p_digest_ask: "🌙 Run the daily digest for all subscribers now?",
+  p_digest_done: "📣 Digest run — sent: {s} · failed: {f}{sk}",
+  p_set_head: "⚙️ Current settings:\n\n• Channel: {ch}\n• Quiet hours: {q}\n• Stale-run threshold: {lm} min\n\nChange via the web panel or /channel",
+  p_set_qoff: "off", p_set_qon: "on {a}:00–{b}:00"
 };
 function t(lang, key, vars) {
   const dict = lang === "en" ? EN : FA;
@@ -319,7 +353,7 @@ async function fbSet(env, hash, uid, vote) {
   return { up: f.up, down: f.down };
 }
 
-const CFG_DEFAULT = { channel: null, quiet_enabled: false, quiet_start: 2, quiet_end: 8 };
+const CFG_DEFAULT = { channel: null, quiet_enabled: false, quiet_start: 2, quiet_end: 8, late_min: 120 };
 async function getBotCfg(env) {
   const raw = await kvGet(env, BOTCFG_KEY);
   let c = null;
@@ -735,16 +769,24 @@ async function cmdAudit(env, chatId, lang, uid) {
   return tg(env, "sendMessage", { chat_id: chatId, text: text });
 }
 
+// ---- in-bot admin panel (callback-driven, Ariston panel pattern)
+
+function panelMenu(lang) {
+  return { inline_keyboard: [
+    [{ text: t(lang, "p_stats"), callback_data: "p:stats" }, { text: t(lang, "p_sources"), callback_data: "p:sources" }],
+    [{ text: t(lang, "p_subs"), callback_data: "p:subs" }, { text: t(lang, "p_audit"), callback_data: "p:audit" }],
+    [{ text: t(lang, "p_digest"), callback_data: "p:digest" }, { text: t(lang, "p_card"), callback_data: "p:card" }],
+    [{ text: t(lang, "p_notify"), callback_data: "p:notify" }, { text: t(lang, "p_cache"), callback_data: "p:cache" }],
+    [{ text: t(lang, "p_bc"), callback_data: "p:bc" }, { text: t(lang, "p_set"), callback_data: "p:set" }],
+    [{ text: "🛠 وب‌پنل", web_app: { url: PANEL_URL } }]
+  ] };
+}
+
 async function cmdPanel(env, chatId, uid, lang) {
-  const admin = await isUserAdmin(env, uid);
-  if (!admin) {
-    return tg(env, "sendMessage", { chat_id: chatId, text: t(lang || "fa", "deny", { id: uid }) });
+  if (!(await isUserAdmin(env, uid))) {
+    return tg(env, "sendMessage", { chat_id: chatId, text: t(lang || "fa", "panel_denied", { id: uid }) });
   }
-  return tg(env, "sendMessage", {
-    chat_id: chatId,
-    text: "🛠 پنل مدیریت SAVIMU — آمار، سلامت منابع، audit، ارسال همگانی و کش:",
-    reply_markup: { inline_keyboard: [[{ text: "🛠 باز کردن پنل", web_app: { url: PANEL_URL } }]] }
-  });
+  return tg(env, "sendMessage", { chat_id: chatId, text: t(lang, "panel_head"), reply_markup: panelMenu(lang) });
 }
 
 // ---- message router
@@ -761,6 +803,27 @@ async function handleUpdate(env, update) {
     const cmd = text.indexOf("/") === 0 ? parts[0].split("@")[0].slice(1).toLowerCase() : "";
     const argText = text.indexOf("/") === 0 ? parts.slice(1).join(" ") : "";
     const from = msg.from || {};
+    // in-bot broadcast flow: an admin is composing the broadcast text (set from p:bc)
+    if (text.indexOf("/") !== 0) {
+      const pRaw = await kvGet(env, "pbc:" + uid);
+      let st = null;
+      try { st = pRaw ? JSON.parse(pRaw) : null; } catch (e) { st = null; }
+      if (st && st.stage === "text") {
+        st.stage = "confirm";
+        st.text = text.slice(0, 3500);
+        await kvPut(env, "pbc:" + uid, JSON.stringify(st), 600);
+        const subsRaw2 = (await kvGet(env, SUBS_KEY)) || "[]";
+        let subs2 = [];
+        try { subs2 = JSON.parse(subsRaw2); } catch (e) { subs2 = []; }
+        if (!Array.isArray(subs2)) subs2 = [];
+        const n = subs2.length;
+        return tg(env, "sendMessage", {
+          chat_id: chatId,
+          text: t(lang, "p_bc_prev", { n: n }) + "\n\n➖➖➖\n" + text.slice(0, 3000),
+          reply_markup: { inline_keyboard: [[{ text: "✅ ارسال (" + n + ")", callback_data: "p:bcgo" }, { text: t(lang, "p_cancel"), callback_data: "p:bcno" }]] }
+        });
+      }
+    }
     switch (cmd) {
       case "start": return cmdStart(env, chatId, lang, from);
       case "best": return cmdBest(env, chatId, lang, uid, argText);
@@ -797,6 +860,107 @@ async function handleCallback(env, cb) {
       return tg(env, "answerCallbackQuery", { callback_query_id: cb.id, text: text || "", show_alert: !!showAlert });
     };
     if (data === "noop") return answer("");
+
+    // ---- in-bot admin panel (p:*)
+    if (data.indexOf("p:") === 0) {
+      const sub = data.slice(2);
+      const admin = await isUserAdmin(env, uid);
+      if (!admin) return answer(t(lang, "deny", { id: uid }), true);
+      const editKb = async function (text2, kb) {
+        await tg(env, "editMessageText", { chat_id: chatId, message_id: mid, text: text2, parse_mode: "HTML", reply_markup: kb, disable_web_page_preview: true });
+        return answer("");
+      };
+      const backRow = [{ text: t(lang, "p_back"), callback_data: "p:menu" }];
+      if (sub === "menu") return editKb(t(lang, "panel_head"), panelMenu(lang));
+      if (sub === "stats") {
+        const body = await statusBody(env, lang);
+        body.kb.inline_keyboard.push(backRow);
+        return editKb(body.text, body.kb);
+      }
+      if (sub === "sources") {
+        let text2 = "<b>" + t(lang, "p_sources_head") + "</b>\n\n";
+        try {
+          const loaded = await loadData(env);
+          const srcs = (loaded.payload && loaded.payload.sources) || [];
+          for (const s of srcs) text2 += (s.ok ? "✅ " : "❌ ") + hesc(s.name) + " — " + hesc(s.type) + " · " + s.links + "\n";
+          if (!srcs.length) text2 += "—";
+        } catch (e) { text2 += t(lang, "status_none"); }
+        return editKb(text2, { inline_keyboard: [backRow] });
+      }
+      if (sub === "subs") {
+        const subsRaw = (await kvGet(env, SUBS_KEY)) || "[]";
+        let subs = [];
+        try { subs = JSON.parse(subsRaw); } catch (e) { subs = []; }
+        if (!Array.isArray(subs)) subs = [];
+        const idxRaw = await kvGet(env, "idx:users");
+        let idx = [];
+        try { idx = idxRaw ? JSON.parse(idxRaw) : []; } catch (e) { idx = []; }
+        if (!Array.isArray(idx)) idx = [];
+        let text2 = "<b>" + t(lang, "p_subs_head", { n: subs.length, u: idx.length }) + "</b>\n\n";
+        for (const s of subs.slice(0, 20)) text2 += "• " + s + "\n";
+        if (!subs.length) text2 += "—";
+        return editKb(text2, { inline_keyboard: [backRow] });
+      }
+      if (sub === "audit") {
+        const raw = await kvGet(env, AUDIT_KEY);
+        let log = [];
+        try { log = raw ? JSON.parse(raw) : []; } catch (e) { log = []; }
+        let text2 = "<b>" + t(lang, "audit_head") + "</b>\n\n";
+        if (Array.isArray(log) && log.length) {
+          for (const e of log.slice(0, 12)) text2 += "• " + e.ts.slice(5, 16) + " · " + hesc(e.name || e.uid) + " · " + hesc(e.act) + " " + hesc(e.d || "") + "\n";
+        } else text2 += t(lang, "audit_none");
+        return editKb(text2, { inline_keyboard: [backRow] });
+      }
+      if (sub === "digest") {
+        return editKb(t(lang, "p_digest_ask"), { inline_keyboard: [[{ text: "✅ " + (lang === "en" ? "Run now" : "اجرا"), callback_data: "p:digestgo" }], backRow] });
+      }
+      if (sub === "digestgo") {
+        const res = await dailyDigest(env, true);
+        await audit(env, cb.from, "panel-digest", (res.sent || 0) + "/" + (res.total || res.sent || 0));
+        return editKb(t(lang, "p_digest_done", { s: res.sent || 0, f: res.failed || 0, sk: res.skipped ? "\nℹ️ " + res.skipped : "" }), { inline_keyboard: [backRow] });
+      }
+      if (sub === "card") {
+        const res = await dailyChannelCard(env, true);
+        let text2;
+        if (res.skipped === "no_channel") text2 = t(lang, "chan_none");
+        else if (res.sent) { await audit(env, cb.from, "panel-card", "channel"); text2 = t(lang, "post_ok"); }
+        else text2 = t(lang, "post_fail") + (res.error ? "\n" + hesc(res.error) : "");
+        return editKb(text2, { inline_keyboard: [backRow] });
+      }
+      if (sub === "notify") {
+        await tg(env, "sendMessage", { chat_id: uid, text: "🧪 ارسال تستی SAVIMU — کانال اعلان‌ها سالم است. (" + BUILD + ")" });
+        return editKb(t(lang, "p_notify_ok"), { inline_keyboard: [backRow] });
+      }
+      if (sub === "cache") {
+        await kvDel(env, CACHE_KEY);
+        await audit(env, cb.from, "panel-cache", "clear");
+        return editKb(t(lang, "p_cache_ok"), { inline_keyboard: [backRow] });
+      }
+      if (sub === "bc") {
+        await kvPut(env, "pbc:" + uid, JSON.stringify({ stage: "text", ts: Date.now() }), 600);
+        return editKb(t(lang, "p_bc_ask"), { inline_keyboard: [[{ text: t(lang, "p_cancel"), callback_data: "p:bcno" }]] });
+      }
+      if (sub === "bcno") {
+        await kvDel(env, "pbc:" + uid);
+        return editKb(t(lang, "panel_head"), panelMenu(lang));
+      }
+      if (sub === "bcgo") {
+        const pRaw = await kvGet(env, "pbc:" + uid);
+        let st = null;
+        try { st = pRaw ? JSON.parse(pRaw) : null; } catch (e) { st = null; }
+        if (!st || st.stage !== "confirm" || !st.text) return answer(t(lang, "p_bc_none"), true);
+        const res = await broadcastText(env, st.text);
+        await kvDel(env, "pbc:" + uid);
+        await audit(env, cb.from, "panel-broadcast", res.sent + "/" + res.total);
+        return editKb(t(lang, "p_bc_done", { ok: res.sent, bad: res.failed }), { inline_keyboard: [backRow] });
+      }
+      if (sub === "set") {
+        const cfg = await getBotCfg(env);
+        const qTxt = cfg.quiet_enabled ? t(lang, "p_set_qon", { a: cfg.quiet_start, b: cfg.quiet_end }) : t(lang, "p_set_qoff");
+        return editKb(t(lang, "p_set_head", { ch: cfg.channel ? cfg.channel.title : "—", q: qTxt, lm: cfg.late_min != null ? cfg.late_min : 120 }), { inline_keyboard: [backRow] });
+      }
+      return answer("");
+    }
 
     if (data === "status" || data === "help" || data === "my") {
       let body = null;
@@ -1142,7 +1306,9 @@ async function lateRunCheck(env) {
     const gen = p && (p.last_run_utc || p.generated_at);
     if (!gen) return { alerted: false, reason: "no_data" };
     const ageMin = Math.round((Date.now() - new Date(gen).getTime()) / 6e4);
-    if (ageMin < 120) return { alerted: false, reason: "fresh", ageMin: ageMin };
+    const cfg = await getBotCfg(env);
+    const thr = cfg.late_min != null ? (Number(cfg.late_min) || 120) : 120;
+    if (ageMin < thr) return { alerted: false, reason: "fresh", ageMin: ageMin };
     const lastAlert = await kvGet(env, LR_KEY);
     if (lastAlert) return { alerted: false, reason: "recently_alerted", ageMin: ageMin };
     const admins = await getAdmins(env);
@@ -1196,6 +1362,7 @@ async function adminOverview(request, env) {
     subs: subs.length,
     users: usersN,
     channel: botCfg.channel,
+    cfg: { channel: botCfg.channel, quiet_enabled: botCfg.quiet_enabled, quiet_start: botCfg.quiet_start, quiet_end: botCfg.quiet_end, late_min: botCfg.late_min },
     digest_last: digestLast || null,
     cache: cacheState,
     audit: auditLog.slice(0, 20)
@@ -1236,6 +1403,28 @@ async function adminDigestRun(request, env) {
   if (!user) return jresp({ ok: false, error: "unauthorized" }, 401);
   const res = await dailyDigest(env, true);
   return jresp({ ok: true, digest: res });
+}
+
+// bot settings editor (Ariston panel "set" pattern) — merges into cfg:bot
+async function adminSettings(request, env) {
+  const user = await adminAuth(env, request);
+  if (!user) return jresp({ ok: false, error: "unauthorized" }, 401);
+  let body = null;
+  try { body = await request.json(); } catch (e) { return jresp({ ok: false, error: "bad_json" }, 400); }
+  const cfg = await getBotCfg(env);
+  if (body && body.channel === null) cfg.channel = null;
+  if (body && typeof body.channel === "string") {
+    const arg = body.channel.trim();
+    if (!/^(@[A-Za-z0-9_]{3,}|-100\d{8,})$/.test(arg)) return jresp({ ok: false, error: "bad_channel" }, 400);
+    cfg.channel = { id: arg, title: arg };
+  }
+  if (body && body.quiet_enabled != null) cfg.quiet_enabled = !!body.quiet_enabled;
+  if (body && body.quiet_start != null) cfg.quiet_start = Math.max(0, Math.min(23, Number(body.quiet_start) || 0));
+  if (body && body.quiet_end != null) cfg.quiet_end = Math.max(0, Math.min(23, Number(body.quiet_end) || 0));
+  if (body && body.late_min != null) cfg.late_min = Math.max(15, Math.min(360, Number(body.late_min) || 120));
+  await kvPut(env, BOTCFG_KEY, JSON.stringify(cfg));
+  await audit(env, user, "settings", JSON.stringify({ ch: cfg.channel && cfg.channel.id, q: cfg.quiet_enabled, lm: cfg.late_min }).slice(0, 120));
+  return jresp({ ok: true, cfg: cfg });
 }
 
 // ---- user mini-app APIs (initData-gated)
@@ -1377,6 +1566,7 @@ export default {
         if (path === "/api/admin/cache-clear") return adminCacheClear(request, env);
         if (path === "/api/admin/test-notify") return adminTestNotify(request, env);
         if (path === "/api/admin/digest-run") return adminDigestRun(request, env);
+        if (path === "/api/admin/settings") return adminSettings(request, env);
         if (path === "/api/admin/channel-card") {
           const user = await adminAuth(env, request);
           if (!user) return jresp({ ok: false, error: "unauthorized" }, 401);
@@ -1507,7 +1697,7 @@ body{background:var(--bg);color:var(--fg);font-family:Vazirmatn,system-ui,-apple
       <a href="https://epodoniosz.github.io/SAVIMU/" target="_blank" rel="noopener">سایت</a> ·
       <a href="https://github.com/EPODONIOSz/SAVIMU" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <div class="v">SAVIMU · app build P6.0</div>
+    <div class="v">SAVIMU · app build P6.1</div>
   </footer>
 </div>
 <div id="toast" class="toast">کپی شد ✓</div>
@@ -1811,6 +2001,13 @@ button.act:disabled{opacity:.55;cursor:wait}
 #bcResult,#auxResult{margin-top:10px;font-size:12px;color:var(--muted);min-height:18px}
 .denied{text-align:center;padding:40px 10px;color:var(--muted)}
 .denied b{color:var(--fg);font-size:16px;display:block;margin-bottom:8px}
+.form{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.form label{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12.5px;flex-wrap:wrap}
+.form input[type=text],.form input[type=number]{background:var(--panel2);border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:7px 10px;font-family:inherit;font-size:13px;outline:none}
+.form input.inp{flex:1;min-width:140px;direction:ltr}
+.form .num{width:64px}
+.form input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px}
+#setResult{margin-top:8px;font-size:12px;color:var(--muted);min-height:16px}
 .ft{margin-top:22px;text-align:center;color:var(--muted);font-size:11px;border-top:1px solid var(--line);padding-top:12px;direction:ltr}
 </style>
 </head>
@@ -1857,7 +2054,18 @@ button.act:disabled{opacity:.55;cursor:wait}
         <tbody></tbody>
       </table>
     </section>
-    <footer class="ft">SAVIMU · panel build P6.0</footer>
+    <section class="sec">
+      <h3>⚙️ تنظیمات ربات</h3>
+      <div class="form">
+        <label>کانال <input type="text" id="setChan" class="inp" placeholder="@mychan یا -100…"></label>
+        <label class="chk"><input type="checkbox" id="setQuiet"> ساعات سکوت فعال</label>
+        <label>سکوت از <input type="number" id="setQs" class="num" min="0" max="23"> تا <input type="number" id="setQe" class="num" min="0" max="23"> (ساعت تهران)</label>
+        <label>آستانهٔ هشدار ران عقب (دقیقه) <input type="number" id="setLate" class="num" min="15" max="360"></label>
+        <div class="btnrow"><button class="act" id="setSave">ذخیرهٔ تنظیمات</button></div>
+        <div id="setResult"></div>
+      </div>
+    </section>
+    <footer class="ft">SAVIMU · panel build P6.1</footer>
   </div>
   <div id="denied" class="denied" hidden>
     <b>🚫 دسترسی نداری</b>
@@ -1897,6 +2105,12 @@ function loadOverview() {
       setTile("tCache", d.cache);
       setTile("tChan", d.channel && d.channel.title ? d.channel.title : "تنظیم نشده");
       gid("who").textContent = "ادمین: " + (d.you && d.you.name ? d.you.name : d.you.id);
+      var c = d.cfg || {};
+      gid("setChan").value = c.channel && c.channel.id ? c.channel.id : "";
+      gid("setQuiet").checked = !!c.quiet_enabled;
+      gid("setQs").value = c.quiet_start != null ? c.quiet_start : 2;
+      gid("setQe").value = c.quiet_end != null ? c.quiet_end : 8;
+      gid("setLate").value = c.late_min != null ? c.late_min : 120;
       var tb = gid("srcTable").querySelector("tbody");
       var htmlOut = "";
       var srcs = d.sources || [];
@@ -1984,6 +2198,27 @@ gid("cardBtn").addEventListener("click", function () {
       } else gid("bcResult").textContent = "خطا: " + ((d && d.error) || "نامشخص");
     })
     .catch(function () { btn.disabled = false; gid("bcResult").textContent = "خطای شبکه"; });
+});
+gid("setSave").addEventListener("click", function () {
+  var btn = gid("setSave");
+  btn.disabled = true;
+  gid("setResult").textContent = "در حال ذخیره…";
+  var chan = gid("setChan").value.trim();
+  var payload = {
+    channel: chan ? chan : null,
+    quiet_enabled: gid("setQuiet").checked,
+    quiet_start: Number(gid("setQs").value) || 0,
+    quiet_end: Number(gid("setQe").value) || 0,
+    late_min: Number(gid("setLate").value) || 120
+  };
+  fetch("/api/admin/settings", { method: "POST", headers: authHeaders({ "content-type": "application/json" }), body: JSON.stringify(payload) })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      btn.disabled = false;
+      if (d && d.ok) { gid("setResult").textContent = "تنظیمات ذخیره شد ✓"; loadOverview(); }
+      else gid("setResult").textContent = "خطا: " + ((d && d.error) || "نامشخص");
+    })
+    .catch(function () { btn.disabled = false; gid("setResult").textContent = "خطای شبکه"; });
 });
 if (T) { try { T.ready(); T.expand(); } catch (e) {} }
 loadOverview();
