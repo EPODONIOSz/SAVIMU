@@ -139,8 +139,8 @@ body{
 .idx{font-family:var(--mono);font-size:10px;color:var(--muted);border:1px solid var(--line);padding:2px 6px;flex-shrink:0}
 .srv{font-family:var(--mono);direction:ltr;font-size:13px;font-weight:700;word-break:break-all;text-align:left;flex:1;cursor:pointer;background:none;border:none;color:var(--fg);padding:0;font-family:var(--mono)}
 .srv:focus-visible{outline:2px solid var(--teal)}
-.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
-.badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border:1px solid var(--line);color:var(--muted);direction:ltr}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border:1px solid var(--line);color:var(--muted);direction:ltr;white-space:nowrap}
 .badge.gold{color:var(--gold);border-color:rgba(217,164,65,.55)}
 .badge.silver{color:#C8D4D3}
 .badge.bronze{color:#D19A6B}
@@ -165,8 +165,6 @@ body{
 .vote.mine.neg{border-color:var(--crimson2);color:#E8A0AA;background:rgba(134,18,17,.16)}
 .vote.star{font-size:13px}
 .vote.star.on{background:rgba(217,164,65,.15);border-color:var(--gold)}
-.pop{position:absolute;font-family:var(--mono);font-size:11px;color:#7FD3C9;pointer-events:none;animation:pop 0.7s forwards}
-@keyframes pop{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-18px)}}
 
 /* ===== states ===== */
 .skel{height:76px;border:2px solid var(--line2);margin-top:12px;
@@ -181,8 +179,8 @@ body{
   font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all var(--fast)}
 #moreBtn:hover{border-color:var(--teal);color:#7FD3C9}
 .ft{margin-top:24px;border-top:2px solid var(--line);padding-top:14px;text-align:center;color:var(--muted);font-size:11.5px}
-.ft .links a{color:var(--teal);text-decoration:none;font-weight:700}
-.ft .v{margin-top:8px;opacity:.7;font-family:var(--mono);direction:ltr;font-size:10px;letter-spacing:.1em}
+.ft .links a{color:#7FD3C9;text-decoration:none;font-weight:700}
+.ft .v{margin-top:14px;opacity:.7;font-family:var(--mono);direction:ltr;font-size:10px;letter-spacing:.1em}
 
 /* ===== toast ===== */
 .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:82%;
@@ -492,22 +490,20 @@ function bindCards(list){
     el.querySelector(".vote.star").addEventListener("click",function(){fav(hash,el)});
   });
 }
-function pop(el,txt){var p=document.createElement("i");p.className="pop";p.textContent=txt;
-  p.style.right="14px";p.style.top="6px";el.appendChild(p);setTimeout(function(){p.remove()},750)}
-function copyLink(hash,el){
-  var row=S.rows.find(function(r){return r.hash===hash});if(!row)return;
-  function done(){haptic("light");toast("پیوند کپی شد ✓");if(el)pop(el,"copied")}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(row.link).then(done,function(){fallbackCopy(row.link);done()})}
-  else{fallbackCopy(row.link);done()}
-}
 function fallbackCopy(t){var ta=document.createElement("textarea");ta.value=t;
   ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
   try{document.execCommand("copy")}catch(e){}ta.remove()}
+function copyLink(hash,el){
+  var row=S.rows.find(function(r){return r.hash===hash});if(!row)return;
+  function done(){haptic("light");toast("پیوند کپی شد ✓")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(row.link).then(done,function(){fallbackCopy(row.link);done()})}
+  else{fallbackCopy(row.link);done()}
+}
 function vote(hash,n,el){
   if(S.demo||!S.authorized){toast("برای رأی از داخل تلگرام وارد شو",true);return}
   var btn=el.querySelector(n===1?".vote.up":".vote.down");
   fetchJSON(API+"/api/vote",{method:"POST",headers:authHeaders(),body:JSON.stringify({hash:hash,vote:n})},6000)
-    .then(function(j){S.votes[hash]={up:j.up,down:j.down};S.mine[hash]=n;paintVotes();haptic("light");pop(el,n===1?"▲":"▼")})
+    .then(function(j){S.votes[hash]={up:j.up,down:j.down};S.mine[hash]=n;paintVotes();haptic("light")})
     .catch(function(){toast("ثبت رأی ممکن نشد",true)});
 }
 function fav(hash,el){
