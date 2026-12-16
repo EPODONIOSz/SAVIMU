@@ -12,7 +12,7 @@
  * (No raw "\n" escapes inside the embedded HTML template literals — see Ariston D8.0.1 lesson.)
  */
 
-const BUILD = "P6.1";
+const BUILD = "P6.2";
 const WORKER_BASE = "https://savimu-bot.ariston-vbot.workers.dev";
 const APP_URL = WORKER_BASE + "/app";
 const PANEL_URL = WORKER_BASE + "/panel";
@@ -234,8 +234,9 @@ const FA = {
   p_sources_head: "🩺 سلامت منابع:",
   p_digest_ask: "🌙 دایجست روزانه به همهٔ مشترکین اجرا شود؟",
   p_digest_done: "📣 دایجست اجرا شد — ارسال‌شده: {s} · ناموفق: {f}{sk}",
-  p_set_head: "⚙️ تنظیمات فعلی:\n\n• کانال: {ch}\n• ساعات سکوت: {q}\n• آستانهٔ ران عقب: {lm} دقیقه\n\nتغییر: از وب‌پنل یا دستور /channel",
-  p_set_qoff: "خاموش", p_set_qon: "فعال {a}:00 تا {b}:00"
+  p_set_head: "⚙️ تنظیمات فعلی:\n\n• کانال: {ch}\n• دایجست: {dg} · کارت کانال: {cd}\n• دیده‌بان ذخیره‌ها: {wt} (سقف {wc})\n• ساعات سکوت: {q}\n• آستانهٔ ران عقب: {lm} دقیقه\n• زمان روزانه: {dt}\n• وب‌هوک ران جدید: {wh}\n\nتغییر: از وب‌پنل (اعلان‌ها/پایپ‌لاین) یا دستور /channel",
+  p_set_qoff: "خاموش", p_set_qon: "فعال {a}:00 تا {b}:00",
+  p_on: "روشن", p_off: "خاموش", p_none: "—"
 };
 const EN = {
   start: "👋 Welcome to SAVIMU!\n\nLive MTProto proxy collector for Telegram — real MTProto handshake validation, republished every 30 minutes.\n\nPick from the menu or search: <code>@SAVIMU_vbot gold</code>",
@@ -286,8 +287,9 @@ const EN = {
   p_sources_head: "🩺 Source health:",
   p_digest_ask: "🌙 Run the daily digest for all subscribers now?",
   p_digest_done: "📣 Digest run — sent: {s} · failed: {f}{sk}",
-  p_set_head: "⚙️ Current settings:\n\n• Channel: {ch}\n• Quiet hours: {q}\n• Stale-run threshold: {lm} min\n\nChange via the web panel or /channel",
-  p_set_qoff: "off", p_set_qon: "on {a}:00–{b}:00"
+  p_set_head: "⚙️ Current settings:\n\n• Channel: {ch}\n• Digest: {dg} · Channel card: {cd}\n• Save-watchtower: {wt} (cap {wc})\n• Quiet hours: {q}\n• Stale-run threshold: {lm} min\n• Daily time: {dt}\n• New-run webhook: {wh}\n\nChange via the web panel (notifications/pipeline sections) or /channel",
+  p_set_qoff: "off", p_set_qon: "on {a}:00–{b}:00",
+  p_on: "on", p_off: "off", p_none: "—"
 };
 function t(lang, key, vars) {
   const dict = lang === "en" ? EN : FA;
@@ -353,12 +355,75 @@ async function fbSet(env, hash, uid, vote) {
   return { up: f.up, down: f.down };
 }
 
-const CFG_DEFAULT = { channel: null, quiet_enabled: false, quiet_start: 2, quiet_end: 8, late_min: 120 };
+const CFG_DEFAULT = {
+  channel: null,
+  quiet_enabled: false, quiet_start: 2, quiet_end: 8,
+  late_min: 120,
+  digest_enabled: true, card_enabled: true,
+  watchtower_enabled: true, watchtower_cap: 100,
+  every_hours: 6, daily_time: "", webhook_url: ""
+};
 async function getBotCfg(env) {
   const raw = await kvGet(env, BOTCFG_KEY);
   let c = null;
   try { c = raw ? JSON.parse(raw) : null; } catch (e) { c = null; }
   return Object.assign({}, CFG_DEFAULT, c && typeof c === "object" ? c : {});
+}
+
+// pipeline knobs — consumed by the GitHub Action via GET /api/pipeline-cfg
+// (defaults mirror the constants in scripts/{score,validate,collector}.py)
+const PCFG_KEY = "cfg:pipeline";
+const PCFG_DEFAULT = {
+  gold_rtt_ms: 600, gold_streak_min: 3, quarantine_after: 3,
+  validate_workers: 50, connect_timeout: 3.0, response_timeout: 4.0, validate_limit: 3000,
+  channel_pages: 2, max_per_source: 400, collect_workers: 16,
+  http_timeout_s: 15, delay_min: 0.3, delay_max: 0.8
+};
+async function getPipelineCfg(env) {
+  const raw = await kvGet(env, PCFG_KEY);
+  let c = null;
+  try { c = raw ? JSON.parse(raw) : null; } catch (e) { c = null; }
+  return Object.assign({}, PCFG_DEFAULT, c && typeof c === "object" ? c : {});
+}
+
+// Ariston adminSet mechanism — typed keys, clamped ranges, audit on every change
+const ADMIN_SET_KEYS = {
+  digest_enabled: "bool", card_enabled: "bool",
+  watchtower_enabled: "bool", watchtower_cap: "int:5-200",
+  every_hours: "int:1-24",
+  quiet_enabled: "bool", quiet_start: "int:0-23", quiet_end: "int:0-23",
+  daily_time: "time", late_min: "int:10-720", webhook_url: "url"
+};
+const PCFG_SET_KEYS = {
+  gold_rtt_ms: "int:200-1500", gold_streak_min: "int:1-10", quarantine_after: "int:1-10",
+  validate_workers: "int:10-200", connect_timeout: "num:1-8", response_timeout: "num:1-10",
+  validate_limit: "int:200-8000", channel_pages: "int:1-6", max_per_source: "int:50-1000",
+  collect_workers: "int:4-64", http_timeout_s: "int:5-30", delay_min: "num:0-5", delay_max: "num:0-5"
+};
+function applySetSpec(spec, v) {
+  if (spec === "bool") return v === true || v === "true" || v === 1 || v === "1";
+  if (spec === "time") {
+    v = String(v == null ? "" : v).trim();
+    if (!v) return "";
+    if (!/^([01]?\d|2[0-3]):[0-5]\d$/.test(v)) throw new Error("bad_value");
+    const pp = v.split(":");
+    return String(parseInt(pp[0], 10)).padStart(2, "0") + ":" + pp[1];
+  }
+  if (spec === "url") {
+    v = String(v || "").trim();
+    if (v && (!/^https?:\/\/.+/i.test(v) || v.length > 300)) throw new Error("bad_value");
+    return v;
+  }
+  if (v === "" || v == null) throw new Error("bad_value");
+  const m = spec.match(/^(?:int|num):(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/);
+  v = Number(v);
+  if (!m || !isFinite(v)) throw new Error("bad_value");
+  v = Math.min(parseFloat(m[2]), Math.max(parseFloat(m[1]), v));
+  if (spec.indexOf("int:") === 0) v = Math.round(v);
+  return v;
+}
+function validateChannelArg(arg) {
+  return /^(@[A-Za-z0-9_]{3,}|-100\d{8,})$/.test(String(arg || "").trim());
 }
 
 function tehranNow() {
@@ -477,6 +542,7 @@ async function loadData(env) {
     const payload = await buildPayload(env);
     await kvPut(env, CACHE_KEY, JSON.stringify(payload), CACHE_TTL);
     await kvPut(env, STALE_KEY, JSON.stringify(payload));
+    await notifyNewRun(env, payload);
     return { payload: payload, fromCache: false };
   } catch (e) {
     const stale = await kvGet(env, STALE_KEY);
@@ -489,6 +555,23 @@ async function loadData(env) {
     }
     throw e;
   }
+}
+
+// Ariston webhook_url (D11/U4-2) — fire once per new pipeline snapshot
+async function notifyNewRun(env, payload) {
+  try {
+    if (!payload || !payload.generated_at) return;
+    const cfg = await getBotCfg(env);
+    if (!cfg.webhook_url) return;
+    const last = await kvGet(env, "notify:last_gen");
+    if (last === payload.generated_at) return;
+    await kvPut(env, "notify:last_gen", payload.generated_at, 30 * 86400);
+    await fetch(cfg.webhook_url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ service: "savimu", event: "new_run", generated_at: payload.generated_at, alive: payload.stats ? payload.stats.alive : null })
+    });
+  } catch (e) { /* fail-safe */ }
 }
 
 // ---------------------------------------------------------------- bot commands
@@ -957,7 +1040,15 @@ async function handleCallback(env, cb) {
       if (sub === "set") {
         const cfg = await getBotCfg(env);
         const qTxt = cfg.quiet_enabled ? t(lang, "p_set_qon", { a: cfg.quiet_start, b: cfg.quiet_end }) : t(lang, "p_set_qoff");
-        return editKb(t(lang, "p_set_head", { ch: cfg.channel ? cfg.channel.title : "—", q: qTxt, lm: cfg.late_min != null ? cfg.late_min : 120 }), { inline_keyboard: [backRow] });
+        const onoff = function (v) { return v === false ? t(lang, "p_off") : t(lang, "p_on"); };
+        return editKb(t(lang, "p_set_head", {
+          ch: cfg.channel ? cfg.channel.title : "—",
+          dg: onoff(cfg.digest_enabled), cd: onoff(cfg.card_enabled),
+          wt: onoff(cfg.watchtower_enabled), wc: cfg.watchtower_cap != null ? cfg.watchtower_cap : 100,
+          q: qTxt, lm: cfg.late_min != null ? cfg.late_min : 120,
+          dt: cfg.daily_time || t(lang, "p_none"),
+          wh: cfg.webhook_url ? hesc(cfg.webhook_url) : t(lang, "p_none")
+        }), { inline_keyboard: [backRow] });
       }
       return answer("");
     }
@@ -1132,6 +1223,10 @@ async function handleInline(env, iq) {
 
 async function dailyDigest(env, force) {
   try {
+    if (!force) {
+      const cfg0 = await getBotCfg(env);
+      if (cfg0.digest_enabled === false) return { sent: 0, failed: 0, blocked_removed: 0, skipped: "disabled" };
+    }
     const subsRaw = await kvGet(env, SUBS_KEY);
     let subs = [];
     try { subs = subsRaw ? JSON.parse(subsRaw) : []; } catch (e) { subs = []; }
@@ -1211,6 +1306,10 @@ async function broadcastText(env, text) {
 
 async function dailyChannelCard(env, force) {
   try {
+    if (!force) {
+      const cfgG = await getBotCfg(env);
+      if (cfgG.card_enabled === false) return { sent: 0, skipped: "disabled" };
+    }
     const cfg = await getBotCfg(env);
     if (!cfg.channel || !cfg.channel.id) return { sent: 0, skipped: "no_channel" };
     const tday = tehranNow().day;
@@ -1262,6 +1361,9 @@ async function idxAdd(env, uid) {
 
 async function favDeathScan(env) {
   try {
+    const cfgW = await getBotCfg(env);
+    if (cfgW.watchtower_enabled === false) return { scanned: 0, notified: 0, skipped: "disabled" };
+    const cap = cfgW.watchtower_cap != null ? (Number(cfgW.watchtower_cap) || 100) : 100;
     const tday = tehranNow().day;
     const last = await kvGet(env, FS_KEY);
     if (last === tday) return { scanned: 0, notified: 0, skipped: "already_scanned" };
@@ -1276,7 +1378,7 @@ async function favDeathScan(env) {
     try { idx = raw ? JSON.parse(raw) : []; } catch (e) { idx = []; }
     if (!Array.isArray(idx)) idx = [];
     let scanned = 0, notified = 0;
-    for (const uid of idx.slice(0, 500)) {
+    for (const uid of idx.slice(0, Math.min(500, Math.max(5, cap)))) {
       const u = await getUser(env, uid);
       if (!u || !Array.isArray(u.saved) || !u.saved.length) continue;
       scanned++;
@@ -1343,6 +1445,9 @@ async function adminOverview(request, env) {
   const digestLast = await kvGet(env, DIGEST_KEY);
   const admins = await getAdmins(env);
   const botCfg = await getBotCfg(env);
+  const pCfg = await getPipelineCfg(env);
+  const ownerRaw = await kvGet(env, OWNER_KEY);
+  const auditN = (await (async function () { const r = await kvGet(env, AUDIT_KEY); try { const l = r ? JSON.parse(r) : []; return Array.isArray(l) ? l.length : 0; } catch (e) { return 0; } })());
   let auditLog = [];
   const aRaw = await kvGet(env, AUDIT_KEY);
   try { auditLog = aRaw ? JSON.parse(aRaw) : []; } catch (e) { auditLog = []; }
@@ -1362,7 +1467,11 @@ async function adminOverview(request, env) {
     subs: subs.length,
     users: usersN,
     channel: botCfg.channel,
-    cfg: { channel: botCfg.channel, quiet_enabled: botCfg.quiet_enabled, quiet_start: botCfg.quiet_start, quiet_end: botCfg.quiet_end, late_min: botCfg.late_min },
+    cfg: botCfg,
+    pcfg: pCfg,
+    owner: ownerRaw || null,
+    admins: admins,
+    audit_n: auditN,
     digest_last: digestLast || null,
     cache: cacheState,
     audit: auditLog.slice(0, 20)
@@ -1405,7 +1514,222 @@ async function adminDigestRun(request, env) {
   return jresp({ ok: true, digest: res });
 }
 
-// bot settings editor (Ariston panel "set" pattern) — merges into cfg:bot
+// bot settings editor (Ariston adminSet/adminSetMulti mechanism)
+async function adminSet(request, env) {
+  const user = await adminAuth(env, request);
+  if (!user) return jresp({ ok: false, error: "unauthorized" }, 401);
+  let body = null;
+  try { body = await request.json(); } catch (e) { return jresp({ ok: false, error: "bad_json" }, 400); }
+  const key = String(body && body.key || "");
+  const spec = ADMIN_SET_KEYS[key] || PCFG_SET_KEYS[key] || (key === "channel" ? "channel" : null);
+  if (!spec) return jresp({ ok: false, error: "bad_key" }, 400);
+  let v;
+  try {
+    if (spec === "channel") {
+      const arg = String(body.value || "").trim();
+      if (!validateChannelArg(arg)) throw new Error("bad_value");
+      v = arg;
+    } else {
+      v = applySetSpec(spec, body.value);
+    }
+  } catch (e) { return jresp({ ok: false, error: "bad_value" }, 400); }
+  if (key === "channel") {
+    const cfg = await getBotCfg(env);
+    cfg.channel = { id: v, title: v };
+    const g = await tg(env, "getChat", { chat_id: v });
+    if (g && g.ok && g.result && g.result.title) cfg.channel.title = g.result.title;
+    await kvPut(env, BOTCFG_KEY, JSON.stringify(cfg));
+    await audit(env, user, "set:channel", v);
+    return jresp({ ok: true, key: key, value: cfg.channel });
+  }
+  if (key in PCFG_SET_KEYS) {
+    const pc = await getPipelineCfg(env);
+    pc[key] = v;
+    await kvPut(env, PCFG_KEY, JSON.stringify(pc));
+    await audit(env, user, "set:" + key, v);
+    return jresp({ ok: true, key: key, value: v });
+  }
+  const cfg = await getBotCfg(env);
+  cfg[key] = v;
+  await kvPut(env, BOTCFG_KEY, JSON.stringify(cfg));
+  await audit(env, user, "set:" + key, v);
+  return jresp({ ok: true, key: key, value: v });
+}
+
+async function adminSetMulti(request, env) {
+  const user = await adminAuth(env, request);
+  if (!user) return jresp({ ok: false, error: "unauthorized" }, 401);
+  let body = null;
+  try { body = await request.json(); } catch (e) { return jresp({ ok: false, error: "bad_json" }, 400); }
+  const keys = body && body.keys && typeof body.keys === "object" && !Array.isArray(body.keys) ? body.keys : null;
+  if (!keys) return jresp({ ok: false, error: "bad_keys" }, 400);
+  const names = Object.keys(keys).slice(0, 16);
+  if (!names.length) return jresp({ ok: false, error: "bad_keys" }, 400);
+  const vals = {};
+  for (const k of names) {
+    const spec = ADMIN_SET_KEYS[k] || PCFG_SET_KEYS[k] || (k === "channel" ? "channel" : null);
+    if (!spec) return jresp({ ok: false, error: "bad_key", key: k }, 400);
+    try { vals[k] = spec === "channel" ? String(keys[k] || "").trim() : applySetSpec(spec, keys[k]); }
+    catch (e) { return jresp({ ok: false, error: "bad_value", key: k }, 400); }
+  }
+  if ("channel" in vals) {
+    if (!validateChannelArg(vals.channel)) return jresp({ ok: false, error: "bad_value", key: "channel" }, 400);
+  }
+  const out = {};
+  const pcKeys = names.filter(function (k) { return k in PCFG_SET_KEYS; });
+  if (pcKeys.length) {
+    const pc = await getPipelineCfg(env);
+    for (const k of pcKeys) pc[k] = vals[k];
+    await kvPut(env, PCFG_KEY, JSON.stringify(pc));
+    out.pcfg = pc;
+  }
+  const cfgKeys = names.filter(function (k) { return (k in ADMIN_SET_KEYS) || k === "channel"; });
+  if (cfgKeys.length) {
+    const cfg = await getBotCfg(env);
+    if ("channel" in vals) {
+      cfg.channel = { id: vals.channel, title: vals.channel };
+      const g = await tg(env, "getChat", { chat_id: vals.channel });
+      if (g && g.ok && g.result && g.result.title) cfg.channel.title = g.result.title;
+    }
+    for (const k of cfgKeys) if (k !== "channel") cfg[k] = vals[k];
+    await kvPut(env, BOTCFG_KEY, JSON.stringify(cfg));
+    out.cfg = cfg;
+  }
+  await audit(env, user, "set_multi", names.join(","));
+  return jresp(Object.assign({ ok: true, keys: names }, out));
+}
+
+// admins management (Ariston adminAdmins) — owner is untouchable
+async function adminAdmins(request, env) {
+  const user = await adminAuth(env, request);
+  if (!user) return jresp({ ok: false, error: "unauthorized" }, 401);
+  let body = null;
+  try { body = await request.json(); } catch (e) { return jresp({ ok: false, error: "bad_json" }, 400); }
+  const action = body && body.action === "remove" ? "remove" : body && body.action === "add" ? "add" : null;
+  const id = Number(body && body.id);
+  if (!action || !id || !isFinite(id)) return jresp({ ok: false, error: "bad_request" }, 400);
+  const ownerRaw = await kvGet(env, OWNER_KEY);
+  const owner = ownerRaw ? Number(String(ownerRaw).trim()) : null;
+  if (action === "remove" && owner && id === owner) return jresp({ ok: false, error: "owner_untouchable" }, 400);
+  let raw = await kvGet(env, ADMIN_KEY);
+  let adm = null;
+  try { adm = raw ? JSON.parse(raw) : null; } catch (e) { adm = null; }
+  if (!adm || typeof adm !== "object" || !Array.isArray(adm.admin_ids)) adm = { admin_ids: [] };
+  const ids = adm.admin_ids.map(Number).filter(Boolean);
+  if (action === "add") {
+    if (ids.indexOf(id) === -1) ids.push(id);
+  } else {
+    if (owner && id === owner) return jresp({ ok: false, error: "owner_untouchable" }, 400);
+    const i = ids.indexOf(id);
+    if (i !== -1) ids.splice(i, 1);
+  }
+  adm.admin_ids = ids;
+  await kvPut(env, ADMIN_KEY, JSON.stringify(adm));
+  await audit(env, user, "admin:" + action, String(id));
+  return jresp({ ok: true, admins: ids, owner: owner });
+}
+
+// users browser (Ariston adminUsers) — idx-driven profiles + search
+async function adminUsersList(request, env) {
+  const user = await adminAuth(env, request);
+  if (!user) return jresp({ ok: false, error: "unauthorized" }, 401);
+  let body = {};
+  try { body = await request.json(); } catch (e) { body = {}; }
+  const q = String((body && body.q) || "").trim().toLowerCase();
+  const page = Math.max(0, Number((body && body.page) || 0) || 0);
+  const idxRaw = await kvGet(env, "idx:users");
+  let idx = [];
+  try { idx = idxRaw ? JSON.parse(idxRaw) : []; } catch (e) { idx = []; }
+  if (!Array.isArray(idx)) idx = [];
+  const PAGE = 50;
+  const out = [];
+  for (const uid of idx.slice(0, 2000)) {
+    const u = await getUser(env, uid);
+    const name = String(u && (u.name || (u.id ? "" : "")) || "");
+    const row = {
+      id: uid,
+      subs: !!u.subs,
+      saved: Array.isArray(u.saved) ? u.saved.length : 0,
+      last: u.last ? new Date(u.last).toISOString().slice(0, 16).replace("T", " ") : "—",
+      lang: u.lang || "fa"
+    };
+    if (q && !(String(uid).indexOf(q) !== -1 || name.toLowerCase().indexOf(q) !== -1)) continue;
+    out.push(row);
+    if (out.length >= (page + 1) * PAGE) break;
+  }
+  const rows = out.slice(page * PAGE, (page + 1) * PAGE);
+  return jresp({ ok: true, total_known: idx.length, page: page, users: rows });
+}
+
+// read-only KV browser (Ariston D12 phase-3 pattern)
+async function adminKv(request, env) {
+  const user = await adminAuth(env, request);
+  if (!user) return jresp({ ok: false, error: "unauthorized" }, 401);
+  let body = {};
+  try { body = await request.json(); } catch (e) { body = {}; }
+  const prefix = String((body && body.prefix) || "").slice(0, 40);
+  const cursor = (body && body.cursor) || undefined;
+  let listing = { keys: [], list_complete: true };
+  try {
+    listing = await env.KV.list({ prefix: prefix, cursor: cursor, limit: 25 });
+  } catch (e) { return jresp({ ok: false, error: "kv_list_failed" }, 500); }
+  const keys = (listing.keys || []).map(function (k) { return { name: k.name, expiration: k.expiration || null }; });
+  const values = {};
+  for (const k of keys.slice(0, 20)) {
+    try {
+      const v = await env.KV.get(k.name);
+      values[k.name] = v == null ? null : String(v).slice(0, 400);
+    } catch (e) { values[k.name] = null; }
+  }
+  return jresp({ ok: true, prefix: prefix, keys: keys, values: values, cursor: listing.list_complete ? null : (listing.cursor || null) });
+}
+
+// settings export / restore (Ariston adminSettingsExport/Import pattern)
+async function adminSettingsExport(request, env) {
+  const user = await adminAuth(env, request);
+  if (!user) return jresp({ ok: false, error: "unauthorized" }, 401);
+  const cfg = await getBotCfg(env);
+  const pc = await getPipelineCfg(env);
+  await audit(env, user, "settings-export", "ok");
+  return jresp({ ok: true, exported_at: new Date().toISOString(), bot: cfg, pipeline: pc });
+}
+
+async function adminSettingsImport(request, env) {
+  const user = await adminAuth(env, request);
+  if (!user) return jresp({ ok: false, error: "unauthorized" }, 401);
+  let body = null;
+  try { body = await request.json(); } catch (e) { return jresp({ ok: false, error: "bad_json" }, 400); }
+  const bot = body && body.bot && typeof body.bot === "object" ? body.bot : null;
+  const pipe = body && body.pipeline && typeof body.pipeline === "object" ? body.pipeline : null;
+  if (!bot && !pipe) return jresp({ ok: false, error: "nothing_to_import" }, 400);
+  const out = {};
+  if (pipe) {
+    const pc = await getPipelineCfg(env);
+    for (const k of Object.keys(PCFG_SET_KEYS)) {
+      if (pipe[k] !== undefined) {
+        try { pc[k] = applySetSpec(PCFG_SET_KEYS[k], pipe[k]); } catch (e) { /* skip invalid */ }
+      }
+    }
+    await kvPut(env, PCFG_KEY, JSON.stringify(pc));
+    out.pipeline = pc;
+  }
+  if (bot) {
+    const cfg = await getBotCfg(env);
+    for (const k of Object.keys(ADMIN_SET_KEYS)) {
+      if (bot[k] !== undefined) {
+        try { cfg[k] = applySetSpec(ADMIN_SET_KEYS[k], bot[k]); } catch (e) { /* skip invalid */ }
+      }
+    }
+    if (typeof bot.channel === "string" && validateChannelArg(bot.channel)) cfg.channel = { id: bot.channel, title: bot.channel };
+    else if (bot.channel === null) cfg.channel = null;
+    await kvPut(env, BOTCFG_KEY, JSON.stringify(cfg));
+    out.bot = cfg;
+  }
+  await audit(env, user, "settings-import", Object.keys(out).join(","));
+  return jresp(Object.assign({ ok: true }, out));
+}
+
+// bot settings editor — legacy flat endpoint kept for /panel form back-compat
 async function adminSettings(request, env) {
   const user = await adminAuth(env, request);
   if (!user) return jresp({ ok: false, error: "unauthorized" }, 401);
@@ -1542,6 +1866,7 @@ export default {
         if (path === "/") return Response.redirect(url.origin + "/app", 302);
         if (path === "/app") return htmlResp(MINI_APP_HTML, 120);
         if (path === "/panel") return htmlResp(ADMIN_PANEL_HTML, 0);
+        if (path === "/api/pipeline-cfg") return jresp({ ok: true, cfg: await getPipelineCfg(env) });
         if (path === "/api/data") {
           try { return jresp((await loadData(env)).payload); }
           catch (e) { return jresp({ ok: false, error: "upstream_unavailable" }, 503); }
@@ -1567,6 +1892,13 @@ export default {
         if (path === "/api/admin/test-notify") return adminTestNotify(request, env);
         if (path === "/api/admin/digest-run") return adminDigestRun(request, env);
         if (path === "/api/admin/settings") return adminSettings(request, env);
+        if (path === "/api/admin/set") return adminSet(request, env);
+        if (path === "/api/admin/set_multi") return adminSetMulti(request, env);
+        if (path === "/api/admin/admins") return adminAdmins(request, env);
+        if (path === "/api/admin/users") return adminUsersList(request, env);
+        if (path === "/api/admin/kv") return adminKv(request, env);
+        if (path === "/api/admin/settings-export") return adminSettingsExport(request, env);
+        if (path === "/api/admin/settings-import") return adminSettingsImport(request, env);
         if (path === "/api/admin/channel-card") {
           const user = await adminAuth(env, request);
           if (!user) return jresp({ ok: false, error: "unauthorized" }, 401);
@@ -1697,7 +2029,7 @@ body{background:var(--bg);color:var(--fg);font-family:Vazirmatn,system-ui,-apple
       <a href="https://epodoniosz.github.io/SAVIMU/" target="_blank" rel="noopener">سایت</a> ·
       <a href="https://github.com/EPODONIOSz/SAVIMU" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <div class="v">SAVIMU · app build P6.1</div>
+    <div class="v">SAVIMU · app build P6.2</div>
   </footer>
 </div>
 <div id="toast" class="toast">کپی شد ✓</div>
@@ -1970,14 +2302,14 @@ const ADMIN_PANEL_HTML = `<!doctype html>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
-  --ink:#0E2931;--teal900:#12484C;--teal:#2B7574;--crimson:#861211;--mist:#E2E2E0;
+  --ink:#0E2931;--teal900:#12484C;--teal:#2B7574;--crimson:#861211;
   --bg:#0E2931;--panel:#12323B;--panel2:#0C2830;--fg:#E9EFEE;--muted:#9FB4B2;
   --gold:#D9A441;--line:rgba(226,226,224,.14);--radius:14px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--fg);font-family:Vazirmatn,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:14px;line-height:1.65}
-.wrap{max-width:520px;margin:0 auto;padding:14px 12px 30px}
+.wrap{max-width:560px;margin:0 auto;padding:14px 12px 30px}
 .hd{display:flex;align-items:center;gap:10px;padding-bottom:14px}
 .hd .t{font-weight:800;font-size:17px}
 .hd .chip{margin-inline-start:auto;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
@@ -1987,28 +2319,37 @@ body{background:var(--bg);color:var(--fg);font-family:Vazirmatn,system-ui,-apple
 .tile span{display:block;font-size:10.5px;color:var(--muted);margin-top:3px}
 .sec{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
 .sec h3{margin:0 0 10px;font-size:14px}
+.sec .note{font-size:11px;color:var(--muted);margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:12px}
 td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
 th{color:var(--muted);font-weight:700;font-size:11px}
 .ok{color:var(--teal);font-weight:700}
 .bad{color:#E08A8A;font-weight:700}
 .mono{direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:11px}
-textarea{width:100%;min-height:110px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--fg);padding:10px 12px;font-family:inherit;font-size:13px;outline:none;resize:vertical}
+.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:none}
+.row .k{font-weight:700;font-size:13px}
+.row .hint{font-size:11px;color:var(--muted);flex:1;min-width:150px}
+input,textarea{background:var(--panel2);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:8px 10px;font-family:var(--mono,ui-monospace,monospace);font-size:13px;direction:ltr;text-align:center;outline:none}
+input{width:92px}
+textarea{width:100%;min-height:110px;font-family:inherit;resize:vertical}
+.row input.wide{width:170px;text-align:left}
 .btnrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 button.act{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
 button.act.ghost{background:var(--panel2);color:var(--fg);border:1px solid var(--line)}
 button.act:disabled{opacity:.55;cursor:wait}
-#bcResult,#auxResult{margin-top:10px;font-size:12px;color:var(--muted);min-height:18px}
+.tgl{background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.tgl.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.mini{background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-family:inherit;font-size:12px;cursor:pointer}
+.mini.danger{color:#E08A8A}
+#bcResult,#auxResult,#setResult,#pcResult,#admResult,#kvResult,#impResult{margin-top:10px;font-size:12px;color:var(--muted);min-height:16px}
+.u{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.u:last-child{border-bottom:none}
+.u .m{color:var(--muted);font-size:11px}
 .denied{text-align:center;padding:40px 10px;color:var(--muted)}
 .denied b{color:var(--fg);font-size:16px;display:block;margin-bottom:8px}
-.form{display:flex;flex-direction:column;gap:10px;margin-top:4px}
-.form label{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12.5px;flex-wrap:wrap}
-.form input[type=text],.form input[type=number]{background:var(--panel2);border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:7px 10px;font-family:inherit;font-size:13px;outline:none}
-.form input.inp{flex:1;min-width:140px;direction:ltr}
-.form .num{width:64px}
-.form input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px}
-#setResult{margin-top:8px;font-size:12px;color:var(--muted);min-height:16px}
 .ft{margin-top:22px;text-align:center;color:var(--muted);font-size:11px;border-top:1px solid var(--line);padding-top:12px;direction:ltr}
+@media (max-width:480px){.row .hint{width:100%;order:3}.tiles{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -2028,6 +2369,68 @@ button.act:disabled{opacity:.55;cursor:wait}
       <div class="tile"><b id="tCache">—</b><span>وضعیت کش</span></div>
       <div class="tile"><b id="tChan" class="mono">—</b><span>کانال</span></div>
     </section>
+
+    <section class="sec">
+      <h3>⚙️ تنظیمات ربات — اعلان‌ها و کانال</h3>
+      <div class="row"><div class="k">کانال</div><div class="hint">@username یا -100…</div><input id="setChan" class="wide" placeholder="@mychan"><button class="mini" id="saveCh">ثبت کانال</button></div>
+      <div class="row"><div class="k">دایجست روزانه</div><div class="hint">گزارش شبانه به مشترکین</div><button class="tgl" id="tglDigest">—</button></div>
+      <div class="row"><div class="k">کارت کانال</div><div class="hint">پست خودکار روزانهٔ کانال</div><button class="tgl" id="tglCard">—</button></div>
+      <div class="row"><div class="k">دیده‌بان ذخیره‌ها</div><div class="hint">اطلاع به کاربران از منقضی‌شدن پروکسی‌هایشان</div><button class="tgl" id="tglWatch">—</button></div>
+      <div class="row"><div class="k">سقف اعلان دیده‌بان</div><div class="hint">حداکثر کاربر در هر شب (۵ تا ۲۰۰)</div><input id="watchCap" type="number" min="5" max="200"></div>
+      <div class="row"><div class="k">ساعات سکوت</div><div class="hint">بی‌اعلان شبانه (تهران)</div><button class="tgl" id="tglQuiet">—</button><input id="setQs" type="number" min="0" max="23" style="width:64px"><span style="color:var(--muted)">تا</span><input id="setQe" type="number" min="0" max="23" style="width:64px"></div>
+      <div class="row"><div class="k">آستانهٔ ران عقب</div><div class="hint">هشدار اگر data این‌قدر دقیقه کهنه شود (۱۰ تا ۷۲۰)</div><input id="setLate" type="number" min="10" max="720"></div>
+      <div class="row"><div class="k">زمان روزانه</div><div class="hint">HH:MM تهران برای ارسال روزانه («خالی» = خاموش)</div><input id="dailyTime" type="time" style="width:110px"></div>
+      <div class="row"><div class="k">هر چند ساعت</div><div class="hint">کادر ارسال‌های دوره‌ای (۱ تا ۲۴ · فعلاً خفته)</div><input id="everyHours" type="number" min="1" max="24"></div>
+      <div class="row"><div class="k">وب‌هوک ران جدید</div><div class="hint">با هر اسنپ‌شات تازه POST می‌شود («خالی» = خاموش)</div><input id="hookUrl" class="wide" placeholder="https://…"><button class="mini" id="hookTest">تست</button></div>
+      <div class="btnrow"><button class="act" id="setSave">ذخیرهٔ تنظیمات ربات</button><button class="act ghost" id="bcTest">پیام تستی به من</button></div>
+      <div id="setResult"></div>
+    </section>
+
+    <section class="sec">
+      <h3>🧮 تنظیمات پایپ‌لاین</h3>
+      <div class="note">مستقیماً وارد اسکنر و امتیازدهی می‌شود — ران بعدی اِعمال می‌کند</div>
+      <div class="row"><div class="k">سقف RTT طلا</div><div class="hint">میلی‌ثانیه (۲۰۰ تا ۱۵۰۰)</div><input id="pcGold" type="number" min="200" max="1500"></div>
+      <div class="row"><div class="k">حداقل streak طلا</div><div class="hint">ران‌های موفق پیوسته (۱ تا ۱۰)</div><input id="pcStreak" type="number" min="1" max="10"></div>
+      <div class="row"><div class="k">قرنطینه پس از</div><div class="hint">شکست‌های پیوسته (۱ تا ۱۰)</div><input id="pcQuar" type="number" min="1" max="10"></div>
+      <div class="row"><div class="k">ورکرهای تست</div><div class="hint">همروندی هندشیک (۱۰ تا ۲۰۰)</div><input id="pcVw" type="number" min="10" max="200"></div>
+      <div class="row"><div class="k">تایم‌اوت اتصال</div><div class="hint">ثانیه (۱ تا ۸)</div><input id="pcCt" type="number" min="1" max="8" step="0.5"></div>
+      <div class="row"><div class="k">تایم‌اوت پاسخ</div><div class="hint">ثانیه (۱ تا ۱۰)</div><input id="pcRt" type="number" min="1" max="10" step="0.5"></div>
+      <div class="row"><div class="k">سقف تست هر ران</div><div class="hint">کاندید (۲۰۰ تا ۸۰۰۰)</div><input id="pcLimit" type="number" min="200" max="8000"></div>
+      <div class="row"><div class="k">صفحات کانال</div><div class="hint">هر منبع تلگرامی (۱ تا ۶)</div><input id="pcPages" type="number" min="1" max="6"></div>
+      <div class="row"><div class="k">سقف لینک منبع</div><div class="hint">هر منبع (۵۰ تا ۱۰۰۰)</div><input id="pcMps" type="number" min="50" max="1000"></div>
+      <div class="row"><div class="k">ورکرهای جمع‌آوری</div><div class="hint">همروندی fetch منابع (۴ تا ۶۴)</div><input id="pcCw" type="number" min="4" max="64"></div>
+      <div class="row"><div class="k">تایم‌اوت منبع</div><div class="hint">ثانیه (۵ تا ۳۰)</div><input id="pcHt" type="number" min="5" max="30"></div>
+      <div class="row"><div class="k">تأخیر حداقل/حداکثر</div><div class="hint">ثانیه بین صفحات (۰ تا ۵)</div><input id="pcDmin" type="number" min="0" max="5" step="0.1" style="width:64px"><input id="pcDmax" type="number" min="0" max="5" step="0.1" style="width:64px"></div>
+      <div class="btnrow"><button class="act" id="pcSave">ذخیرهٔ پایپ‌لاین</button><button class="act ghost" id="pcReset">بازنشانی پیش‌فرض</button></div>
+      <div id="pcResult"></div>
+    </section>
+
+    <section class="sec">
+      <h3>📣 ارسال همگانی و کارت</h3>
+      <textarea id="bcText" placeholder="متن پیام… (حداکثر ۳۵۰۰ کاراکتر)"></textarea>
+      <div class="btnrow">
+        <button class="act" id="bcSend">ارسال همگانی</button>
+        <button class="act ghost" id="dgBtn">📣 دایجست روزانه</button>
+        <button class="act ghost" id="cardBtn">📺 کارت کانال</button>
+        <button class="act ghost" id="ccBtn">پاک‌سازی کش</button>
+      </div>
+      <div id="bcResult"></div>
+    </section>
+
+    <section class="sec">
+      <h3>👥 مدیرها</h3>
+      <div class="row"><div class="k">افزودن/حذف</div><div class="hint">chat id عددی · مالک قابل حذف نیست</div><input id="admIn" style="width:130px" placeholder="chat id"><button class="mini" id="admAdd">افزودن</button><button class="mini danger" id="admRemove">حذف</button></div>
+      <div id="admins"><div class="hint">—</div></div>
+      <div id="admResult"></div>
+    </section>
+
+    <section class="sec">
+      <h3>👤 کاربران</h3>
+      <div class="row"><input id="uSearch" style="flex:1;text-align:left" placeholder="جستجو: id یا نام…"><button class="mini" id="uGo">جستجو</button></div>
+      <div id="users"><div class="hint">—</div></div>
+      <div class="btnrow"><button class="mini" id="uMore">۵۰ تای بعدی</button></div>
+    </section>
+
     <section class="sec">
       <h3>📡 سلامت منابع</h3>
       <table id="srcTable">
@@ -2035,18 +2438,7 @@ button.act:disabled{opacity:.55;cursor:wait}
         <tbody></tbody>
       </table>
     </section>
-    <section class="sec">
-      <h3>📣 ارسال همگانی به مشترکین</h3>
-      <textarea id="bcText" placeholder="متن پیام… (حداکثر ۳۵۰۰ کاراکتر)"></textarea>
-      <div class="btnrow">
-        <button class="act" id="bcSend">ارسال همگانی</button>
-        <button class="act ghost" id="bcTest">ارسال تستی به من</button>
-        <button class="act ghost" id="dgBtn">📣 ارسال دایجست روزانه</button>
-        <button class="act ghost" id="cardBtn">📺 کارت کانال</button>
-        <button class="act ghost" id="ccBtn">پاک‌سازی کش</button>
-      </div>
-      <div id="bcResult"></div>
-    </section>
+
     <section class="sec">
       <h3>🧾 Audit — آخرین رویدادها</h3>
       <table id="audTable">
@@ -2054,18 +2446,25 @@ button.act:disabled{opacity:.55;cursor:wait}
         <tbody></tbody>
       </table>
     </section>
+
     <section class="sec">
-      <h3>⚙️ تنظیمات ربات</h3>
-      <div class="form">
-        <label>کانال <input type="text" id="setChan" class="inp" placeholder="@mychan یا -100…"></label>
-        <label class="chk"><input type="checkbox" id="setQuiet"> ساعات سکوت فعال</label>
-        <label>سکوت از <input type="number" id="setQs" class="num" min="0" max="23"> تا <input type="number" id="setQe" class="num" min="0" max="23"> (ساعت تهران)</label>
-        <label>آستانهٔ هشدار ران عقب (دقیقه) <input type="number" id="setLate" class="num" min="15" max="360"></label>
-        <div class="btnrow"><button class="act" id="setSave">ذخیرهٔ تنظیمات</button></div>
-        <div id="setResult"></div>
+      <h3>💾 ذخیره / بازیابی تنظیمات</h3>
+      <div class="btnrow">
+        <button class="act ghost" id="expBtn">دانلود JSON تنظیمات</button>
+        <input type="file" id="impFile" accept="application/json,.json" style="display:none">
+        <button class="act ghost" id="impBtn">بازیابی از فایل</button>
       </div>
+      <div id="impResult"></div>
     </section>
-    <footer class="ft">SAVIMU · panel build P6.1</footer>
+
+    <section class="sec">
+      <h3>🗄 مرورگر KV (فقط‌خواندنی)</h3>
+      <div class="row"><input id="kvPrefix" style="width:130px" placeholder="پیشوند مثل cfg:"><button class="mini" id="kvGo">دیدن</button></div>
+      <div id="kvList"><div class="hint">—</div></div>
+      <div id="kvResult"></div>
+    </section>
+
+    <footer class="ft">SAVIMU · panel build P6.2</footer>
   </div>
   <div id="denied" class="denied" hidden>
     <b>🚫 دسترسی نداری</b>
@@ -2073,12 +2472,11 @@ button.act:disabled{opacity:.55;cursor:wait}
     <div id="deniedId" class="mono" style="margin-top:10px"></div>
   </div>
 </div>
+<div id="toast" class="toast" style="position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:80%;background:var(--teal900);color:#fff;border-radius:999px;padding:8px 18px;font-size:12.5px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9">✓</div>
 <script>
 var T = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-function gid(id) { return document.getElementById(id); }
-function esc(s) {
-  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 function authHeaders(extra) {
   var h = extra || {};
   if (T && T.initData) h["X-Init-Data"] = T.initData;
@@ -2088,140 +2486,293 @@ function myId() {
   try { return T && T.initDataUnsafe && T.initDataUnsafe.user ? T.initDataUnsafe.user.id : null; }
   catch (e) { return null; }
 }
-function setTile(id, v) { gid(id).textContent = (v === null || v === undefined || v === "") ? "—" : String(v); }
+function setTile(id, v) { $(id).textContent = (v === null || v === undefined || v === "") ? "—" : String(v); }
+function num(id, fb) { var v = Number($(id).value); return isFinite(v) ? v : fb; }
+function toast(msg) {
+  var t = $("toast");
+  t.textContent = msg;
+  t.style.opacity = "1";
+  setTimeout(function () { t.style.opacity = "0"; }, 1500);
+}
+function drawTgl(btn, on, onTxt, offTxt) {
+  btn.classList.toggle("on", !!on);
+  btn.textContent = on ? (onTxt || "روشن") : (offTxt || "خاموش");
+}
+var S = { cfg: {}, pcfg: {}, usersPage: 0, q: "" };
+
+function fill(d) {
+  var c = d.cfg || {}, p = d.pcfg || {};
+  S.cfg = c; S.pcfg = p;
+  $("setChan").value = c.channel && c.channel.id ? c.channel.id : "";
+  drawTgl($("tglDigest"), c.digest_enabled !== false);
+  drawTgl($("tglCard"), c.card_enabled !== false);
+  drawTgl($("tglWatch"), c.watchtower_enabled !== false);
+  $("watchCap").value = c.watchtower_cap != null ? c.watchtower_cap : 100;
+  drawTgl($("tglQuiet"), c.quiet_enabled === true);
+  $("setQs").value = c.quiet_start != null ? c.quiet_start : 2;
+  $("setQe").value = c.quiet_end != null ? c.quiet_end : 8;
+  $("setLate").value = c.late_min != null ? c.late_min : 120;
+  $("dailyTime").value = c.daily_time || "";
+  $("everyHours").value = c.every_hours != null ? c.every_hours : 6;
+  $("hookUrl").value = c.webhook_url || "";
+  $("pcGold").value = p.gold_rtt_ms != null ? p.gold_rtt_ms : 600;
+  $("pcStreak").value = p.gold_streak_min != null ? p.gold_streak_min : 3;
+  $("pcQuar").value = p.quarantine_after != null ? p.quarantine_after : 3;
+  $("pcVw").value = p.validate_workers != null ? p.validate_workers : 50;
+  $("pcCt").value = p.connect_timeout != null ? p.connect_timeout : 3;
+  $("pcRt").value = p.response_timeout != null ? p.response_timeout : 4;
+  $("pcLimit").value = p.validate_limit != null ? p.validate_limit : 3000;
+  $("pcPages").value = p.channel_pages != null ? p.channel_pages : 2;
+  $("pcMps").value = p.max_per_source != null ? p.max_per_source : 400;
+  $("pcCw").value = p.collect_workers != null ? p.collect_workers : 16;
+  $("pcHt").value = p.http_timeout_s != null ? p.http_timeout_s : 15;
+  $("pcDmin").value = p.delay_min != null ? p.delay_min : 0.3;
+  $("pcDmax").value = p.delay_max != null ? p.delay_max : 0.8;
+  setTile("tAlive", d.stats && d.stats.alive);
+  setTile("tGold", d.stats && d.stats.gold);
+  setTile("tMedian", d.stats && d.stats.median_rtt_ms ? d.stats.median_rtt_ms + "ms" : null);
+  setTile("tSubs", d.subs);
+  setTile("tUsers", d.users);
+  setTile("tSources", d.stats && d.stats.sources_ok != null ? d.stats.sources_ok + "/" + d.stats.sources_total : null);
+  setTile("tCache", d.cache);
+  setTile("tChan", d.channel && d.channel.title ? d.channel.title : "تنظیم نشده");
+  $("who").textContent = "ادمین: " + (d.you && d.you.name ? d.you.name : d.you.id) + (d.owner ? " · مالک: " + d.owner : "");
+  var admBox = $("admins");
+  var aHtml = "";
+  var adm = d.admins || [];
+  for (var i = 0; i < adm.length; i++) {
+    var isOwner = d.owner && Number(d.owner) === Number(adm[i]);
+    aHtml += "<div class='u'><span class='mono'>" + adm[i] + "</span><span class='m'>" + (isOwner ? "مالک" : "ادمین") + "</span></div>";
+  }
+  admBox.innerHTML = aHtml || "<div class='hint'>—</div>";
+  var tb = $("srcTable").querySelector("tbody");
+  var htmlOut = "";
+  var srcs = d.sources || [];
+  for (var j = 0; j < srcs.length; j++) {
+    var s = srcs[j];
+    htmlOut += "<tr><td>" + esc(s.name) + "</td><td>" + esc(s.type) + "</td><td class='" + (s.ok ? "ok" : "bad") + "'>" + (s.ok ? "سالم" : "خطا") + "</td><td>" + s.links + "</td></tr>";
+  }
+  if (!srcs.length) htmlOut = "<tr><td colspan='4'>داده‌ای نیست</td></tr>";
+  tb.innerHTML = htmlOut;
+  var ab = $("audTable").querySelector("tbody");
+  var aOut = "";
+  var aud = d.audit || [];
+  for (var k = 0; k < aud.length; k++) {
+    var e = aud[k];
+    aOut += "<tr><td class='mono'>" + esc(String(e.ts || "").slice(5, 16)) + "</td><td>" + esc(e.name || e.uid || "—") + "</td><td>" + esc(e.act || "") + "</td><td class='mono'>" + esc(e.d || "") + "</td></tr>";
+  }
+  if (!aud.length) aOut = "<tr><td colspan='4'>لاگ خالی است</td></tr>";
+  ab.innerHTML = aOut;
+}
+
 function loadOverview() {
   fetch("/api/admin/overview", { headers: authHeaders({ "cache-control": "no-store" }) })
     .then(function (r) { if (r.status === 401) throw new Error("unauthorized"); return r.json(); })
     .then(function (d) {
       if (!d || !d.ok) throw new Error("bad");
-      gid("main").hidden = false;
-      gid("denied").hidden = true;
-      setTile("tAlive", d.stats && d.stats.alive);
-      setTile("tGold", d.stats && d.stats.gold);
-      setTile("tMedian", d.stats && d.stats.median_rtt_ms ? d.stats.median_rtt_ms + "ms" : null);
-      setTile("tSubs", d.subs);
-      setTile("tUsers", d.users);
-      setTile("tSources", d.stats && d.stats.sources_ok != null ? d.stats.sources_ok + "/" + d.stats.sources_total : null);
-      setTile("tCache", d.cache);
-      setTile("tChan", d.channel && d.channel.title ? d.channel.title : "تنظیم نشده");
-      gid("who").textContent = "ادمین: " + (d.you && d.you.name ? d.you.name : d.you.id);
-      var c = d.cfg || {};
-      gid("setChan").value = c.channel && c.channel.id ? c.channel.id : "";
-      gid("setQuiet").checked = !!c.quiet_enabled;
-      gid("setQs").value = c.quiet_start != null ? c.quiet_start : 2;
-      gid("setQe").value = c.quiet_end != null ? c.quiet_end : 8;
-      gid("setLate").value = c.late_min != null ? c.late_min : 120;
-      var tb = gid("srcTable").querySelector("tbody");
-      var htmlOut = "";
-      var srcs = d.sources || [];
-      for (var i = 0; i < srcs.length; i++) {
-        var s = srcs[i];
-        htmlOut += "<tr><td>" + esc(s.name) + "</td><td>" + esc(s.type) + "</td><td class='" + (s.ok ? "ok" : "bad") + "'>" + (s.ok ? "سالم" : "خطا") + "</td><td>" + s.links + "</td></tr>";
-      }
-      if (!srcs.length) htmlOut = "<tr><td colspan='4'>داده‌ای نیست</td></tr>";
-      tb.innerHTML = htmlOut;
-      var ab = gid("audTable").querySelector("tbody");
-      var aOut = "";
-      var aud = d.audit || [];
-      for (var j = 0; j < aud.length; j++) {
-        var e = aud[j];
-        aOut += "<tr><td class='mono'>" + esc(String(e.ts || "").slice(5, 16)) + "</td><td>" + esc(e.name || e.uid || "—") + "</td><td>" + esc(e.act || "") + "</td><td class='mono'>" + esc(e.d || "") + "</td></tr>";
-      }
-      if (!aud.length) aOut = "<tr><td colspan='4'>لاگ خالی است</td></tr>";
-      ab.innerHTML = aOut;
+      $("main").hidden = false;
+      $("denied").hidden = true;
+      fill(d);
     })
     .catch(function (e) {
-      gid("main").hidden = true;
-      gid("denied").hidden = false;
+      $("main").hidden = true;
+      $("denied").hidden = false;
       var id = myId();
-      gid("deniedId").textContent = id ? ("ID: " + id) : "";
-      if (String(e && e.message) === "unauthorized") {
-        gid("deniedMsg").textContent = "این پنل فقط برای مدیرهای ربات باز می‌شود.";
-      } else {
-        gid("deniedMsg").textContent = "خطا در دریافت داده‌ها — دوباره تلاش کن.";
-      }
+      $("deniedId").textContent = id ? ("ID: " + id) : "";
+      $("deniedMsg").textContent = String(e && e.message) === "unauthorized"
+        ? "این پنل فقط برای مدیرهای ربات باز می‌شود."
+        : "خطا در دریافت داده‌ها — دوباره تلاش کن.";
     });
 }
-gid("bcSend").addEventListener("click", function () {
-  var btn = gid("bcSend");
-  var txt = gid("bcText").value.trim();
-  if (!txt) { gid("bcResult").textContent = "متن خالی است."; return; }
-  btn.disabled = true;
-  gid("bcResult").textContent = "در حال ارسال…";
-  fetch("/api/admin/broadcast", { method: "POST", headers: authHeaders({ "content-type": "application/json" }), body: JSON.stringify({ text: txt }) })
+
+function api(path, payload, cb) {
+  fetch(path, { method: "POST", headers: authHeaders({ "content-type": "application/json" }), body: JSON.stringify(payload || {}) })
     .then(function (r) { return r.json(); })
-    .then(function (d) {
-      btn.disabled = false;
-      if (d && d.ok) gid("bcResult").textContent = "ارسال شد: " + d.sent + " موفق · " + d.failed + " ناموفق · " + d.blocked_removed + " بلاک‌شده حذف شد (کل: " + d.total + ")";
-      else gid("bcResult").textContent = "خطا: " + ((d && d.error) || "نامشخص");
-    })
-    .catch(function () { btn.disabled = false; gid("bcResult").textContent = "خطای شبکه"; });
-});
-gid("bcTest").addEventListener("click", function () {
-  fetch("/api/admin/test-notify", { method: "POST", headers: authHeaders({}) })
-    .then(function (r) { return r.json(); })
-    .then(function (d) { gid("bcResult").textContent = d && d.ok ? "پیام تستی برایت رفت ✓" : "خطا: " + ((d && d.description) || "نامشخص"); })
-    .catch(function () { gid("bcResult").textContent = "خطای شبکه"; });
-});
-gid("dgBtn").addEventListener("click", function () {
-  var btn = gid("dgBtn");
-  btn.disabled = true;
-  gid("bcResult").textContent = "در حال ارسال دایجست…";
-  fetch("/api/admin/digest-run", { method: "POST", headers: authHeaders({}) })
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      btn.disabled = false;
-      if (d && d.ok) {
-        var g = d.digest || {};
-        gid("bcResult").textContent = "دایجست: " + (g.sent || 0) + " ارسال موفق · " + (g.failed || 0) + " ناموفق" + (g.skipped ? " · وضعیت: " + g.skipped : "");
-      } else gid("bcResult").textContent = "خطا: " + ((d && d.error) || "نامشخص");
-    })
-    .catch(function () { btn.disabled = false; gid("bcResult").textContent = "خطای شبکه"; });
-});
-gid("ccBtn").addEventListener("click", function () {
-  fetch("/api/admin/cache-clear", { method: "POST", headers: authHeaders({}) })
-    .then(function (r) { return r.json(); })
-    .then(function (d) { gid("bcResult").textContent = d && d.ok ? "کش پاک شد ✓ — بار بعدی مستقیم از شاخهٔ data می‌خواند" : "خطا"; loadOverview(); })
-    .catch(function () { gid("bcResult").textContent = "خطای شبکه"; });
-});
-gid("cardBtn").addEventListener("click", function () {
-  var btn = gid("cardBtn");
-  btn.disabled = true;
-  gid("bcResult").textContent = "در حال ارسال کارت به کانال…";
-  fetch("/api/admin/channel-card", { method: "POST", headers: authHeaders({}) })
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      btn.disabled = false;
-      if (d && d.ok) {
-        var g = d.card || {};
-        gid("bcResult").textContent = g.sent ? "کارت برای کانال ارسال شد ✓" : "ارسال نشد" + (g.skipped ? " — وضعیت: " + g.skipped : "") + (g.error ? " (" + g.error + ")" : "");
-      } else gid("bcResult").textContent = "خطا: " + ((d && d.error) || "نامشخص");
-    })
-    .catch(function () { btn.disabled = false; gid("bcResult").textContent = "خطای شبکه"; });
-});
-gid("setSave").addEventListener("click", function () {
-  var btn = gid("setSave");
-  btn.disabled = true;
-  gid("setResult").textContent = "در حال ذخیره…";
-  var chan = gid("setChan").value.trim();
-  var payload = {
-    channel: chan ? chan : null,
-    quiet_enabled: gid("setQuiet").checked,
-    quiet_start: Number(gid("setQs").value) || 0,
-    quiet_end: Number(gid("setQe").value) || 0,
-    late_min: Number(gid("setLate").value) || 120
+    .then(function (d) { cb(d); })
+    .catch(function () { cb({ ok: false, error: "network" }); });
+}
+
+function botSettingsPayload() {
+  return {
+    keys: {
+      channel: $("setChan").value.trim(),
+      digest_enabled: $("tglDigest").classList.contains("on"),
+      card_enabled: $("tglCard").classList.contains("on"),
+      watchtower_enabled: $("tglWatch").classList.contains("on"),
+      watchtower_cap: num("watchCap", 100),
+      quiet_enabled: $("tglQuiet").classList.contains("on"),
+      quiet_start: num("setQs", 2),
+      quiet_end: num("setQe", 8),
+      late_min: num("setLate", 120),
+      daily_time: $("dailyTime").value || "",
+      every_hours: num("everyHours", 6),
+      webhook_url: $("hookUrl").value.trim()
+    }
   };
-  fetch("/api/admin/settings", { method: "POST", headers: authHeaders({ "content-type": "application/json" }), body: JSON.stringify(payload) })
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      btn.disabled = false;
-      if (d && d.ok) { gid("setResult").textContent = "تنظیمات ذخیره شد ✓"; loadOverview(); }
-      else gid("setResult").textContent = "خطا: " + ((d && d.error) || "نامشخص");
-    })
-    .catch(function () { btn.disabled = false; gid("setResult").textContent = "خطای شبکه"; });
+}
+$("setSave").addEventListener("click", function () {
+  $("setResult").textContent = "در حال ذخیره…";
+  api("/api/admin/set_multi", botSettingsPayload(), function (d) {
+    $("setResult").textContent = d && d.ok ? "تنظیمات ربات ذخیره شد ✓" : "خطا: " + ((d && d.error) || "نامشخص");
+    loadOverview();
+  });
 });
+$("saveCh").addEventListener("click", function () {
+  $("setResult").textContent = "در حال ثبت کانال…";
+  api("/api/admin/set", { key: "channel", value: $("setChan").value.trim() }, function (d) {
+    $("setResult").textContent = d && d.ok ? "کانال ثبت شد ✓" : "خطا: " + ((d && d.error) || "نامشخص");
+    loadOverview();
+  });
+});
+[["tglDigest"], ["tglCard"], ["tglWatch"], ["tglQuiet"]].forEach(function (x) {
+  var btn = $(x[0]);
+  btn.addEventListener("click", function () { drawTgl(btn, !btn.classList.contains("on")); });
+});
+$("hookTest").addEventListener("click", function () {
+  $("setResult").textContent = "تست وب‌هوک — با ذخیرهٔ تنظیمات، ران جدید بعدی POST می‌شود.";
+});
+
+function pcfgPayload() {
+  return {
+    keys: {
+      gold_rtt_ms: num("pcGold", 600), gold_streak_min: num("pcStreak", 3), quarantine_after: num("pcQuar", 3),
+      validate_workers: num("pcVw", 50), connect_timeout: num("pcCt", 3), response_timeout: num("pcRt", 4),
+      validate_limit: num("pcLimit", 3000), channel_pages: num("pcPages", 2), max_per_source: num("pcMps", 400),
+      collect_workers: num("pcCw", 16), http_timeout_s: num("pcHt", 15), delay_min: num("pcDmin", 0.3), delay_max: num("pcDmax", 0.8)
+    }
+  };
+}
+$("pcSave").addEventListener("click", function () {
+  $("pcResult").textContent = "در حال ذخیره…";
+  api("/api/admin/set_multi", pcfgPayload(), function (d) {
+    $("pcResult").textContent = d && d.ok ? "تنظیمات پایپ‌لاین ذخیره شد ✓ — ران بعدی اِعمال می‌شود" : "خطا: " + ((d && d.error) || "نامشخص");
+  });
+});
+$("pcReset").addEventListener("click", function () {
+  api("/api/admin/set_multi", { keys: { gold_rtt_ms: 600, gold_streak_min: 3, quarantine_after: 3, validate_workers: 50, connect_timeout: 3, response_timeout: 4, validate_limit: 3000, channel_pages: 2, max_per_source: 400, collect_workers: 16, http_timeout_s: 15, delay_min: 0.3, delay_max: 0.8 } }, function (d) {
+    if (d && d.ok) { loadOverview(); $("pcResult").textContent = "به پیش‌فرض بازگشت ✓"; }
+    else $("pcResult").textContent = "خطا: " + ((d && d.error) || "نامشخص");
+  });
+});
+
+$("bcSend").addEventListener("click", function () {
+  var txt = $("bcText").value.trim();
+  if (!txt) { $("bcResult").textContent = "متن خالی است."; return; }
+  $("bcSend").disabled = true;
+  $("bcResult").textContent = "در حال ارسال…";
+  api("/api/admin/broadcast", { text: txt }, function (d) {
+    $("bcSend").disabled = false;
+    $("bcResult").textContent = d && d.ok ? "ارسال شد: " + d.sent + " موفق · " + d.failed + " ناموفق · " + d.blocked_removed + " بلاک‌شده حذف شد" : "خطا: " + ((d && d.error) || "نامشخص");
+  });
+});
+$("bcTest").addEventListener("click", function () {
+  api("/api/admin/test-notify", {}, function (d) { $("bcResult").textContent = d && d.ok ? "پیام تستی برایت رفت ✓" : "خطا: " + ((d && d.description) || "نامشخص"); });
+});
+$("dgBtn").addEventListener("click", function () {
+  $("dgBtn").disabled = true;
+  $("bcResult").textContent = "در حال ارسال دایجست…";
+  api("/api/admin/digest-run", {}, function (d) {
+    $("dgBtn").disabled = false;
+    var g = d && d.digest ? d.digest : {};
+    $("bcResult").textContent = d && d.ok ? "دایجست: " + (g.sent || 0) + " موفق · " + (g.failed || 0) + " ناموفق" + (g.skipped ? " · وضعیت: " + g.skipped : "") : "خطا: " + ((d && d.error) || "نامشخص");
+  });
+});
+$("cardBtn").addEventListener("click", function () {
+  $("cardBtn").disabled = true;
+  $("bcResult").textContent = "در حال ارسال کارت به کانال…";
+  api("/api/admin/channel-card", {}, function (d) {
+    $("cardBtn").disabled = false;
+    var g = d && d.card ? d.card : {};
+    $("bcResult").textContent = d && d.ok ? (g.sent ? "کارت برای کانال ارسال شد ✓" : "ارسال نشد" + (g.skipped ? " — وضعیت: " + g.skipped : "") + (g.error ? " (" + g.error + ")" : "")) : "خطا: " + ((d && d.error) || "نامشخص");
+  });
+});
+$("ccBtn").addEventListener("click", function () {
+  api("/api/admin/cache-clear", {}, function (d) { $("bcResult").textContent = d && d.ok ? "کش پاک شد ✓" : "خطا"; loadOverview(); });
+});
+
+function drawAdminsR() {
+  api("/api/admin/overview", {}, function (d) {
+    if (d && d.ok) fill(d);
+  });
+}
+$("admAdd").addEventListener("click", function () {
+  var id = Number($("admIn").value);
+  if (!id) { $("admResult").textContent = "chat id عددی بده."; return; }
+  api("/api/admin/admins", { action: "add", id: id }, function (d) {
+    $("admResult").textContent = d && d.ok ? "ادمین اضافه شد ✓" : "خطا: " + ((d && d.error) || "نامشخص");
+    drawAdminsR();
+  });
+});
+$("admRemove").addEventListener("click", function () {
+  var id = Number($("admIn").value);
+  if (!id) { $("admResult").textContent = "chat id عددی بده."; return; }
+  api("/api/admin/admins", { action: "remove", id: id }, function (d) {
+    $("admResult").textContent = d && d.ok ? "حذف شد ✓" : "خطا: " + ((d && d.error) || "نامشخص");
+    drawAdminsR();
+  });
+});
+
+function drawUsers() {
+  api("/api/admin/users", { q: S.q, page: S.usersPage }, function (d) {
+    if (!(d && d.ok)) { $("users").innerHTML = "<div class='hint'>خطا</div>"; return; }
+    var htmlOut = "";
+    var us = d.users || [];
+    for (var i = 0; i < us.length; i++) {
+      var u = us[i];
+      htmlOut += "<div class='u'><span class='mono'>" + esc(String(u.id)) + "</span><span class='m'>" + (u.subs ? "🔔 " : "") + "⭐ " + u.saved + " · " + esc(u.last) + "</span></div>";
+    }
+    $("users").innerHTML = htmlOut || "<div class='hint'>چیزی پیدا نشد</div>";
+  });
+}
+$("uGo").addEventListener("click", function () { S.q = $("uSearch").value.trim(); S.usersPage = 0; drawUsers(); });
+$("uMore").addEventListener("click", function () { S.usersPage++; drawUsers(); });
+
+$("expBtn").addEventListener("click", function () {
+  api("/api/admin/settings-export", {}, function (d) {
+    if (!(d && d.ok)) { $("impResult").textContent = "خطا در گرفتن خروجی"; return; }
+    var blob = new Blob([JSON.stringify(d, null, 1)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "savimu-settings.json";
+    a.click();
+    $("impResult").textContent = "خروجی ساخته شد ✓ (شامل cfg ربات + پایپ‌لاین)";
+  });
+});
+$("impBtn").addEventListener("click", function () { $("impFile").click(); });
+$("impFile").addEventListener("change", function () {
+  var f = $("impFile").files[0];
+  if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function () {
+    var j = null;
+    try { j = JSON.parse(String(rd.result)); } catch (e) { $("impResult").textContent = "JSON نامعتبر"; return; }
+    api("/api/admin/settings-import", { bot: j.bot || j.cfg || null, pipeline: j.pipeline || j.pcfg || null }, function (d) {
+      $("impResult").textContent = d && d.ok ? "بازیابی انجام شد ✓" : "خطا: " + ((d && d.error) || "نامشخص");
+      loadOverview();
+    });
+  };
+  rd.readAsText(f);
+});
+
+$("kvGo").addEventListener("click", function () {
+  var pref = $("kvPrefix").value.trim();
+  api("/api/admin/kv", { prefix: pref }, function (d) {
+    if (!(d && d.ok)) { $("kvResult").textContent = "خطا: " + ((d && d.error) || "نامشخص"); return; }
+    var htmlOut = "";
+    var keys = d.keys || [];
+    for (var i = 0; i < keys.length; i++) {
+      var v = d.values[keys[i].name];
+      htmlOut += "<div class='u'><span class='mono'>" + esc(keys[i].name) + "</span><span class='m mono'>" + esc(v == null ? "—" : String(v).slice(0, 60)) + "</span></div>";
+    }
+    $("kvList").innerHTML = htmlOut || "<div class='hint'>کلیدی با این پیشوند نیست</div>";
+    $("kvResult").textContent = keys.length + " کلید" + (d.cursor ? " · ادامه دارد" : "");
+  });
+});
+
 if (T) { try { T.ready(); T.expand(); } catch (e) {} }
 loadOverview();
+drawUsers();
 </script>
 </body>
-</html>`;
+</html>
+`;
