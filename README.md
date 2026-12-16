@@ -49,7 +49,6 @@
 - [Mini App](#mini-app)
 - [Connect in 3 steps](#connect-in-3-steps)
 - [Sources](#sources)
-- [Brand kit](#brand-kit)
 - [Languages](#languages)
 - [Repository structure](#repository-structure)
 - [Roadmap](#roadmap)
@@ -193,33 +192,6 @@ Or skip the copy: every bot card has a one-tap **Connect** button.
 
 Health of each source is tracked per run in `sources-health.json`; the latest healthy count is shown live in the badge at the top.
 
-## Brand kit
-
-Palette (`brand/palette.json`, `brand/tokens.css`):
-
-| Swatch | Name | Hex |
-|---|---|---|
-| ⬛ | Ink | `#0E2931` |
-| 🟩 | Teal deep | `#12484C` |
-| 🟦 | Teal | `#2B7574` |
-| 🟥 | Crimson deep | `#861211` |
-| 🟥 | Crimson | `#B3182B` |
-| ⬜ | Mist | `#E2E2E0` |
-| 🟨 | Gold | `#D9A441` |
-
-<p>
-  <img src="brand/logo/mark-on-dark.png" alt="SAVIMU mark on dark" height="72">
-  &nbsp;&nbsp;
-  <img src="brand/logo/lockup-on-dark.png" alt="SAVIMU lockup" height="72">
-  &nbsp;&nbsp;
-  <img src="brand/logo/bot-profile-1024.png" alt="SAVIMU bot profile" height="72" style="border-radius:50%">
-</p>
-
-- Logos & profile art: `brand/logo/` (mark, lockups, bot profile 512/1024/2048, four profile directions)
-- Banners: `brand/banners/` (GitHub social, OG image, README banner)
-- Brand rules: [`brand/BRAND.md`](brand/BRAND.md) · fonts: Montserrat, Vazirmatn, JetBrains Mono (self-hosted in `docs/assets/fonts/`)
-- Animated assets for this README: `brand/readme/*.gif`
-
 ## Languages
 
 The site, the bot and the Mini App speak six languages — English, Persian, Russian, Turkish, Arabic and Chinese — with RTL handled for Persian and Arabic.
@@ -260,7 +232,7 @@ Branch `data` holds the published output: `best.json`, `links.json`, `stats.json
 ## Roadmap
 
 - [x] **Phase 1–4** — collector, normalizer, real-handshake validator, scorer, publisher, GitHub Actions cron
-- [x] **Phase 5** — cyber-brutalist live site, brand kit, six locales
+- [x] **Phase 5** — cyber-brutalist live site, six locales
 - [x] **Phase 6** — Telegram bot `@SAVIMU_vbot`, Mini App, web + in-bot admin panel, 615 sources
 - [ ] **Next** — community votes in ranking, more locales, public API docs
 

@@ -48,7 +48,6 @@
 - [Mini App](#mini-app)
 - [3 步连接](#3-步连接)
 - [来源](#来源)
-- [品牌规范](#品牌规范)
 - [语言](#语言)
 - [仓库结构](#仓库结构)
 - [路线图](#路线图)
@@ -192,32 +191,6 @@ flowchart LR
 
 每个来源的健康状况记录在 `sources-health.json` 中，最新健康数量显示在页面顶部徽章。
 
-## 品牌规范
-
-配色（`brand/palette.json`、`brand/tokens.css`）：
-
-| 颜色 | 名称 | Hex |
-|---|---|---|
-| ⬛ | Ink | `#0E2931` |
-| 🟩 | Teal deep | `#12484C` |
-| 🟦 | Teal | `#2B7574` |
-| 🟥 | Crimson deep | `#861211` |
-| 🟥 | Crimson | `#B3182B` |
-| ⬜ | Mist | `#E2E2E0` |
-| 🟨 | Gold | `#D9A441` |
-
-<p>
-  <img src="brand/logo/mark-on-dark.png" alt="SAVIMU 标志" height="72">
-  &nbsp;&nbsp;
-  <img src="brand/logo/lockup-on-dark.png" alt="SAVIMU 组合标" height="72">
-  &nbsp;&nbsp;
-  <img src="brand/logo/bot-profile-1024.png" alt="SAVIMU 机器人头像" height="72" style="border-radius:50%">
-</p>
-
-- 标志与头像：`brand/logo/` · 横幅：`brand/banners/`
-- 品牌规则：[`brand/BRAND.md`](brand/BRAND.md) · 字体：Montserrat、Vazirmatn、JetBrains Mono
-- 本 README 的动画素材：`brand/readme/*.gif`
-
 ## 语言
 
 网站、机器人和 Mini App 支持六种语言 — 英语、波斯语、俄语、土耳其语、阿拉伯语和中文；波斯语与阿拉伯语支持 RTL。
@@ -251,7 +224,7 @@ SAVIMU/
 ## 路线图
 
 - [x] **阶段 1–4** — 采集器、规范化器、真实握手验证器、评分器、发布器、GitHub Actions 定时任务
-- [x] **阶段 5** — 赛博粗野主义实时网站、品牌规范、六种语言
+- [x] **阶段 5** — 赛博粗野主义实时网站、六种语言
 - [x] **阶段 6** — `@SAVIMU_vbot` 机器人、Mini App、网页与机器人内管理面板、615 个来源
 - [ ] **下一步** — 排名加入社区投票、更多语言、公共 API 文档
 

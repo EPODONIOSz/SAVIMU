@@ -48,7 +48,6 @@
 - [Mini App](#mini-app)
 - [3 adımda bağlan](#3-adımda-bağlan)
 - [Kaynaklar](#kaynaklar)
-- [Marka kiti](#marka-kiti)
 - [Diller](#diller)
 - [Depo yapısı](#depo-yapısı)
 - [Yol haritası](#yol-haritası)
@@ -192,32 +191,6 @@ Kopyalamadan da olur: bot kartlarındaki tek dokunuşluk **Bağlan** butonu.
 
 Her kaynağın sağlığı `sources-health.json` dosyasında izlenir; en güncel sağlıklı sayı üstteki rozette görünür.
 
-## Marka kiti
-
-Palet (`brand/palette.json`, `brand/tokens.css`):
-
-| Renk | Ad | Hex |
-|---|---|---|
-| ⬛ | Ink | `#0E2931` |
-| 🟩 | Teal deep | `#12484C` |
-| 🟦 | Teal | `#2B7574` |
-| 🟥 | Crimson deep | `#861211` |
-| 🟥 | Crimson | `#B3182B` |
-| ⬜ | Mist | `#E2E2E0` |
-| 🟨 | Gold | `#D9A441` |
-
-<p>
-  <img src="brand/logo/mark-on-dark.png" alt="SAVIMU işareti" height="72">
-  &nbsp;&nbsp;
-  <img src="brand/logo/lockup-on-dark.png" alt="SAVIMU logosu" height="72">
-  &nbsp;&nbsp;
-  <img src="brand/logo/bot-profile-1024.png" alt="SAVIMU bot profili" height="72" style="border-radius:50%">
-</p>
-
-- Logolar ve profil görselleri: `brand/logo/` · bannerlar: `brand/banners/`
-- Marka kuralları: [`brand/BRAND.md`](brand/BRAND.md) · yazı tipleri: Montserrat, Vazirmatn, JetBrains Mono
-- Bu README için animasyonlar: `brand/readme/*.gif`
-
 ## Diller
 
 Site, bot ve Mini App altı dil konuşur — İngilizce, Farsça, Rusça, Türkçe, Arapça ve Çince; Farsça ve Arapça için RTL desteklenir.
@@ -251,7 +224,7 @@ SAVIMU/
 ## Yol haritası
 
 - [x] **Aşama 1–4** — toplayıcı, normalleştirici, gerçek el sıkışmalı doğrulayıcı, puanlayıcı, yayıncı, GitHub Actions cron
-- [x] **Aşama 5** — siber-brutalist canlı site, marka kiti, altı dil
+- [x] **Aşama 5** — siber-brutalist canlı site, altı dil
 - [x] **Aşama 6** — `@SAVIMU_vbot` botu, Mini App, web ve bot içi yönetici paneli, 615 kaynak
 - [ ] **Sıradaki** — sıralamada topluluk oyları, daha fazla dil, genel API belgeleri
 
