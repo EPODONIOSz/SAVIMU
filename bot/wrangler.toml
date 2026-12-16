@@ -1,0 +1,19 @@
+name = "savimu-bot"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# KV: savimu-kv (dedicated namespace — no key collisions with ariston-kv)
+[[kv_namespaces]]
+binding = "KV"
+id = "d5a1b96332bb491ba8c516e016b342dd"
+
+# Secrets (set via `wrangler secret put` or the dashboard, never committed):
+#   BOT_TOKEN       — @SAVIMU_vbot token
+#   WEBHOOK_SECRET  — shared secret for /webhook/<secret> + secret_token header
+
+# NOTE: the account hit the Workers Free plan limit of 5 cron triggers, so this cron
+# is NOT active on the deployed worker — digest is admin-triggered (/digest command or
+# the panel button). The scheduled() handler stays in code (dormant) and auto-activates
+# as soon as a cron slot frees up on the account.
+# [triggers]
+# crons = ["30 20 * * *"]   # daily digest — 24:00 Tehran (UTC+3:30, no DST)

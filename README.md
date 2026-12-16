@@ -33,7 +33,7 @@
 - [x] **فاز ۲ — ریسِرچ منابع:** منابع جمع‌آوری، فرمت لینک/سکرت‌ها و موتور اعتبارسنجی → چکیدهٔ کامل در [`docs/PIPELINE.md`](docs/PIPELINE.md)
 - [x] **فاز ۳ — پایپ‌لاین:** Collector → Normalizer → Validator (دست‌دادن واقعی MTProto) → Publisher روی شاخهٔ `data`، اجرای هر ۳۰ دقیقه → [`docs/PIPELINE.md`](docs/PIPELINE.md)
 - [x] **فاز ۴ — صفحهٔ گیت‌هاب:** لیست زنده با فیلتر لایه/نوع، جستجو، کپی و اتصال یک‌کلیکی → **https://epodoniosz.github.io/SAVIMU/**
-- [ ] **فاز ۵ — ربات + مینی‌اپ:** ربات تلگرام و مینی‌اپ روی Cloudflare Workers (KV) با پنل ادمین
+- [x] **فاز ۵ — ربات + مینی‌اپ:** [@SAVIMU_vbot](https://t.me/SAVIMU_vbot) — بات (`/best` `/status` `/subscribe`)، مینی‌اپ و پنل ادمین روی Cloudflare Workers (KV) + دایجست روزانه
 
 ## معماری هدف (مشابه خط تولید Ariston)
 
