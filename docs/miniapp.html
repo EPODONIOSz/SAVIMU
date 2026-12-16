@@ -189,6 +189,80 @@ body{
 .toast.show{opacity:1;transform:none}
 .toast.err{background:rgba(134,18,17,.92);border-color:var(--crimson2)}
 
+/* ===== profile chip ===== */
+.me{margin-inline-start:auto;display:flex;align-items:center;gap:7px;background:var(--panel2);border:1px solid var(--line);padding:4px 10px}
+.me b{font-size:12px;font-weight:700}
+.me .dot{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.led{margin-inline-start:0}
+
+/* ===== podium ===== */
+.podium{margin-top:12px;border:2px solid var(--line);background:var(--panel);box-shadow:var(--shadow);padding:12px}
+.podium h3{margin:0 0 10px;font-size:13px;display:flex;align-items:center;gap:8px}
+.podium h3::before{content:"";width:8px;height:8px;background:var(--crimson2)}
+.prow3{display:flex;align-items:flex-end;gap:8px;direction:ltr}
+.pcol{flex:1;text-align:center;cursor:pointer;transition:transform var(--fast)}
+.pcol:hover{transform:translateY(-3px)}
+.pbar{border:1px solid var(--line);background:var(--panel2);position:relative;overflow:hidden;margin-bottom:6px}
+.pbar i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(127,15,73,.55),rgba(42,8,87,.55));height:0;transition:height 1s cubic-bezier(.2,.8,.3,1)}
+.pbar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(226,226,224,.05) 6px 7px)}
+.pcol:first-child .pbar{height:74px;border-color:rgba(217,164,65,.6)}
+.pcol:nth-child(2) .pbar{height:56px}
+.pcol:nth-child(3) .pbar{height:42px}
+.pcol:first-child .pbar i{background:linear-gradient(180deg,rgba(217,164,65,.5),rgba(217,164,65,.15))}
+.psrv{font-family:var(--mono);font-size:9.5px;color:var(--fg);direction:ltr;word-break:break-all;line-height:1.35}
+.prtt{font-family:var(--mono);font-size:11px;color:#7FD3C9}
+.pmed{font-size:15px}
+
+/* ===== bottom sheet ===== */
+#sheet{position:fixed;inset:0;z-index:80;display:none}
+#sheet.open{display:block}
+#sheet .bd{position:absolute;inset:0;background:rgba(11,32,39,.75);backdrop-filter:blur(2px);animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+#sheet .panel{position:absolute;left:0;right:0;bottom:0;background:var(--panel);border-top:3px solid var(--crimson2);
+  padding:16px 16px 22px;transform:translateY(100%);animation:rise .3s cubic-bezier(.2,.8,.3,1) forwards;max-height:82%;overflow-y:auto}
+@keyframes rise{to{transform:none}}
+#sheet .grab{width:44px;height:4px;background:var(--line);margin:0 auto 12px}
+#sheet h4{margin:0 0 4px;font-size:15px;font-family:var(--mono);direction:ltr;text-align:left;word-break:break-all}
+#sheet .code{direction:ltr;text-align:left;background:var(--ink);border:1px solid var(--line);padding:8px 10px;
+  font-family:var(--mono);font-size:10.5px;color:#7FD3C9;word-break:break-all;margin:10px 0}
+#sheet .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#sheet .fact{border:1px solid var(--line);background:var(--panel2);padding:7px 10px}
+#sheet .fact b{display:block;font-family:var(--mono);font-size:13px}
+#sheet .fact span{font-size:10px;color:var(--muted)}
+#sheet .rowbtns{display:flex;gap:8px;margin-top:12px}
+#sheet .rowbtns .btn{flex:1;justify-content:center;padding:11px 0}
+#sheetX{position:absolute;top:10px;left:12px;background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer}
+
+/* ===== admin panel ===== */
+#adminView .apanel{border:2px solid var(--line);background:var(--panel);box-shadow:var(--shadow);padding:12px;margin-top:12px}
+#adminView .apanel>h3{margin:0 0 10px;font-size:13px;display:flex;align-items:center;gap:8px}
+#adminView .apanel>h3::before{content:"";width:8px;height:8px;background:var(--crimson2)}
+#adminView .apanel.wide{border-color:rgba(134,18,17,.55)}
+.atiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.atiles .cell{margin-top:0;opacity:1;transform:none;animation:none}
+.abtn{background:var(--panel2);border:1px solid var(--line);color:var(--fg);padding:8px 12px;font-family:inherit;font-size:12px;cursor:pointer;transition:all var(--fast)}
+.abtn:hover{border-color:var(--teal);color:#7FD3C9}
+.abtn.danger{border-color:rgba(134,18,17,.6);color:#E8A0AA}
+.abtn.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.acts-grid{display:flex;flex-wrap:wrap;gap:8px}
+.bc-area{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--fg);font-family:inherit;
+  font-size:13px;padding:9px 11px;min-height:74px;resize:vertical;outline:none;margin-bottom:8px}
+.bc-area:focus{border-color:var(--teal)}
+.knob{margin-bottom:12px}
+.knob .krow{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.knob .krow b{font-family:var(--mono);color:var(--fg);font-size:12px}
+.knob input[type=range]{width:100%;accent-color:var(--crimson2);background:transparent}
+.audit{font-family:var(--mono);font-size:10.5px;direction:ltr;text-align:left;background:var(--ink);border:1px solid var(--line);
+  padding:9px 10px;max-height:180px;overflow-y:auto;line-height:1.8;color:#9FB4B2}
+.audit b{color:#7FD3C9;font-weight:400}
+.audit .warn{color:#E8A0AA}
+.arow{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);padding:7px 9px;margin-top:6px;font-size:12px}
+.arow .uid{font-family:var(--mono);direction:ltr}
+.arow .info{color:var(--muted);font-size:10.5px}
+.arow .x{margin-inline-start:auto;background:none;border:none;color:#E8A0AA;cursor:pointer;font-size:14px}
+.mini-in{background:var(--panel2);border:1px solid var(--line);color:var(--fg);font-family:inherit;font-size:12.5px;padding:7px 10px;outline:none}
+.mini-in:focus{border-color:var(--teal)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
   .card,.cell{opacity:1;transform:none}
@@ -215,6 +289,7 @@ body{
       <span class="sub">مینی‌اپ پروکسی زنده</span>
     </div>
     <div class="led" id="led"><i></i><span id="ledTxt">SYNC</span></div>
+    <div class="me" id="meChip"><i class="dot"></i><b id="meName">مهمان</b></div>
   </header>
   <div id="demoBadge">ورکر در دسترس نیست — حالت نمایشی با آخرین دادهٔ منتشرشدهٔ ریپو</div>
 
@@ -242,9 +317,15 @@ body{
     <div class="cell"><b class="num" id="stSources">—</b><span>منابع سالم</span></div>
   </section>
 
-  <div class="tabs" id="tabs" hidden>
+  <section class="podium" id="podiumBox">
+    <h3>سکوی سریع‌ترین‌ها — سه راس فعلی</h3>
+    <div class="prow3" id="podium"></div>
+  </section>
+
+  <div class="tabs" id="tabs">
     <button class="tab on" data-t="list">فهرست زنده</button>
     <button class="tab" data-t="saved">مال من (<span id="savedN" class="num">0</span>)</button>
+    <button class="tab" data-t="admin">پنل ادمین</button>
   </div>
   <div class="chips" id="chips">
     <button class="chip on" data-f="all">همه</button>
@@ -256,6 +337,7 @@ body{
 
   <div id="state" class="statebox" hidden></div>
   <div id="list"></div>
+  <div id="adminView" hidden></div>
 
   <footer class="ft">
     <div>داده‌ها از پایپ‌لاین SAVIMU — اسکن هر ۳۰ دقیقه</div>
@@ -268,6 +350,22 @@ body{
 </div>
 
 <div id="toast" class="toast"></div>
+
+<div id="sheet" role="dialog" aria-modal="true">
+  <div class="bd" id="sheetBd"></div>
+  <div class="panel">
+    <button id="sheetX" aria-label="بستن">✕</button>
+    <div class="grab"></div>
+    <h4 id="shTitle"></h4>
+    <div class="k" style="text-align:left;direction:ltr" id="shHash"></div>
+    <div class="code" id="shLink"></div>
+    <div class="facts" id="shFacts"></div>
+    <div class="rowbtns">
+      <button class="btn copy" id="shCopy" type="button">کپی پیوند</button>
+      <a class="btn" id="shGo" href="#">اتصال</a>
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -293,7 +391,10 @@ var bootLines=["SAVIMU CORE v7.0","CHECK PIPELINE ... <b>OK</b>","LOADING NODES 
 })();
 
 /* ---------- telegram ---------- */
-if(T){try{T.ready();T.expand();T.setHeaderColor("#0B2027");T.setBackgroundColor("#0B2027")}catch(e){}}
+if(T){try{T.ready();T.expand();T.setHeaderColor("#0B2027");T.setBackgroundColor("#0B2027");
+  var u=T.initDataUnsafe&&T.initDataUnsafe.user;
+  if(u&&u.first_name)$("meName").textContent=u.first_name;
+}catch(e){}}
 
 /* ---------- fetch ---------- */
 function fetchJSON(url,opts,ms){
@@ -381,6 +482,7 @@ function renderStats(){
     "QUARANTINE "+(st.quarantined_total||0),"RESCUED "+(st.rescued_this_run||0)];
   var half=bits.map(function(b){return "<span>// "+b+"</span>"}).join("");
   tk.innerHTML=half+half;
+  renderPodium();
 }
 
 /* ---------- votes / profile ---------- */
@@ -396,7 +498,7 @@ function loadProfile(){
   fetchJSON(API+"/api/profile",{method:"POST",headers:authHeaders()},6000).then(function(j){
     S.authorized=true;var p=j.profile||{};
     S.mine=p.votes||{};(p.saved_hashes||[]).forEach(function(h){S.savedSet[h]=true});
-    $("tabs").hidden=false;$("savedN").textContent=(p.saved||Object.keys(S.savedSet).length);
+    $("savedN").textContent=(p.saved||Object.keys(S.savedSet).length);
     paintVotes();
   }).catch(function(){});
 }
@@ -479,7 +581,8 @@ function bindCards(list){
       el.style.setProperty("--my",((e.clientY-rc.top)/rc.height*100)+"%");
     });
     var hash=el.getAttribute("data-hash");
-    el.querySelector(".srv").addEventListener("click",function(){copyLink(hash,el)});
+    el.querySelector(".srv").addEventListener("click",function(){
+      var row=S.rows.find(function(x){return x.hash===hash});if(row)openSheet(row)});
     el.querySelector(".copy").addEventListener("click",function(){copyLink(hash,el)});
     el.querySelector(".btn:not(.copy)").addEventListener("click",function(ev){
       if(T){ev.preventDefault();try{T.openTelegramLink(el.querySelector(".btn:not(.copy)").getAttribute("href"))}catch(x){location.href=el.querySelector(".btn:not(.copy)").getAttribute("href")}}
@@ -526,6 +629,12 @@ $("tabs").addEventListener("click",function(e){
   var t=e.target.closest(".tab");if(!t)return;
   S.tab=t.getAttribute("data-t");S.shown=30;
   this.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x===t)});
+  var admin=S.tab==="admin";
+  $("chips").style.display=admin?"none":"";
+  $("q").style.display=admin?"none":"";
+  $("list").style.display=admin?"none":"";
+  $("adminView").hidden=!admin;
+  if(admin){loadAdmin();return}
   if(S.tab==="saved"&&S.authorized&&!S._favLoaded){
     S._favLoaded=true;
     fetchJSON(API+"/api/favs",{method:"POST",headers:authHeaders()},6000).then(function(j){
@@ -541,6 +650,187 @@ $("chips").addEventListener("click",function(e){
   renderList();
 });
 $("q").addEventListener("input",function(){S.q=this.value;S.shown=30;renderList()});
+
+/* ---------- podium ---------- */
+function renderPodium(){
+  var box=$("podiumBox"),pd=$("podium");
+  if(!S.rows.length){box.hidden=true;return}
+  box.hidden=false;
+  var top=S.rows.slice().sort(function(a,b){return a.rtt-b.rtt}).slice(0,3);
+  var medals=["\uD83E\uDD47","\uD83E\uDD48","\uD83E\uDD49"];
+  pd.innerHTML=top.map(function(r,i){
+    return '<div class="pcol" data-hash="'+r.hash+'"><div class="pbar"><i></i></div>'+
+      '<div class="pmed">'+medals[i]+'</div><div class="psrv">'+esc(r.server)+':'+esc(r.port)+'</div>'+
+      '<div class="prtt num">'+esc(r.rtt)+'ms</div></div>';
+  }).join("");
+  requestAnimationFrame(function(){setTimeout(function(){
+    pd.querySelectorAll(".pbar i").forEach(function(b,i){b.style.height=(85-i*18)+"%"})},80)});
+  pd.querySelectorAll(".pcol").forEach(function(el){
+    el.addEventListener("click",function(){
+      var r=S.rows.find(function(x){return x.hash===el.getAttribute("data-hash")});
+      if(r)openSheet(r);
+    });
+  });
+}
+
+/* ---------- bottom sheet ---------- */
+function openSheet(r){
+  S.cur=r;
+  $("shTitle").textContent=r.server+":"+r.port;
+  $("shHash").textContent="hash "+r.hash+" · "+String(r.tier).toUpperCase();
+  $("shLink").textContent=r.link;
+  $("shFacts").innerHTML=[["RTT",r.rtt+"ms"],["TIER",r.tier],["TYPE",r.secret_type],["STREAK","×"+r.streak]]
+    .map(function(f){return '<div class="fact"><span>'+f[0]+'</span><b>'+esc(f[1])+'</b></div>'}).join("");
+  $("shGo").setAttribute("href",r.link);
+  $("sheet").className="open";
+  haptic("light");
+}
+function closeSheet(){$("sheet").className="";S.cur=null}
+$("sheetX").addEventListener("click",closeSheet);
+$("sheetBd").addEventListener("click",closeSheet);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+$("shCopy").addEventListener("click",function(){if(S.cur)copyLink(S.cur.hash,null)});
+$("shGo").addEventListener("click",function(ev){
+  if(T&&S.cur){ev.preventDefault();try{T.openTelegramLink(S.cur.link)}catch(x){location.href=S.cur.link}}
+  haptic("medium");
+});
+
+/* ---------- admin panel ---------- */
+var ADMIN_MOCK={subs:148,users:372,cache:"زنده",
+  channel:{title:"@savimu_proxy"},digest_last:"24:00 تهران · موفق",
+  admins:[111222333],owner:111222333,audit_n:42,
+  pcfg:{gold_rtt_ms:600,gold_streak_min:3,quarantine_after:3},
+  stats:{sources_ok:7,sources_total:8},
+  audit:[{ts:"12-16 02:14",uid:111222333,name:"owner",act:"digest:run",d:"sent 148"},
+         {ts:"12-16 01:02",uid:111222333,name:"owner",act:"cache:clear",d:"—"},
+         {ts:"12-15 23:47",uid:444555666,name:"mod",act:"admin:add",d:"444555666"}],
+  usersList:[{id:111222333,subs:1,saved:12,last:"امروز",lang:"fa"},
+             {id:444555666,subs:0,saved:3,last:"دیروز",lang:"en"},
+             {id:777888999,subs:1,saved:0,last:"۲ روز پیش",lang:"fa"}]};
+function atile(l,v,gold){return '<div class="cell'+(gold?" gold":"")+'"><b class="num">'+esc(v)+'</b><span>'+l+'</span></div>'}
+function loadAdmin(){
+  var av=$("adminView");
+  av.innerHTML='<div class="skel"></div><div class="skel"></div>';
+  if(T&&T.initData){
+    fetchJSON(API+"/api/admin/overview",{headers:authHeaders()},8000)
+      .then(function(j){S.adminOk=true;renderAdmin(j,false)})
+      .catch(function(){S.adminOk=false;renderAdmin(ADMIN_MOCK,true)});
+  }else{S.adminOk=false;renderAdmin(ADMIN_MOCK,true)}
+}
+function renderAdmin(o,demo){
+  var av=$("adminView"),st=o.stats||{},pc=o.pcfg||{};
+  var knob=function(id,label,min,max,val,unit){
+    return '<div class="knob"><div class="krow"><span>'+label+'</span><b id="'+id+'V" class="num">'+val+unit+'</b></div>'+
+      '<input id="'+id+'" type="range" min="'+min+'" max="'+max+'" value="'+val+'"></div>';
+  };
+  av.innerHTML=
+    (demo?'<div id="demoBadge" class="show">پنل ادمین — نسخهٔ دمو؛ با ورود از داخل تلگرام به‌عنوان ادمین، دادهٔ زنده بار می‌شود</div>':"")+
+    '<div class="apanel wide"><h3>وضعیت مالک'+(demo?' · دمو':' · خوش آمدی '+(o.you&&o.you.name?esc(o.you.name):""))+'</h3>'+
+      '<div class="atiles">'+
+        atile("مشترکین دیجست",o.subs!=null?o.subs:"—")+
+        atile("کاربران شناخته",o.users!=null?o.users:"—")+
+        atile("کش",o.cache||"—")+
+        atile("منابع",(st.sources_ok!=null?st.sources_ok:"—")+"/"+(st.sources_total!=null?st.sources_total:"—"),true)+
+      '</div>'+
+      (o.channel&&o.channel.title?'<div class="arow"><span class="k">کانال</span><b>'+esc(o.channel.title)+'</b><span class="info">'+esc(o.digest_last||"")+'</span></div>':"")+
+    '</div>'+
+    '<div class="apanel"><h3>پیام همگانی</h3>'+
+      '<textarea class="bc-area" id="bcText" placeholder="متن پیام برای همهٔ کاربران…"></textarea>'+
+      '<button class="abtn primary" id="bcSend">ارسال به همه</button>'+
+    '</div>'+
+    '<div class="apanel"><h3>اقدام‌های سریع</h3><div class="acts-grid">'+
+      '<button class="abtn" data-act="/api/admin/digest-run" data-lbl="دیجست">اجرای دیجست</button>'+
+      '<button class="abtn" data-act="/api/admin/channel-card" data-lbl="کارت کانال">پست کارت</button>'+
+      '<button class="abtn" data-act="/api/admin/test-notify" data-lbl="تست">پیام تستی</button>'+
+      '<button class="abtn danger" data-act="/api/admin/cache-clear" data-lbl="کش">پاک‌سازی کش</button>'+
+    '</div></div>'+
+    '<div class="apanel"><h3>تنظیم پایپ‌لاین</h3>'+
+      knob("pcRtt","آستانهٔ RTT طلا",200,1500,pc.gold_rtt_ms!=null?pc.gold_rtt_ms:600,"ms")+
+      knob("pcStreakK","حداقل streak طلا",1,10,pc.gold_streak_min!=null?pc.gold_streak_min:3,"")+
+      knob("pcQuarK","آستانهٔ قرنطینه",1,10,pc.quarantine_after!=null?pc.quarantine_after:3,"")+
+      '<button class="abtn primary" id="pcSaveK">ذخیرهٔ تنظیم‌ها</button>'+
+    '</div>'+
+    '<div class="apanel"><h3>ادمین‌ها</h3><div id="admList">'+
+      (o.admins||[]).map(function(id){return '<div class="arow"><span class="uid num">'+id+'</span>'+
+        (id===o.owner?'<span class="info">مالک</span>':'<button class="x" data-uid="'+id+'" title="حذف">✕</button>')+'</div>'}).join("")+
+    '</div><div style="display:flex;gap:8px;margin-top:10px">'+
+      '<input class="mini-in num" id="admIn" placeholder="شناسهٔ عددی" style="flex:1;direction:ltr">'+
+      '<button class="abtn" id="admAdd">افزودن</button></div></div>'+
+    '<div class="apanel"><h3>جستجوی کاربران</h3><div style="display:flex;gap:8px">'+
+      '<input class="mini-in num" id="uSearch" placeholder="id یا نام…" style="flex:1">'+
+      '<button class="abtn" id="uGo">جستجو</button></div><div id="uOut"></div></div>'+
+    '<div class="apanel"><h3>دفتر رویداد'+(o.audit_n!=null?' ('+o.audit_n+')':"")+'</h3>'+
+      '<div class="audit">'+(o.audit||[]).map(function(a){
+        return '[<b>'+esc(a.ts)+'</b>] '+esc(a.name)+'#'+esc(a.uid)+' &gt; '+esc(a.act)+(a.d&&a.d!=="—"?' — '+esc(a.d):"");
+      }).join("<br>")+'</div></div>';
+  bindAdmin(av,demo,o);
+}
+function bindAdmin(av,demo,o){
+  function deny(){toast("در حالت دمو غیرفعال است — از داخل تلگرام به‌عنوان ادمین وارد شو",true)}
+  var bc=av.querySelector("#bcSend");
+  bc.addEventListener("click",function(){
+    var txt=av.querySelector("#bcText").value.trim();
+    if(!txt){toast("متن پیام خالی است",true);return}
+    if(demo){deny();return}
+    bc.disabled=true;
+    fetchJSON(API+"/api/admin/broadcast",{method:"POST",headers:authHeaders(),body:JSON.stringify({text:txt})},12000)
+      .then(function(j){toast("ارسال شد: "+j.sent+" موفق، "+j.failed+" ناموفق"+(j.blocked_removed?"، "+j.blocked_removed+" بلاک‌شده حذف شد":""));bc.disabled=false})
+      .catch(function(){toast("ارسال ممکن نشد",true);bc.disabled=false});
+  });
+  av.querySelectorAll("[data-act]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(demo){deny();return}
+      b.disabled=true;
+      fetchJSON(API+b.getAttribute("data-act"),{method:"POST",headers:authHeaders()},12000)
+        .then(function(j){
+          var m=j.digest?("دیجست: "+j.digest.sent+" موفق"):j.card?("کارت ارسال شد"):j.cleared!=null?("پاک شد: "+j.cleared):"انجام شد ✓";
+          toast(b.getAttribute("data-lbl")+": "+m);b.disabled=false;
+        }).catch(function(){toast("اقدام ممکن نشد",true);b.disabled=false});
+    });
+  });
+  ["pcRtt","pcStreakK","pcQuarK"].forEach(function(id){
+    var el=av.querySelector("#"+id);
+    el.addEventListener("input",function(){av.querySelector("#"+id+"V").textContent=el.value+(id==="pcRtt"?"ms":"")});
+  });
+  av.querySelector("#pcSaveK").addEventListener("click",function(){
+    if(demo){deny();return}
+    fetchJSON(API+"/api/admin/set_multi",{method:"POST",headers:authHeaders(),
+      body:JSON.stringify({keys:{gold_rtt_ms:+av.querySelector("#pcRtt").value,
+        gold_streak_min:+av.querySelector("#pcStreakK").value,
+        quarantine_after:+av.querySelector("#pcQuarK").value}})},10000)
+      .then(function(){toast("تنظیم پایپ‌لاین ذخیره شد ✓")})
+      .catch(function(){toast("ذخیره ممکن نشد",true)});
+  });
+  av.querySelector("#admAdd").addEventListener("click",function(){
+    var id=av.querySelector("#admIn").value.trim();
+    if(!/^\d{5,}$/.test(id)){toast("شناسهٔ عددی نامعتبر است",true);return}
+    if(demo){deny();return}
+    fetchJSON(API+"/api/admin/admins",{method:"POST",headers:authHeaders(),body:JSON.stringify({action:"add",id:+id})},10000)
+      .then(function(j){toast("ادمین افزوده شد ✓");o.admins=j.admins;renderAdmin(o,false)})
+      .catch(function(){toast("افزودن ممکن نشد",true)});
+  });
+  av.querySelectorAll(".x[data-uid]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(demo){deny();return}
+      fetchJSON(API+"/api/admin/admins",{method:"POST",headers:authHeaders(),body:JSON.stringify({action:"remove",id:+b.getAttribute("data-uid")})},10000)
+        .then(function(j){toast("ادمین حذف شد");o.admins=j.admins;renderAdmin(o,false)})
+        .catch(function(){toast("حذف ممکن نشد",true)});
+    });
+  });
+  function showUsers(list){
+    av.querySelector("#uOut").innerHTML=(list||[]).length?
+      (list||[]).map(function(u){return '<div class="arow"><span class="uid num">'+esc(u.id)+'</span>'+
+        '<span class="info">دیجست '+(u.subs?"✓":"✗")+' · ذخیره '+esc(u.saved)+' · آخرین: '+esc(u.last)+' · '+esc(u.lang)+'</span></div>'}).join("")
+      :'<div class="arow"><span class="info">کاربری پیدا نشد</span></div>';
+  }
+  showUsers(o.usersList||(o.users_page&&o.users_page.users));
+  av.querySelector("#uGo").addEventListener("click",function(){
+    var q=av.querySelector("#uSearch").value.trim();
+    if(demo){showUsers((o.usersList||[]).filter(function(u){return !q||String(u.id).indexOf(q)>=0}));return}
+    fetchJSON(API+"/api/admin/users",{method:"POST",headers:authHeaders(),body:JSON.stringify({q:q,page:0})},10000)
+      .then(function(j){showUsers(j.users||[])}).catch(function(){toast("جستجو ممکن نشد",true)});
+  });
+}
 
 /* ---------- go ---------- */
 load();
