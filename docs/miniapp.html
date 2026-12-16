@@ -93,8 +93,8 @@ body{
 
 /* ===== ticker ===== */
 .ticker{margin-top:12px;border-top:2px solid var(--crimson);border-bottom:2px solid var(--crimson);background:var(--crimson);
-  overflow:hidden;white-space:nowrap;position:relative}
-.ticker .track{display:inline-flex;gap:34px;padding:7px 0;line-height:1.5;direction:ltr;animation:mq 22s linear infinite;will-change:transform}
+  overflow:hidden;white-space:nowrap;position:relative;padding:2px 0}
+.ticker .track{display:inline-flex;gap:34px;padding:6px 0;line-height:1.6;direction:ltr;animation:mq 22s linear infinite;will-change:transform}
 .ticker span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#F6E7F0;text-transform:uppercase}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
@@ -185,8 +185,8 @@ body{
 /* ===== toast ===== */
 .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:82%;
   background:var(--teal900);color:#fff;border:1px solid var(--teal);padding:9px 20px;font-size:12.5px;
-  opacity:0;transform:translateY(8px);transition:all .25s;pointer-events:none;z-index:90}
-.toast.show{opacity:1;transform:none}
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:all .25s;pointer-events:none;z-index:90}
+.toast.show{opacity:1;visibility:visible;transform:none}
 .toast.err{background:rgba(134,18,17,.92);border-color:var(--crimson2)}
 
 /* ===== profile chip ===== */
