@@ -353,6 +353,11 @@ footer.site-end{border-top:1px solid var(--line);background:rgba(11,34,42,.5)}
   transition:transform .3s var(--ease),opacity .3s;box-shadow:0 20px 50px -20px #000}
 .toast.show{opacity:1;transform:translate(50%,0)}
 .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,14,18,.72);backdrop-filter:blur(6px)}
+body:has(.modal.open){overflow:hidden}
+body:has(.modal.open) header.top,
+body:has(.modal.open) main,
+body:has(.modal.open) footer,
+body:has(.modal.open) .to-top{visibility:hidden}
 .modal.open{display:flex}
 .modal-box{position:relative;width:min(560px,100%);max-height:86vh;overflow:auto;background:var(--card);border:1px solid var(--line-2);border-radius:14px;
   padding:clamp(18px,3vw,26px);box-shadow:0 40px 100px -40px #000;animation:fade .22s var(--ease)}
