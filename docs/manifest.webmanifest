@@ -1,0 +1,16 @@
+{
+  "name": "SAVIMU — پروکسی زندهٔ MTProto تلگرام",
+  "short_name": "SAVIMU",
+  "description": "لیست زندهٔ پروکسی‌های سالم MTProto تلگرام؛ هر ۳۰ دقیقه تازه‌سازی می‌شود.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#081A20",
+  "theme_color": "#081A20",
+  "icons": [
+    { "src": "assets/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/mark-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

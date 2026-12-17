@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <b>احصل على البروكسيات الحية:</b> <a href="https://epodoniosz.github.io/SAVIMU/">الموقع المباشر</a> · <a href="https://t.me/SAVIMU_vbot">بوت تيليجرام @SAVIMU_vbot</a> · <a href="https://epodoniosz.github.io/SAVIMU/miniapp.html">التطبيق المصغر</a>
+</p>
+
+<p align="center">
   <img src="brand/banners/readme-banner.png" alt="SAVIMU — جامع بروكسي MTProto لتليجرام" width="100%">
 </p>
 

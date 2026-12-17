@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <b>获取实时代理：</b> <a href="https://epodoniosz.github.io/SAVIMU/">实时网站</a> · <a href="https://t.me/SAVIMU_vbot">Telegram 机器人 @SAVIMU_vbot</a> · <a href="https://epodoniosz.github.io/SAVIMU/miniapp.html">迷你应用</a>
+</p>
+
+<p align="center">
   <img src="brand/banners/readme-banner.png" alt="SAVIMU — Telegram MTProto 代理采集器" width="100%">
 </p>
 

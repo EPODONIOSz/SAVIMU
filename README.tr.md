@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <b>Canlı proxyleri al:</b> <a href="https://epodoniosz.github.io/SAVIMU/">Canlı site</a> · <a href="https://t.me/SAVIMU_vbot">Telegram botu @SAVIMU_vbot</a> · <a href="https://epodoniosz.github.io/SAVIMU/miniapp.html">Mini Uygulama</a>
+</p>
+
+<p align="center">
   <img src="brand/banners/readme-banner.png" alt="SAVIMU — Telegram MTProto Proxy Toplayıcı" width="100%">
 </p>
 

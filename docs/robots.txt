@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /savimu-miniapp.zip
+
+Sitemap: https://epodoniosz.github.io/SAVIMU/sitemap.xml

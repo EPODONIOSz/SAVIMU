@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <b>دریافت پروکسی زنده:</b> <a href="https://epodoniosz.github.io/SAVIMU/">سایت زنده</a> · <a href="https://t.me/SAVIMU_vbot">ربات تلگرام @SAVIMU_vbot</a> · <a href="https://epodoniosz.github.io/SAVIMU/miniapp.html">مینی‌اپ</a>
+</p>
+
+<p align="center">
   <img src="brand/banners/readme-banner.png" alt="SAVIMU — جمع‌آور پروکسی MTProto تلگرام" width="100%">
 </p>
 

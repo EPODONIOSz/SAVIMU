@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <b>Получить живые прокси:</b> <a href="https://epodoniosz.github.io/SAVIMU/">Живой сайт</a> · <a href="https://t.me/SAVIMU_vbot">Telegram-бот @SAVIMU_vbot</a> · <a href="https://epodoniosz.github.io/SAVIMU/miniapp.html">Мини-приложение</a>
+</p>
+
+<p align="center">
   <img src="brand/banners/readme-banner.png" alt="SAVIMU — коллектор MTProto-прокси Telegram" width="100%">
 </p>
 

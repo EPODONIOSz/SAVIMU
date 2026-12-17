@@ -2,6 +2,9 @@
   <a href="https://epodoniosz.github.io/SAVIMU/"><img src="brand/readme/00-start-here.gif" alt="Proxies are not in this repo — open the live site or @SAVIMU_vbot" width="100%"></a>
 </p>
 
+<p align="center">
+  <b>Get live proxies:</b> <a href="https://epodoniosz.github.io/SAVIMU/">Live site</a> · <a href="https://t.me/SAVIMU_vbot">Telegram bot @SAVIMU_vbot</a> · <a href="https://epodoniosz.github.io/SAVIMU/miniapp.html">Mini App</a>
+</p>
 
 <h1 align="center">SAVIMU</h1>
 
