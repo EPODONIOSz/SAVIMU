@@ -71,7 +71,7 @@
 | 部分 | 位置 | 功能 |
 |---|---|---|
 | **流水线** | GitHub Actions + `scripts/` | 采集 → 规范化 → 验证 → 评分 → 发布到 `data` 分支 |
-| **实时网站** | [epodoniosz.github.io/SAVIMU](https://epodoniosz.github.io/SAVIMU/) | 赛博粗野主义实时面板：筛选、搜索、复制、连接 |
+| **实时网站** | [epodoniosz.github.io/SAVIMU](https://epodoniosz.github.io/SAVIMU/) | 实时代理列表：筛选、搜索、复制、连接 |
 | **Telegram 机器人** | [@SAVIMU_vbot](https://t.me/SAVIMU_vbot) | `/best`、内联搜索、投票、收藏、每日摘要、完整管理面板 |
 | **Mini App** | `/app` 或 [miniapp.html](https://epodoniosz.github.io/SAVIMU/miniapp.html) | 领奖台、个人列表与管理工具，直接在 Telegram 内使用 |
 
@@ -96,7 +96,7 @@
 
 ## 实时列表
 
-网站是深色赛博粗野主义面板：直角、2px 边框、硬偏移阴影、等宽小标签，严格使用品牌色。代理按速度从快到慢排列；筛选标签（最快 / 金 / FakeTLS）、搜索与一键复制均无需刷新页面。
+网站展示实时代理列表，支持筛选（最快 / 金 / FakeTLS）、搜索与一键复制，无需刷新页面；同时提供六种语言的分步连接指南和常见问题。
 
 <p align="center"><img src="brand/readme/02-live-list.gif" alt="带筛选、搜索和复制的实时代理列表" width="100%"></p>
 
@@ -163,7 +163,7 @@ flowchart LR
 
 **内联搜索**：在任何 Telegram 聊天中输入 `@SAVIMU_vbot gold faketls`（或“نقره”或服务器名），最多返回 20 张带一键连接按钮的卡片。
 
-**管理面板**（机器人内 `/panel` 或网页 `/panel`）：实时统计、来源健康、订阅者、审计日志、摘要与频道卡片、测试通知、清除缓存、消息广播和完整设置 — 流水线参数（13 个真实值，下次运行生效）、通知、管理员、用户、只读 KV 浏览器、设置导出/导入。设置与 Ariston 管理面板完全一致，两个机器人可统一管理。
+**管理面板**（机器人内 `/panel` 或网页 `/panel`）：实时统计、来源健康、订阅者、审计日志、摘要与频道卡片、测试通知、清除缓存、消息广播和完整设置 — 流水线参数（13 个真实值，下次运行生效）、通知、管理员、用户、只读 KV 浏览器、设置导出/导入。
 
 ## Mini App
 
@@ -232,7 +232,7 @@ SAVIMU/
 ## 路线图
 
 - [x] **阶段 1–4** — 采集器、规范化器、真实握手验证器、评分器、发布器、GitHub Actions 定时任务
-- [x] **阶段 5** — 赛博粗野主义实时网站、六种语言
+- [x] **阶段 5** — 六种语言的实时网站
 - [x] **阶段 6** — `@SAVIMU_vbot` 机器人、Mini App、网页与机器人内管理面板、615 个来源
 - [ ] **下一步** — 排名加入社区投票、更多语言、公共 API 文档
 

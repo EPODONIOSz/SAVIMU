@@ -36,7 +36,7 @@ Telegram webhook ──▶ Worker (savimu-bot.ariston-vbot.workers.dev)
 - **/my** — ذخیره‌شده‌های کاربر؛ هش‌های مرده خودکار حذف و اعلام می‌شوند
 - **i18n fa/en** — `/lang en` یا دکمهٔ زبان؛ پیش‌فرض فارسی
 - **کارت روزانهٔ کانال** — `/channel @name` (ادمین) + `/post` یا دکمهٔ پنل؛ گارد یک‌بار-در-روز
-- **favDeathScan** — هر شب اسکن ذخیره‌شده‌های همهٔ کاربران؛ منقضی‌ها حذف و به کاربر اطلاع داده می‌شود (الگوی Ariston)
+- **favDeathScan** — هر شب اسکن ذخیره‌شده‌های همهٔ کاربران؛ منقضی‌ها حذف و به کاربر اطلاع داده می‌شود
 - **lateRunCheck** — آستانهٔ قابل تنظیم (`cfg:bot.late_min`، پیش‌فرض ۱۲۰ دقیقه)؛ ادمین‌ها هشدار می‌گیرند (گارد هر ۶ ساعت)
 - **Audit log** — شروع/عضویت/رأی/ذخیره/برودکست/کانال/تنظیمات… (سقف ۶۰، TTL ۹۰ روز)
 - **P6.1 — پنل ادمین درون‌باتی** (`/panel`): منوی کال‌بکی [📊 آمار زنده][🩺 منابع][👥 مشترکین][🧾 Audit][🌙 دایجست][📺 کارت کانال][🔔 تست اعلان][🧹 کش][📢 برودکست][⚙️ تنظیمات] — هر کال‌بک edit-in-place با دکمهٔ بازگشت
@@ -68,7 +68,7 @@ Telegram webhook ──▶ Worker (savimu-bot.ariston-vbot.workers.dev)
 ## ادمین‌ها
 
 `cfg:admin = {"admin_ids":[...]}` در KV + `meta:owner`. احراز پنل با `verifyInitData`
-دو-حالته (الگوریتم رسمی شامل فیلد `signature`، سپس الگوریتم قدیمی بدون آن) — درس Ariston D6.0.1.
+دو-حالته (الگوریتم رسمی شامل فیلد `signature`، سپس الگوریتم قدیمی بدون آن).
 
 ## دیپلوی
 
@@ -83,7 +83,7 @@ curl -X PUT "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/s
   -F "worker.js=@worker.js;type=application/javascript+module;filename=worker.js"
 ```
 
-نکات (درس‌های دیپلوی Ariston):
+نکات دیپلوی:
 - در آپلودهای بعدی `keep_bindings: ["secret_text"]` برای حفظ سکرت‌ها.
 - `filename=worker.js` صریح باشد وگرنه «No such module».
 - فعال‌سازی workers.dev: `POST /workers/scripts/savimu-bot/subdomain {"enabled":true}`.

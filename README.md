@@ -63,12 +63,12 @@
 
 **SAVIMU** is an automated pipeline that collects public Telegram MTProto proxy configs from hundreds of sources, verifies every single one with a **real MTProto handshake**, scores them with persistent streaks and quarantine, and publishes the survivors as clean JSON — every 30 minutes, without anyone touching it.
 
-It ships as one project with four faces:
+The project has four components:
 
 | Face | Where | What it does |
 |---|---|---|
 | **Pipeline** | GitHub Actions + `scripts/` | Collect → normalize → validate → score → publish to the `data` branch |
-| **Live site** | [epodoniosz.github.io/SAVIMU](https://epodoniosz.github.io/SAVIMU/) | Cyber-brutalist live board: filter, search, copy, connect |
+| **Live site** | [epodoniosz.github.io/SAVIMU](https://epodoniosz.github.io/SAVIMU/) | Live proxy list: filter, search, copy, connect |
 | **Telegram bot** | [@SAVIMU_vbot](https://t.me/SAVIMU_vbot) | `/best`, inline search, votes, saved proxies, digest, full admin panel |
 | **Mini App** | `/app` or [miniapp.html](https://epodoniosz.github.io/SAVIMU/miniapp.html) | Podium, personal list and admin tools inside Telegram |
 
@@ -93,7 +93,7 @@ Every number below comes straight from the [`data`](../../tree/data) branch, whi
 
 ## Live view
 
-The site is a dark, cyber-brutalist board built on the brand palette: square corners, 2 px frames, hard offset shadows, mono micro-labels. Proxies arrive sorted fastest-first; filter chips (fastest / gold / FakeTLS), search and one-tap copy work without a page reload.
+The site shows the live proxy list with filter chips (fastest / gold / FakeTLS), search and one-tap copy without a page reload; it also includes a step-by-step connect guide and FAQ in six languages.
 
 <p align="center"><img src="brand/readme/02-live-list.gif" alt="Live proxy list with filters, search and copy" width="100%"></p>
 
@@ -160,7 +160,7 @@ The workflow runs on a `7,37 * * * *` cron (every 30 minutes, [`pipeline.yml`](.
 
 **Inline search** works anywhere on Telegram: type `@SAVIMU_vbot gold faketls` (or `نقره`, or a server name) to get up to 20 cards with one-tap connect buttons.
 
-**Admin panel** (`/panel` or the web panel at `/panel`): live stats, source health, subscribers, audit log, digest and channel card, test notifications, cache clear, message-based broadcast, and full settings — pipeline knobs (13 real values, applied on the next run), notifications, admins, users, read-only KV browser, settings export/import. Settings mirror the Ariston admin panel so both bots are managed the same way.
+**Admin panel** (`/panel` or the web panel at `/panel`): live stats, source health, subscribers, audit log, digest and channel card, test notifications, cache clear, message-based broadcast, and full settings — pipeline knobs (13 real values, applied on the next run), notifications, admins, users, read-only KV browser, settings export/import.
 
 ## Mini App
 
@@ -236,7 +236,7 @@ Branch `data` holds the published output: `best.json`, `links.json`, `stats.json
 ## Roadmap
 
 - [x] **Phase 1–4** — collector, normalizer, real-handshake validator, scorer, publisher, GitHub Actions cron
-- [x] **Phase 5** — cyber-brutalist live site, six locales
+- [x] **Phase 5** — live site with six locales
 - [x] **Phase 6** — Telegram bot `@SAVIMU_vbot`, Mini App, web + in-bot admin panel, 615 sources
 - [ ] **Next** — community votes in ranking, more locales, public API docs
 

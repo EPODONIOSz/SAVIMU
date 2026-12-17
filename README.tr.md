@@ -96,7 +96,7 @@ Aşağıdaki tüm sayılar doğrudan boru hattının her çalışmada yeniden ya
 
 ## Canlı görünüm
 
-Site, marka paletiyle kurulmuş koyu bir siber-brutalist panodur: keskin köşeler, 2 px çerçeveler, sert gölgeler, mono etiketler. Proxyler en hızlıdan başlayarak sıralanır; filtre çipleri (en hızlı / gold / FakeTLS), arama ve tek dokunuşla kopyalama sayfa yenilenmeden çalışır.
+Site, canlı proxy listesini filtreler (en hızlı / gold / FakeTLS), arama ve tek dokunuşla kopyalama ile sayfa yenilenmeden gösterir; ayrıca altı dilde adım adım bağlantı rehberi ve sık sorulan sorular içerir.
 
 <p align="center"><img src="brand/readme/02-live-list.gif" alt="Filtre, arama ve kopyalama ile canlı proxy listesi" width="100%"></p>
 
@@ -163,7 +163,7 @@ flowchart LR
 
 **Satır içi arama**: `@SAVIMU_vbot gold faketls` (veya «نقره» ya da sunucu adı) — tek dokunuşla bağlan butonlu en fazla 20 kart.
 
-**Yönetici paneli** (`/panel` bot içinde veya web `/panel`): canlı istatistik, kaynak sağlığı, aboneler, audit kaydı, özet ve kanal kartı, bildirim testi, önbellek temizleme, mesaj tabanlı yayın ve tam ayarlar — boru hattı ayarları (13 gerçek değer), bildirimler, yöneticiler, kullanıcılar, salt okunur KV tarayıcı, ayar dışa/içe aktarma. Ayarlar Ariston yönetici paneliyle birebir aynıdır; iki bot da aynı şekilde yönetilir.
+**Yönetici paneli** (`/panel` bot içinde veya web `/panel`): canlı istatistik, kaynak sağlığı, aboneler, audit kaydı, özet ve kanal kartı, bildirim testi, önbellek temizleme, mesaj tabanlı yayın ve tam ayarlar — boru hattı ayarları (13 gerçek değer), bildirimler, yöneticiler, kullanıcılar, salt okunur KV tarayıcı, ayar dışa/içe aktarma.
 
 ## Mini App
 
@@ -232,7 +232,7 @@ SAVIMU/
 ## Yol haritası
 
 - [x] **Aşama 1–4** — toplayıcı, normalleştirici, gerçek el sıkışmalı doğrulayıcı, puanlayıcı, yayıncı, GitHub Actions cron
-- [x] **Aşama 5** — siber-brutalist canlı site, altı dil
+- [x] **Aşama 5** — altı dilli canlı site
 - [x] **Aşama 6** — `@SAVIMU_vbot` botu, Mini App, web ve bot içi yönetici paneli, 615 kaynak
 - [ ] **Sıradaki** — sıralamada topluluk oyları, daha fazla dil, genel API belgeleri
 
