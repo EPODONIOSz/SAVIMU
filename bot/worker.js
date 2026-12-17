@@ -29,6 +29,7 @@ const OWNER_KEY = "meta:owner";
 const BOTCFG_KEY = "cfg:bot";
 const AUDIT_KEY = "audit:log";
 const CARD_KEY = "ch:card:lastday";
+const USTAT_KEY = "stat:users";
 const FS_KEY = "fs:lastday";
 const LR_KEY = "lr:lastalert";
 const CACHE_TTL = 600;
@@ -218,6 +219,8 @@ const FA = {
   card_head: "📡 کارت روزانهٔ SAVIMU", card_top: "🥇 سه پروکسی برتر امروز:", card_nochan: "کانالی برای ارسال ثبت نشده است.",
   dead_note: "⚠️ سلام! بعضی از پروکسی‌های ذخیره‌شدهٔ تو منقضی شدند و از لیستت حذف کردم ({n} مورد). برای جایگزین تازه: /best",
   late_note: "🚨 هشدار: اسنپ‌شات data بیش از {m} دقیقه کهنه است — پایپ‌لاین یا سکدولر گیر دارد.",
+  fj_body: "⛔ استفاده از ربات فقط برای اعضای کانال ممکن است.\nاول عضو کانال شو، بعد دوباره امتحان کن:",
+  fj_btn: "📢 عضویت در کانال",
   unknown: "دستور نشناختم — /help رو بزن 😊",
   panel_head: "🛠 پنل مدیریت SAVIMU",
   panel_denied: "🚫 این بخش فقط برای مدیرهای ربات باز می‌شه.\n🪪 ID شما: {id}",
@@ -254,6 +257,8 @@ const EN = {
   my_head: "⭐ Your saved proxies",
   my_empty: "Nothing saved yet — use ⭐ from /best or the mini app.",
   my_dead: "⚰️ Some of your saved proxies are no longer alive and were removed:",
+  fj_body: "⛔ This bot works for channel members only.\nJoin the channel first, then try again:",
+  fj_btn: "📢 Join the channel",
   deny: "🚫 Admins only.\n🪪 Your ID: {id}",
   vote_done: "Vote saved {v}",
   saved: "Saved ⭐", unsaved: "Removed from saved",
@@ -357,6 +362,7 @@ async function fbSet(env, hash, uid, vote) {
 
 const CFG_DEFAULT = {
   channel: null,
+  force_channel: null, force_enabled: false,
   quiet_enabled: false, quiet_start: 2, quiet_end: 8,
   late_min: 120,
   digest_enabled: true, card_enabled: true,
@@ -392,7 +398,8 @@ const ADMIN_SET_KEYS = {
   watchtower_enabled: "bool", watchtower_cap: "int:5-200",
   every_hours: "int:1-24",
   quiet_enabled: "bool", quiet_start: "int:0-23", quiet_end: "int:0-23",
-  daily_time: "time", late_min: "int:10-720", webhook_url: "url"
+  daily_time: "time", late_min: "int:10-720", webhook_url: "url",
+  force_enabled: "bool"
 };
 const PCFG_SET_KEYS = {
   gold_rtt_ms: "int:200-1500", gold_streak_min: "int:1-10", quarantine_after: "int:1-10",
@@ -445,6 +452,10 @@ function tehranNow() {
   const td = new Date();
   const tt = new Date(td.getTime() + (3 * 60 + 30) * 6e4);
   return { h: tt.getUTCHours(), m: tt.getUTCMinutes(), day: tt.toISOString().slice(0, 10) };
+}
+function tehranClock() {
+  const tt = tehranNow();
+  return (tt.h < 10 ? "0" : "") + tt.h + ":" + (tt.m < 10 ? "0" : "") + tt.m;
 }
 function inQuietHours(cfg) {
   if (!cfg || cfg.quiet_enabled !== true) return false;
@@ -922,6 +933,8 @@ async function handleUpdate(env, update) {
         });
       }
     }
+    // forced-join gate: best/status/my/subscribe need channel membership (admins pass)
+    if ((cmd === "best" || cmd === "status" || cmd === "my" || cmd === "subscribe") && !(await forceGatePass(env, chatId, uid, lang))) return;
     switch (cmd) {
       case "start": return cmdStart(env, chatId, lang, from);
       case "best": return cmdBest(env, chatId, lang, uid, argText);
@@ -1186,6 +1199,12 @@ async function handleInline(env, iq) {
   try {
     const q = String(iq.query || "").trim().toLowerCase();
     const lang = guessLang(iq.from && iq.from.language_code);
+    // forced-join gate: non-members see a single join-card result (admins pass)
+    const fjq = await forceJoinState(env, iq.from && iq.from.id);
+    if (fjq.needed && !fjq.ok && !(await isUserAdmin(env, iq.from && iq.from.id))) {
+      const linkTxt = fjq.ch.link ? "\n" + fjq.ch.link : "";
+      return tg(env, "answerInlineQuery", { cache_time: 0, results: [{ type: "article", id: "fj0", title: t(lang, "fj_btn"), description: fjq.ch.title || "", input_message_content: { message_text: t(lang, "fj_body") + "\n📢 " + (fjq.ch.title || fjq.ch.id) + linkTxt, parse_mode: "HTML" } }] });
+    }
     let tier = null;
     if (/(gold|طلا|🥇)/.test(q)) tier = "gold";
     else if (/(silver|نقره|🥈)/.test(q)) tier = "silver";
@@ -1339,12 +1358,31 @@ async function dailyChannelCard(env, force) {
       return [{ text: "⚡ " + r.rtt + "ms · " + r.server + ":" + r.port, url: r.url }];
     });
     kb.push([{ text: "🚀 مینی‌اپ SAVIMU", web_app: { url: APP_URL } }, { text: "📦 گیت‌هاب", url: REPO_URL }]);
-    const text = "<b>📡 کارت روزانهٔ SAVIMU</b> — " + tday + "\n\n"
-      + "⚡ زنده: <b>" + (s.alive != null ? s.alive : "؟") + "</b> از " + (s.checked != null ? s.checked : "؟") + " کاندید (" + (s.alive_rate != null ? s.alive_rate : "؟") + "%)\n"
-      + "🥇 طلا: " + (s.gold != null ? s.gold : "؟") + " · 🥈 نقره: " + (s.silver != null ? s.silver : "؟") + "\n"
-      + "⏱ میانهٔ RTT: " + (s.median_rtt_ms || "؟") + "ms\n"
-      + "🩺 منابع سالم: " + (s.sources_ok != null ? s.sources_ok + "/" + s.sources_total : "؟") + "\n\n"
-      + "<b>🥇 سه پروکسی برتر امروز:</b>";
+    const idxRaw3 = await kvGet(env, "idx:users");
+    let usersN = 0;
+    try { const ix = idxRaw3 ? JSON.parse(idxRaw3) : []; if (Array.isArray(ix)) usersN = ix.length; } catch (e2) { usersN = 0; }
+    const subsRaw3 = await kvGet(env, SUBS_KEY);
+    let subsN = 0;
+    try { const sx = subsRaw3 ? JSON.parse(subsRaw3) : []; if (Array.isArray(sx)) subsN = sx.length; } catch (e3) { subsN = 0; }
+    const tc = s.tier_counts || {};
+    let growth = null;
+    try {
+      const snapRaw = await kvGet(env, USTAT_KEY);
+      const snap = snapRaw ? JSON.parse(snapRaw) : null;
+      if (snap && typeof snap.users === "number" && snap.date && snap.date !== tday) growth = usersN - snap.users;
+      await kvPut(env, USTAT_KEY, JSON.stringify({ date: tday, users: usersN }), 172800);
+    } catch (e4) { /* growth is optional */ }
+    const text = "<b>📡 کارت روزانهٔ SAVIMU</b>\n"
+      + "📅 " + tday + " · ساعت " + tehranClock() + " (تهران)\n"
+      + "➖➖➖➖➖➖➖➖\n"
+      + "<b>📊 آمار امروز</b>\n"
+      + "🟢 زنده: <b>" + (s.alive != null ? s.alive : "؟") + "</b> از " + (s.checked != null ? s.checked : "؟") + " کاندید (" + (s.alive_rate != null ? s.alive_rate : "؟") + "%)\n"
+      + "🥇 طلا: <b>" + (tc.gold != null ? tc.gold : (s.gold != null ? s.gold : "؟")) + "</b> · 🥈 نقره: " + (tc.silver != null ? tc.silver : (s.silver != null ? s.silver : "؟")) + " · 🥉 برنز: " + (tc.bronze != null ? tc.bronze : "؟") + "\n"
+      + "⏱ میانهٔ RTT: " + (s.median_rtt_ms || "؟") + "ms · 🧪 قرنطینه: " + (s.quarantined_total != null ? s.quarantined_total : "؟") + "\n"
+      + "🩺 منابع سالم: " + (s.sources_ok != null ? s.sources_ok + "/" + s.sources_total : "؟") + "\n"
+      + "👥 کاربران: <b>" + usersN + "</b>" + (growth != null && growth !== 0 ? " (" + (growth > 0 ? "+" + growth : growth) + " در ۲۴ ساعت)" : "") + " · 🔔 مشترکین: " + subsN + "\n"
+      + "➖➖➖➖➖➖➖➖\n\n"
+      + "<b>🏆 سه پروکسی برتر امروز:</b>";
     const r = await tg(env, "sendMessage", {
       chat_id: cfg.channel.id, text: text, parse_mode: "HTML",
       reply_markup: { inline_keyboard: kb }, disable_web_page_preview: true
@@ -1529,6 +1567,40 @@ async function adminDigestRun(request, env) {
   return jresp({ ok: true, digest: res });
 }
 
+// channel-type config keys (main announce channel + forced-join channel)
+const CHANNEL_KEYS = ["channel", "force_channel"];
+async function setChannelKey(env, cfg, key, v) {
+  if (!v) { cfg[key] = null; return null; }
+  const ch = { id: v, title: v, link: v.indexOf("@") === 0 ? "https://t.me/" + v.slice(1) : "" };
+  const g = await tg(env, "getChat", { chat_id: v });
+  const resolved = !!(g && g.ok && g.result && g.result.title);
+  if (resolved) ch.title = g.result.title;
+  if (!ch.link && g && g.ok && g.result && g.result.username) ch.link = "https://t.me/" + g.result.username;
+  cfg[key] = ch;
+  return resolved;
+}
+
+// force-join gate (Ariston forceJoin pattern) — members only, admins always pass
+async function forceJoinState(env, uid) {
+  const cfg = await getBotCfg(env);
+  if (!cfg.force_enabled || !cfg.force_channel || !cfg.force_channel.id) return { needed: false, ok: true, ch: null };
+  const r = await tg(env, "getChatMember", { chat_id: cfg.force_channel.id, user_id: uid });
+  let ok = false;
+  if (r && r.ok && r.result) {
+    const st = r.result.status || "";
+    ok = st === "creator" || st === "administrator" || st === "member" || (st === "restricted" && r.result.is_member !== false);
+  }
+  return { needed: true, ok: ok, ch: cfg.force_channel };
+}
+async function forceGatePass(env, chatId, uid, lang) {
+  const st = await forceJoinState(env, uid);
+  if (!st.needed || st.ok) return true;
+  if (await isUserAdmin(env, uid)) return true;
+  const kb = st.ch.link ? { inline_keyboard: [[{ text: t(lang, "fj_btn"), url: st.ch.link }]] } : undefined;
+  await tg(env, "sendMessage", { chat_id: chatId, text: t(lang, "fj_body") + "\n📢 " + (st.ch.title || st.ch.id), reply_markup: kb, disable_web_page_preview: true });
+  return false;
+}
+
 // bot settings editor (Ariston adminSet/adminSetMulti mechanism)
 async function adminSet(request, env) {
   const user = await adminAuth(env, request);
@@ -1536,26 +1608,29 @@ async function adminSet(request, env) {
   let body = null;
   try { body = await request.json(); } catch (e) { return jresp({ ok: false, error: "bad_json" }, 400); }
   const key = String(body && body.key || "");
-  const spec = ADMIN_SET_KEYS[key] || PCFG_SET_KEYS[key] || (key === "channel" ? "channel" : null);
+  const spec = ADMIN_SET_KEYS[key] || PCFG_SET_KEYS[key] || (CHANNEL_KEYS.indexOf(key) !== -1 ? "channel" : null);
   if (!spec) return jresp({ ok: false, error: "bad_key" }, 400);
   let v;
   try {
     if (spec === "channel") {
-      v = normalizeChannelArg(body.value);
-      if (!v) throw new Error("bad_value");
+      const raw = String(body.value == null ? "" : body.value);
+      if (key === "force_channel" && !raw.trim()) {
+        v = ""; // empty clears the forced-join channel
+      } else {
+        v = normalizeChannelArg(raw);
+        if (!v) throw new Error("bad_value");
+      }
     } else {
       v = applySetSpec(spec, body.value);
     }
   } catch (e) { return jresp({ ok: false, error: "bad_value" }, 400); }
-  if (key === "channel") {
+  if (CHANNEL_KEYS.indexOf(key) !== -1) {
     const cfg = await getBotCfg(env);
-    cfg.channel = { id: v, title: v };
-    const g = await tg(env, "getChat", { chat_id: v });
-    const resolved = !!(g && g.ok && g.result && g.result.title);
-    if (resolved) cfg.channel.title = g.result.title;
+    const resolved = await setChannelKey(env, cfg, key, v);
     await kvPut(env, BOTCFG_KEY, JSON.stringify(cfg));
-    await audit(env, user, "set:channel", v);
-    return jresp({ ok: true, key: key, value: { id: cfg.channel.id, title: cfg.channel.title, resolved: resolved } });
+    await audit(env, user, (v ? "set:" : "clear:") + key, v);
+    const ch = cfg[key];
+    return jresp({ ok: true, key: key, value: ch ? { id: ch.id, title: ch.title, link: ch.link, resolved: resolved } : null });
   }
   if (key in PCFG_SET_KEYS) {
     const pc = await getPipelineCfg(env);
@@ -1582,20 +1657,19 @@ async function adminSetMulti(request, env) {
   if (!names.length) return jresp({ ok: false, error: "bad_keys" }, 400);
   const vals = {};
   for (const k of names) {
-    const spec = ADMIN_SET_KEYS[k] || PCFG_SET_KEYS[k] || (k === "channel" ? "channel" : null);
+    const spec = ADMIN_SET_KEYS[k] || PCFG_SET_KEYS[k] || (CHANNEL_KEYS.indexOf(k) !== -1 ? "channel" : null);
     if (!spec) return jresp({ ok: false, error: "bad_key", key: k }, 400);
     try {
       if (spec === "channel") {
-        const nv = normalizeChannelArg(keys[k]);
+        const raw = String(keys[k] == null ? "" : keys[k]);
+        if (k === "force_channel" && !raw.trim()) { vals[k] = ""; continue; } // empty clears
+        const nv = normalizeChannelArg(raw);
         if (!nv) throw new Error("bad_value");
         vals[k] = nv;
       } else {
         vals[k] = applySetSpec(spec, keys[k]);
       }
     } catch (e) { return jresp({ ok: false, error: "bad_value", key: k }, 400); }
-  }
-  if ("channel" in vals) {
-    if (!validateChannelArg(vals.channel)) return jresp({ ok: false, error: "bad_value", key: "channel" }, 400);
   }
   const out = {};
   const pcKeys = names.filter(function (k) { return k in PCFG_SET_KEYS; });
@@ -1605,23 +1679,21 @@ async function adminSetMulti(request, env) {
     await kvPut(env, PCFG_KEY, JSON.stringify(pc));
     out.pcfg = pc;
   }
-  const cfgKeys = names.filter(function (k) { return (k in ADMIN_SET_KEYS) || k === "channel"; });
-  let channelResolved = null;
+  const cfgKeys = names.filter(function (k) { return (k in ADMIN_SET_KEYS) || CHANNEL_KEYS.indexOf(k) !== -1; });
+  const chanRes = {};
   if (cfgKeys.length) {
     const cfg = await getBotCfg(env);
-    if ("channel" in vals) {
-      cfg.channel = { id: vals.channel, title: vals.channel };
-      const g = await tg(env, "getChat", { chat_id: vals.channel });
-      channelResolved = !!(g && g.ok && g.result && g.result.title);
-      if (channelResolved) cfg.channel.title = g.result.title;
+    for (const ck of CHANNEL_KEYS) {
+      if (ck in vals) chanRes[ck] = await setChannelKey(env, cfg, ck, vals[ck]);
     }
-    for (const k of cfgKeys) if (k !== "channel") cfg[k] = vals[k];
+    for (const k of cfgKeys) if (CHANNEL_KEYS.indexOf(k) === -1) cfg[k] = vals[k];
     await kvPut(env, BOTCFG_KEY, JSON.stringify(cfg));
     out.cfg = cfg;
   }
   await audit(env, user, "set_multi", names.join(","));
   const resp = Object.assign({ ok: true, keys: names }, out);
-  if (channelResolved !== null) resp.channel_resolved = channelResolved;
+  if ("channel" in chanRes) resp.channel_resolved = chanRes.channel;
+  if ("force_channel" in chanRes) resp.force_channel_resolved = chanRes.force_channel;
   return jresp(resp);
 }
 
@@ -1786,6 +1858,8 @@ async function userAuth(env, request) {
 async function apiProfile(request, env) {
   const user = await userAuth(env, request);
   if (!user) return jresp({ ok: false, error: "unauthorized" }, 401);
+  const fjp = await forceJoinState(env, user.id);
+  if (fjp.needed && !fjp.ok && !(await isUserAdmin(env, user.id))) return jresp({ ok: false, error: "force_join", ch: { title: fjp.ch.title, link: fjp.ch.link } }, 403);
   const u = await getUser(env, user.id);
   await idxAdd(env, user.id);
   return jresp({ ok: true, profile: { id: user.id, name: user.first_name || "", lang: u.lang || "fa", subs: !!u.subs, saved: (u.saved || []).length, saved_hashes: u.saved || [], votes: u.votes || {} } });
@@ -1894,8 +1968,19 @@ export default {
         if (path === "/panel") return htmlResp(ADMIN_PANEL_HTML, 0);
         if (path === "/api/pipeline-cfg") return jresp({ ok: true, cfg: await getPipelineCfg(env) });
         if (path === "/api/data") {
+          const du = await verifyInitData(env, request.headers.get("x-init-data") || "");
+          if (du) {
+            const fj = await forceJoinState(env, du.id);
+            if (fj.needed && !fj.ok && !(await isUserAdmin(env, du.id))) return jresp({ ok: false, error: "force_join", ch: { title: fj.ch.title, link: fj.ch.link } }, 403);
+          }
           try { return jresp((await loadData(env)).payload); }
           catch (e) { return jresp({ ok: false, error: "upstream_unavailable" }, 503); }
+        }
+        if (path === "/run-daily") {
+          const ck = url.searchParams.get("key") || request.headers.get("x-cron-key") || "";
+          if (!env.WEBHOOK_SECRET || ck !== env.WEBHOOK_SECRET) return jresp({ ok: false, error: "forbidden" }, 403);
+          const out = { digest: await dailyDigest(env), card: await dailyChannelCard(env), watchtower: await favDeathScan(env), late: await lateRunCheck(env) };
+          return jresp(Object.assign({ ok: true }, out));
         }
         if (path === "/api/stats") {
           try {
@@ -2356,7 +2441,10 @@ function fetchJSON(url,opts,ms){
     var to=setTimeout(function(){if(ctl)ctl.abort();rej(new Error("timeout"))},ms||5000);
     fetch(url,opts||(ctl?{signal:ctl.signal}:{})).then(function(r){
       clearTimeout(to);
-      if(!r.ok)throw new Error("http "+r.status);
+      if(!r.ok){
+        if(r.status===403){return r.json().then(function(j){if(j&&j.error==="force_join"){showFJ(j.ch);throw new Error("force_join")}throw new Error("http 403")},function(){throw new Error("http 403")})}
+        throw new Error("http "+r.status);
+      }
       return r.json();
     }).then(function(j){if(!j||j.ok!==true)throw new Error("bad payload");res(j)})
       .catch(function(e){clearTimeout(to);rej(e)});
@@ -2395,7 +2483,8 @@ function localDemo(){
 }
 function load(){
   S.failed=false;setLED("SYNC");
-  return fetchJSON(API+"/api/data",null,6000).catch(function(){
+  return fetchJSON(API+"/api/data",{headers:authHeaders()},6000).catch(function(e){
+    if(e&&String(e.message)==="force_join")throw e;
     S.demo=true;$("demoBadge").className="show";return localDemo();
   }).then(function(j){
     S.data=j;S.rows=j.proxies||[];
@@ -2790,6 +2879,26 @@ load();
 setInterval(function(){if(!S.demo&&!S.failed)load()},120000);
 })();
 </script>
+<div id="fjOverlay" hidden style="position:fixed;inset:0;z-index:400;background:rgba(11,32,39,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;text-align:center">
+  <div style="font-size:44px">⛔</div>
+  <div style="font-weight:800;font-size:17px">عضویت در کانال لازم است</div>
+  <div id="fjTitle" style="font-size:12.5px;color:#9FB4B2;direction:ltr"></div>
+  <a id="fjLink" href="#" target="_blank" rel="noopener" style="display:inline-block;background:#2B7574;color:#fff;border:2px solid #2B7574;padding:10px 30px;font-weight:800;text-decoration:none;font-size:14px">📢 عضویت در کانال</a>
+  <button id="fjRetry" type="button" style="background:#12323B;border:1px solid #25454D;color:#E9EFEE;padding:8px 20px;font-family:inherit;font-size:13px;cursor:pointer">تلاش دوباره</button>
+</div>
+<script>
+function showFJ(ch){
+  var o=document.getElementById("fjOverlay");if(!o)return;
+  document.getElementById("fjTitle").textContent=(ch&&ch.title)?ch.title:"";
+  var a=document.getElementById("fjLink");
+  if(ch&&ch.link){a.setAttribute("href",ch.link);a.hidden=false}else{a.hidden=true}
+  o.hidden=false;
+}
+(function(){
+  var r=document.getElementById("fjRetry");
+  if(r)r.addEventListener("click",function(){var o=document.getElementById("fjOverlay");if(o)o.hidden=true;load()});
+})();
+</script>
 </body>
 </html>
 `;
@@ -2971,6 +3080,7 @@ th{color:var(--muted);font-weight:700;font-size:10.5px;font-family:var(--mono);l
     <section class="card" data-panel="settings">
       <h3>تنظیمات ربات</h3>
       <div class="row"><div class="k2">کانال</div><div class="hint">@username یا لینک t.me یا id عددی</div><input id="setChan" class="wide" placeholder="t.me/mychan"><button class="mini" id="saveCh">ثبت کانال</button></div>
+      <div class="row"><div class="k2">چنل جوین‌اجباری</div><div class="hint" style="min-width:0">خالی + ثبت = حذف · با روشن‌کردن، ربات و مینی‌اپ فقط برای اعضا باز می‌شود</div><input id="forceCh" class="wide" placeholder="t.me/mychan"><button class="mini" id="saveForce">ثبت</button><button class="tgl" id="tglForce">—</button></div>
       <div class="tglrow"><div class="k2">کلیدهای اعلان</div><button class="tgl" id="tglDigest">—</button><button class="tgl" id="tglCard">—</button><button class="tgl" id="tglWatch">—</button></div>
       <div class="row"><div class="k2">دایجست روزانه</div><div class="hint">گزارش شبانه به مشترکین</div></div>
       <div class="row"><div class="k2">کارت کانال</div><div class="hint">پست خودکار روزانهٔ کانال</div></div>
@@ -3134,6 +3244,8 @@ function fill(d) {
   var c = d.cfg || {}, p = d.pcfg || {};
   S.cfg = c; S.pcfg = p;
   $("setChan").value = c.channel && c.channel.id ? c.channel.id : "";
+  $("forceCh").value = c.force_channel && c.force_channel.id ? c.force_channel.id : "";
+  drawTgl($("tglForce"), c.force_enabled === true);
   drawTgl($("tglDigest"), c.digest_enabled !== false);
   drawTgl($("tglCard"), c.card_enabled !== false);
   drawTgl($("tglWatch"), c.watchtower_enabled !== false);
@@ -3240,7 +3352,8 @@ function botSettingsPayload() {
       late_min: num("setLate", 120),
       daily_time: $("dailyTime").value || "",
       every_hours: num("everyHours", 6),
-      webhook_url: $("hookUrl").value.trim()
+      webhook_url: $("hookUrl").value.trim(),
+      force_enabled: $("tglForce").classList.contains("on")
     }
   };
 }
@@ -3266,7 +3379,21 @@ $("saveCh").addEventListener("click", function () {
     } else $("setResult").textContent = "✗ " + faErr(d);
   });
 });
-[["tglDigest"], ["tglCard"], ["tglWatch"], ["tglQuiet"]].forEach(function (x) {
+$("saveForce").addEventListener("click", function () {
+  $("setResult").textContent = "در حال ثبت چنل جوین‌اجباری…";
+  api("/api/admin/set", { key: "force_channel", value: $("forceCh").value.trim() }, function (d) {
+    if (d && d.ok) {
+      if (d.value === null) { $("setResult").textContent = "چنل جوین‌اجباری حذف شد ✓"; toast("حذف شد ✓"); }
+      else {
+        var w = d.value.resolved === false ? " — اما ربات هنوز این چنل را نمی‌بیند؛ ربات را ادمین چنل کن" : "";
+        $("setResult").textContent = "چنل جوین‌اجباری ثبت شد ✓" + w;
+        toast("ثبت شد ✓");
+      }
+      loadOverview();
+    } else $("setResult").textContent = "✗ " + faErr(d);
+  });
+});
+[["tglDigest"], ["tglCard"], ["tglWatch"], ["tglQuiet"], ["tglForce"]].forEach(function (x) {
   var btn = $(x[0]);
   btn.addEventListener("click", function () { drawTgl(btn, !btn.classList.contains("on")); });
 });
