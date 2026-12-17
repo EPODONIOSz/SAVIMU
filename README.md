@@ -1,4 +1,8 @@
 <p align="center">
+  <a href="https://epodoniosz.github.io/SAVIMU/"><img src="brand/readme/00-start-here.gif" alt="Proxies are not in this repo — open the live site or @SAVIMU_vbot" width="100%"></a>
+</p>
+
+<p align="center">
   <img src="brand/banners/readme-banner.png" alt="SAVIMU — Telegram MTProto Proxy Collector" width="100%">
 </p>
 

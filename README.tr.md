@@ -1,4 +1,8 @@
 <p align="center">
+  <a href="https://epodoniosz.github.io/SAVIMU/"><img src="brand/readme/00-start-here.gif" alt="Proxyler bu depoda değil — canlı siteyi veya @SAVIMU_vbot'u açın" width="100%"></a>
+</p>
+
+<p align="center">
   <img src="brand/banners/readme-banner.png" alt="SAVIMU — Telegram MTProto Proxy Toplayıcı" width="100%">
 </p>
 

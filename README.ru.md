@@ -1,4 +1,8 @@
 <p align="center">
+  <a href="https://epodoniosz.github.io/SAVIMU/"><img src="brand/readme/00-start-here.gif" alt="Прокси не в этом репозитории — откройте сайт или @SAVIMU_vbot" width="100%"></a>
+</p>
+
+<p align="center">
   <img src="brand/banners/readme-banner.png" alt="SAVIMU — коллектор MTProto-прокси Telegram" width="100%">
 </p>
 

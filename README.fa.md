@@ -1,4 +1,8 @@
 <p align="center">
+  <a href="https://epodoniosz.github.io/SAVIMU/"><img src="brand/readme/00-start-here.gif" alt="پروکسی‌ها در این ریپو نیستند — سایت زنده یا ربات @SAVIMU_vbot را باز کنید" width="100%"></a>
+</p>
+
+<p align="center">
   <img src="brand/banners/readme-banner.png" alt="SAVIMU — جمع‌آور پروکسی MTProto تلگرام" width="100%">
 </p>
 

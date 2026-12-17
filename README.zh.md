@@ -1,4 +1,8 @@
 <p align="center">
+  <a href="https://epodoniosz.github.io/SAVIMU/"><img src="brand/readme/00-start-here.gif" alt="代理不在本仓库中 — 请打开实时网站或 @SAVIMU_vbot" width="100%"></a>
+</p>
+
+<p align="center">
   <img src="brand/banners/readme-banner.png" alt="SAVIMU — Telegram MTProto 代理采集器" width="100%">
 </p>
 
