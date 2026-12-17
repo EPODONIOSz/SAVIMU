@@ -1357,7 +1357,9 @@ async function dailyChannelCard(env, force) {
     const kb = top.map(function (r) {
       return [{ text: "⚡ " + r.rtt + "ms · " + r.server + ":" + r.port, url: r.url }];
     });
-    kb.push([{ text: "🚀 مینی‌اپ SAVIMU", web_app: { url: APP_URL } }, { text: "📦 گیت‌هاب", url: REPO_URL }]);
+    // web_app buttons are only allowed in private chats — in channel posts they
+    // make Telegram reject the whole message (BUTTON_TYPE_INVALID), so use a URL button
+    kb.push([{ text: "🚀 مینی‌اپ SAVIMU", url: APP_URL }, { text: "📦 گیت‌هاب", url: REPO_URL }]);
     const idxRaw3 = await kvGet(env, "idx:users");
     let usersN = 0;
     try { const ix = idxRaw3 ? JSON.parse(idxRaw3) : []; if (Array.isArray(ix)) usersN = ix.length; } catch (e2) { usersN = 0; }
