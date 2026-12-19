@@ -1,0 +1,4925 @@
+{
+ "generated_at": "2026-12-19T18:52:45Z",
+ "sources": [
+  {
+   "name": "@rjsxrd",
+   "type": "channel",
+   "ok": true,
+   "links": 322,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:29Z"
+  },
+  {
+   "name": "@vpnmasi",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:29Z"
+  },
+  {
+   "name": "@foxyproxytg",
+   "type": "channel",
+   "ok": true,
+   "links": 956,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:29Z"
+  },
+  {
+   "name": "@proxymtprotoir",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:29Z"
+  },
+  {
+   "name": "@proxytel_fast",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:30Z"
+  },
+  {
+   "name": "@netcoreofficial_kanal",
+   "type": "channel",
+   "ok": true,
+   "links": 130,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:30Z"
+  },
+  {
+   "name": "@v2xay",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:30Z"
+  },
+  {
+   "name": "@ohvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:30Z"
+  },
+  {
+   "name": "@kupuproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 1084,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:30Z"
+  },
+  {
+   "name": "@socks5_proxy24",
+   "type": "channel",
+   "ok": true,
+   "links": 1016,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:30Z"
+  },
+  {
+   "name": "@proxy_qavi",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:30Z"
+  },
+  {
+   "name": "@proxyskull",
+   "type": "channel",
+   "ok": true,
+   "links": 584,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:31Z"
+  },
+  {
+   "name": "@whiddify",
+   "type": "channel",
+   "ok": true,
+   "links": 242,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:31Z"
+  },
+  {
+   "name": "@rtproto",
+   "type": "channel",
+   "ok": true,
+   "links": 441,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:31Z"
+  },
+  {
+   "name": "@zprxy",
+   "type": "channel",
+   "ok": true,
+   "links": 584,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:32Z"
+  },
+  {
+   "name": "@proxy_telegramt",
+   "type": "channel",
+   "ok": true,
+   "links": 980,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:32Z"
+  },
+  {
+   "name": "@v222ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:32Z"
+  },
+  {
+   "name": "@iroproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:32Z"
+  },
+  {
+   "name": "@proxy_telegram6",
+   "type": "channel",
+   "ok": true,
+   "links": 700,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:33Z"
+  },
+  {
+   "name": "@taziyanteam",
+   "type": "channel",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:33Z"
+  },
+  {
+   "name": "@proxylistfree",
+   "type": "channel",
+   "ok": true,
+   "links": 444,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:33Z"
+  },
+  {
+   "name": "@v2raycollector",
+   "type": "channel",
+   "ok": true,
+   "links": 214,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:33Z"
+  },
+  {
+   "name": "@proxytelegram",
+   "type": "channel",
+   "ok": true,
+   "links": 226,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:34Z"
+  },
+  {
+   "name": "@farsiproxi",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:34Z"
+  },
+  {
+   "name": "@infotech_vk",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:34Z"
+  },
+  {
+   "name": "@solvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:34Z"
+  },
+  {
+   "name": "@azarbayjab1",
+   "type": "channel",
+   "ok": true,
+   "links": 208,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:34Z"
+  },
+  {
+   "name": "@addaptvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 427,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:35Z"
+  },
+  {
+   "name": "@tolakwttt",
+   "type": "channel",
+   "ok": true,
+   "links": 55,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:35Z"
+  },
+  {
+   "name": "@internet_free_t0p",
+   "type": "channel",
+   "ok": true,
+   "links": 402,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:35Z"
+  },
+  {
+   "name": "@russia_vp",
+   "type": "channel",
+   "ok": true,
+   "links": 176,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:35Z"
+  },
+  {
+   "name": "@proxyvpn11",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:36Z"
+  },
+  {
+   "name": "@irproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 226,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:37Z"
+  },
+  {
+   "name": "@proxystoremt11",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:37Z"
+  },
+  {
+   "name": "@vavanproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:37Z"
+  },
+  {
+   "name": "@anonymouskeys",
+   "type": "channel",
+   "ok": true,
+   "links": 182,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:37Z"
+  },
+  {
+   "name": "@mtproxy4free",
+   "type": "channel",
+   "ok": true,
+   "links": 320,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:37Z"
+  },
+  {
+   "name": "@mtp_roto",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:37Z"
+  },
+  {
+   "name": "@mt_proxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:38Z"
+  },
+  {
+   "name": "@qrv2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:38Z"
+  },
+  {
+   "name": "@setproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 199,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:38Z"
+  },
+  {
+   "name": "@v2ray3",
+   "type": "channel",
+   "ok": true,
+   "links": 354,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:38Z"
+  },
+  {
+   "name": "@filtershekan_channel",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:38Z"
+  },
+  {
+   "name": "@express_freevpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:39Z"
+  },
+  {
+   "name": "@tgmtproxylol",
+   "type": "channel",
+   "ok": true,
+   "links": 320,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:39Z"
+  },
+  {
+   "name": "@shadowproxy66",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:39Z"
+  },
+  {
+   "name": "@free_nettm",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:40Z"
+  },
+  {
+   "name": "@pinkproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:40Z"
+  },
+  {
+   "name": "@mtproto_mtproxy_telegram",
+   "type": "channel",
+   "ok": true,
+   "links": 210,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:40Z"
+  },
+  {
+   "name": "@gargabil",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:40Z"
+  },
+  {
+   "name": "@ada_free_connect",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:40Z"
+  },
+  {
+   "name": "@memtproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 216,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:40Z"
+  },
+  {
+   "name": "@harfbzaniiim",
+   "type": "channel",
+   "ok": true,
+   "links": 28,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:40Z"
+  },
+  {
+   "name": "@unlimitconfig",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:40Z"
+  },
+  {
+   "name": "@mproxyfree",
+   "type": "channel",
+   "ok": true,
+   "links": 220,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:41Z"
+  },
+  {
+   "name": "@phantomcreatevpn",
+   "type": "channel",
+   "ok": true,
+   "links": 288,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:41Z"
+  },
+  {
+   "name": "@darkproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:42Z"
+  },
+  {
+   "name": "@iranconnecting",
+   "type": "channel",
+   "ok": true,
+   "links": 8,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:42Z"
+  },
+  {
+   "name": "@v2proxypvn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:42Z"
+  },
+  {
+   "name": "@vpn_ocean",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:42Z"
+  },
+  {
+   "name": "@mtpproxyirani",
+   "type": "channel",
+   "ok": true,
+   "links": 4,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:42Z"
+  },
+  {
+   "name": "@free_vpn123456",
+   "type": "channel",
+   "ok": true,
+   "links": 48,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:42Z"
+  },
+  {
+   "name": "@limemtprotoproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 120,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:42Z"
+  },
+  {
+   "name": "@drproxy_channel",
+   "type": "channel",
+   "ok": true,
+   "links": 117,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:43Z"
+  },
+  {
+   "name": "@ultrasurf_12",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:43Z"
+  },
+  {
+   "name": "@proxypj",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:44Z"
+  },
+  {
+   "name": "@telpj",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:44Z"
+  },
+  {
+   "name": "@free_vpn02",
+   "type": "channel",
+   "ok": true,
+   "links": 224,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:44Z"
+  },
+  {
+   "name": "@hi_proxy_iran",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:44Z"
+  },
+  {
+   "name": "@happvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 152,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:44Z"
+  },
+  {
+   "name": "@ghostconfigz",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:44Z"
+  },
+  {
+   "name": "@v2box_meli",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:44Z"
+  },
+  {
+   "name": "@v2ray_fd",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:45Z"
+  },
+  {
+   "name": "@proxy_khabarr",
+   "type": "channel",
+   "ok": true,
+   "links": 120,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:45Z"
+  },
+  {
+   "name": "@ggvpnhop",
+   "type": "channel",
+   "ok": true,
+   "links": 116,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:45Z"
+  },
+  {
+   "name": "@kamkarstore",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:45Z"
+  },
+  {
+   "name": "@v2ray_vpn_ir",
+   "type": "channel",
+   "ok": true,
+   "links": 76,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:46Z"
+  },
+  {
+   "name": "@ipcf_proxy",
+   "type": "channel",
+   "ok": true,
+   "links": 124,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:46Z"
+  },
+  {
+   "name": "@v2hubir",
+   "type": "channel",
+   "ok": true,
+   "links": 117,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:46Z"
+  },
+  {
+   "name": "@proxy_baad",
+   "type": "channel",
+   "ok": true,
+   "links": 58,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:46Z"
+  },
+  {
+   "name": "@slashvpnfree",
+   "type": "channel",
+   "ok": true,
+   "links": 50,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:47Z"
+  },
+  {
+   "name": "@bingo_vpn_chane",
+   "type": "channel",
+   "ok": true,
+   "links": 106,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:47Z"
+  },
+  {
+   "name": "@proxyzeno",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:47Z"
+  },
+  {
+   "name": "@vpnmega1",
+   "type": "channel",
+   "ok": true,
+   "links": 244,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:48Z"
+  },
+  {
+   "name": "@proxy_seven",
+   "type": "channel",
+   "ok": true,
+   "links": 24,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:48Z"
+  },
+  {
+   "name": "@hassan_saboorii",
+   "type": "channel",
+   "ok": true,
+   "links": 338,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:48Z"
+  },
+  {
+   "name": "@ar14n24b",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:48Z"
+  },
+  {
+   "name": "@proxies_telega",
+   "type": "channel",
+   "ok": true,
+   "links": 42,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:49Z"
+  },
+  {
+   "name": "@v2rayvpn_wiregaurd",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:49Z"
+  },
+  {
+   "name": "@shadowsocks_phs",
+   "type": "channel",
+   "ok": true,
+   "links": 202,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:49Z"
+  },
+  {
+   "name": "@mtproxyt",
+   "type": "channel",
+   "ok": true,
+   "links": 40,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:49Z"
+  },
+  {
+   "name": "@allproconf",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:50Z"
+  },
+  {
+   "name": "@mtpro_xyz",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:50Z"
+  },
+  {
+   "name": "@proxymtproto_tel",
+   "type": "channel",
+   "ok": true,
+   "links": 39,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:50Z"
+  },
+  {
+   "name": "@xoox_vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:51Z"
+  },
+  {
+   "name": "@ixiconfig",
+   "type": "channel",
+   "ok": true,
+   "links": 98,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:51Z"
+  },
+  {
+   "name": "@entrynet",
+   "type": "channel",
+   "ok": true,
+   "links": 38,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:51Z"
+  },
+  {
+   "name": "@v2rayroom",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:51Z"
+  },
+  {
+   "name": "@tproxyru",
+   "type": "channel",
+   "ok": true,
+   "links": 69,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:51Z"
+  },
+  {
+   "name": "@pizmod",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:52Z"
+  },
+  {
+   "name": "@configsduke",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:52Z"
+  },
+  {
+   "name": "@configihapp",
+   "type": "channel",
+   "ok": true,
+   "links": 12,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:52Z"
+  },
+  {
+   "name": "@myporoxy",
+   "type": "channel",
+   "ok": true,
+   "links": 38,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:52Z"
+  },
+  {
+   "name": "@kyravpn",
+   "type": "channel",
+   "ok": true,
+   "links": 106,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:52Z"
+  },
+  {
+   "name": "@exclusive_vpn_100",
+   "type": "channel",
+   "ok": true,
+   "links": 30,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:53Z"
+  },
+  {
+   "name": "@telmtproto",
+   "type": "channel",
+   "ok": true,
+   "links": 62,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:53Z"
+  },
+  {
+   "name": "@vpn_click",
+   "type": "channel",
+   "ok": true,
+   "links": 18,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:53Z"
+  },
+  {
+   "name": "@proxxyqq",
+   "type": "channel",
+   "ok": true,
+   "links": 27,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:53Z"
+  },
+  {
+   "name": "@hiddify_nexttt",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:53Z"
+  },
+  {
+   "name": "@nim_vpn_ir",
+   "type": "channel",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:54Z"
+  },
+  {
+   "name": "@onessr",
+   "type": "channel",
+   "ok": true,
+   "links": 110,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:54Z"
+  },
+  {
+   "name": "@quantom_vpn_100",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:54Z"
+  },
+  {
+   "name": "@outlineopenkey",
+   "type": "channel",
+   "ok": true,
+   "links": 84,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:54Z"
+  },
+  {
+   "name": "@proxymtproto",
+   "type": "channel",
+   "ok": true,
+   "links": 88,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:55Z"
+  },
+  {
+   "name": "@halyava_vpnz",
+   "type": "channel",
+   "ok": true,
+   "links": 72,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:55Z"
+  },
+  {
+   "name": "@dalton_ping",
+   "type": "channel",
+   "ok": true,
+   "links": 48,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:55Z"
+  },
+  {
+   "name": "@v2rayng_021",
+   "type": "channel",
+   "ok": true,
+   "links": 42,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:56Z"
+  },
+  {
+   "name": "@vpn_shield",
+   "type": "channel",
+   "ok": true,
+   "links": 60,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:56Z"
+  },
+  {
+   "name": "@confing_proxi1",
+   "type": "channel",
+   "ok": true,
+   "links": 36,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:56Z"
+  },
+  {
+   "name": "@protoproxy01",
+   "type": "channel",
+   "ok": true,
+   "links": 70,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:56Z"
+  },
+  {
+   "name": "@config_fre",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:56Z"
+  },
+  {
+   "name": "@azadionet",
+   "type": "channel",
+   "ok": true,
+   "links": 33,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:56Z"
+  },
+  {
+   "name": "@v2ryng01",
+   "type": "channel",
+   "ok": true,
+   "links": 56,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:56Z"
+  },
+  {
+   "name": "@mtpproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 64,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:56Z"
+  },
+  {
+   "name": "@notorvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:57Z"
+  },
+  {
+   "name": "@client_incy",
+   "type": "channel",
+   "ok": true,
+   "links": 28,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:57Z"
+  },
+  {
+   "name": "@proxytelegram_rus",
+   "type": "channel",
+   "ok": true,
+   "links": 70,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:57Z"
+  },
+  {
+   "name": "@netaccount",
+   "type": "channel",
+   "ok": true,
+   "links": 70,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:58Z"
+  },
+  {
+   "name": "@oneclickvpnkeys",
+   "type": "channel",
+   "ok": true,
+   "links": 68,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:58Z"
+  },
+  {
+   "name": "@forall_proxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:58Z"
+  },
+  {
+   "name": "@webproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 48,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:58Z"
+  },
+  {
+   "name": "@telemt_free_proxy",
+   "type": "channel",
+   "ok": true,
+   "links": 48,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:59Z"
+  },
+  {
+   "name": "@crackbest2",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:59Z"
+  },
+  {
+   "name": "@autoaiproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 40,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:59Z"
+  },
+  {
+   "name": "@fastnettools",
+   "type": "channel",
+   "ok": true,
+   "links": 36,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:59Z"
+  },
+  {
+   "name": "@unblock_tech",
+   "type": "channel",
+   "ok": true,
+   "links": 26,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:59Z"
+  },
+  {
+   "name": "@safenetir",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:59Z"
+  },
+  {
+   "name": "@proxycrone",
+   "type": "channel",
+   "ok": true,
+   "links": 22,
+   "error": null,
+   "fetched_at": "2026-12-19T18:48:59Z"
+  },
+  {
+   "name": "@proxyshub",
+   "type": "channel",
+   "ok": true,
+   "links": 40,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:00Z"
+  },
+  {
+   "name": "@abc_vpn_configs",
+   "type": "channel",
+   "ok": true,
+   "links": 30,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:00Z"
+  },
+  {
+   "name": "@v2ray_iran",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:00Z"
+  },
+  {
+   "name": "@mtprotoproxies",
+   "type": "channel",
+   "ok": true,
+   "links": 40,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:01Z"
+  },
+  {
+   "name": "@telehelp",
+   "type": "channel",
+   "ok": true,
+   "links": 40,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:01Z"
+  },
+  {
+   "name": "@timenewsai",
+   "type": "channel",
+   "ok": true,
+   "links": 40,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:01Z"
+  },
+  {
+   "name": "@turbo_vpn_100",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:01Z"
+  },
+  {
+   "name": "@npvfreeall",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:01Z"
+  },
+  {
+   "name": "@daily_configs",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:02Z"
+  },
+  {
+   "name": "@iranbadguys",
+   "type": "channel",
+   "ok": true,
+   "links": 40,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:02Z"
+  },
+  {
+   "name": "@factory_vpn_100",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:02Z"
+  },
+  {
+   "name": "@best_vpn_100",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:02Z"
+  },
+  {
+   "name": "@proxy_first_ru",
+   "type": "channel",
+   "ok": true,
+   "links": 23,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:02Z"
+  },
+  {
+   "name": "@proxyfreemtproto",
+   "type": "channel",
+   "ok": true,
+   "links": 40,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:03Z"
+  },
+  {
+   "name": "@unique_vpn_100",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:04Z"
+  },
+  {
+   "name": "@global_vpn_100",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:04Z"
+  },
+  {
+   "name": "@mugt_vpn_100",
+   "type": "channel",
+   "ok": true,
+   "links": 10,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:04Z"
+  },
+  {
+   "name": "@tm_vpn_100",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:04Z"
+  },
+  {
+   "name": "@universal_vpn_100",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:04Z"
+  },
+  {
+   "name": "@vpn_tm_100",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:05Z"
+  },
+  {
+   "name": "@proxy_vpn_100",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:05Z"
+  },
+  {
+   "name": "@telekom_vpn_100",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:05Z"
+  },
+  {
+   "name": "@mtproto_proxy",
+   "type": "channel",
+   "ok": true,
+   "links": 14,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:05Z"
+  },
+  {
+   "name": "@yeketak_vpn_100",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:06Z"
+  },
+  {
+   "name": "@golden_vpn_100",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:06Z"
+  },
+  {
+   "name": "@theanixy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:06Z"
+  },
+  {
+   "name": "@configpluse",
+   "type": "channel",
+   "ok": true,
+   "links": 36,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:06Z"
+  },
+  {
+   "name": "@mtproxystar",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:06Z"
+  },
+  {
+   "name": "@bunker_kota",
+   "type": "channel",
+   "ok": true,
+   "links": 12,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:07Z"
+  },
+  {
+   "name": "@happkeyshuboriginal",
+   "type": "channel",
+   "ok": true,
+   "links": 40,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:07Z"
+  },
+  {
+   "name": "@v2raymelliii",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:07Z"
+  },
+  {
+   "name": "@rocket_vpn_100",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:07Z"
+  },
+  {
+   "name": "@v2rayfree",
+   "type": "channel",
+   "ok": true,
+   "links": 27,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:08Z"
+  },
+  {
+   "name": "@iproxychannel",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:08Z"
+  },
+  {
+   "name": "@url_free_tg",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:08Z"
+  },
+  {
+   "name": "@accarmtproto",
+   "type": "channel",
+   "ok": true,
+   "links": 39,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:08Z"
+  },
+  {
+   "name": "@proxyfree_ru",
+   "type": "channel",
+   "ok": true,
+   "links": 38,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:08Z"
+  },
+  {
+   "name": "@npv_tunnela",
+   "type": "channel",
+   "ok": true,
+   "links": 28,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:08Z"
+  },
+  {
+   "name": "@proxyfree",
+   "type": "channel",
+   "ok": true,
+   "links": 27,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:08Z"
+  },
+  {
+   "name": "@mtp4tg",
+   "type": "channel",
+   "ok": true,
+   "links": 48,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:08Z"
+  },
+  {
+   "name": "@volantvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 28,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:09Z"
+  },
+  {
+   "name": "@mtproxy22_v2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 34,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:09Z"
+  },
+  {
+   "name": "@kuntmxr",
+   "type": "channel",
+   "ok": true,
+   "links": 16,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:09Z"
+  },
+  {
+   "name": "@linktaklink",
+   "type": "channel",
+   "ok": true,
+   "links": 30,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:09Z"
+  },
+  {
+   "name": "@lexernet",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:10Z"
+  },
+  {
+   "name": "@kiava",
+   "type": "channel",
+   "ok": true,
+   "links": 15,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:10Z"
+  },
+  {
+   "name": "@proxy_mtproto_vpns_free",
+   "type": "channel",
+   "ok": true,
+   "links": 27,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:10Z"
+  },
+  {
+   "name": "@oxnet_ir",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:11Z"
+  },
+  {
+   "name": "@shadowflux2",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:12Z"
+  },
+  {
+   "name": "@v2rayngvless",
+   "type": "channel",
+   "ok": true,
+   "links": 10,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:12Z"
+  },
+  {
+   "name": "@freed0mconfigs",
+   "type": "channel",
+   "ok": true,
+   "links": 22,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:13Z"
+  },
+  {
+   "name": "@proxysnipe",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:13Z"
+  },
+  {
+   "name": "@net2proxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:13Z"
+  },
+  {
+   "name": "@mtrproxytg",
+   "type": "channel",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:13Z"
+  },
+  {
+   "name": "@gidroski",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:13Z"
+  },
+  {
+   "name": "@v2raynplus",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:13Z"
+  },
+  {
+   "name": "@safenet_server",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:13Z"
+  },
+  {
+   "name": "@beshkan_proxy",
+   "type": "channel",
+   "ok": true,
+   "links": 24,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:13Z"
+  },
+  {
+   "name": "@kvn_ot_rkn",
+   "type": "channel",
+   "ok": true,
+   "links": 18,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:13Z"
+  },
+  {
+   "name": "@proxse11",
+   "type": "channel",
+   "ok": true,
+   "links": 6,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:13Z"
+  },
+  {
+   "name": "@persianvpnhub",
+   "type": "channel",
+   "ok": true,
+   "links": 18,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:14Z"
+  },
+  {
+   "name": "@xpnteam",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:14Z"
+  },
+  {
+   "name": "@spikevpn",
+   "type": "channel",
+   "ok": true,
+   "links": 44,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:15Z"
+  },
+  {
+   "name": "@warpbs",
+   "type": "channel",
+   "ok": true,
+   "links": 18,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:15Z"
+  },
+  {
+   "name": "@sorenab2",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:15Z"
+  },
+  {
+   "name": "@vpn_free_pro",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:15Z"
+  },
+  {
+   "name": "@napsternet_confing1",
+   "type": "channel",
+   "ok": true,
+   "links": 12,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:15Z"
+  },
+  {
+   "name": "@club_profsor",
+   "type": "channel",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:15Z"
+  },
+  {
+   "name": "@h63bro",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:15Z"
+  },
+  {
+   "name": "@smartconfigs",
+   "type": "channel",
+   "ok": true,
+   "links": 3,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:16Z"
+  },
+  {
+   "name": "@netzone_ir",
+   "type": "channel",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:16Z"
+  },
+  {
+   "name": "@proxyfn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:16Z"
+  },
+  {
+   "name": "@dadavpnn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:16Z"
+  },
+  {
+   "name": "@proxy_kafee",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:16Z"
+  },
+  {
+   "name": "@proxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:16Z"
+  },
+  {
+   "name": "@freevpn444",
+   "type": "channel",
+   "ok": true,
+   "links": 4,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:16Z"
+  },
+  {
+   "name": "@proxii",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:17Z"
+  },
+  {
+   "name": "@dailycfg",
+   "type": "channel",
+   "ok": true,
+   "links": 11,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:17Z"
+  },
+  {
+   "name": "@gap_proxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:17Z"
+  },
+  {
+   "name": "@GAP_Proxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:17Z"
+  },
+  {
+   "name": "@proxytg",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:17Z"
+  },
+  {
+   "name": "@imtproto",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:17Z"
+  },
+  {
+   "name": "@imarastey",
+   "type": "channel",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:17Z"
+  },
+  {
+   "name": "@MtpProxy_TM",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:18Z"
+  },
+  {
+   "name": "@adsproxynab",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:18Z"
+  },
+  {
+   "name": "@proxy_v2box",
+   "type": "channel",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:18Z"
+  },
+  {
+   "name": "@mtproto34",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:18Z"
+  },
+  {
+   "name": "@iRoProxySup",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:18Z"
+  },
+  {
+   "name": "@iroproxysup",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:18Z"
+  },
+  {
+   "name": "@tmproxytg",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:18Z"
+  },
+  {
+   "name": "@proxy_pj",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:19Z"
+  },
+  {
+   "name": "@yia1122",
+   "type": "channel",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:19Z"
+  },
+  {
+   "name": "@proxyfiners",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:19Z"
+  },
+  {
+   "name": "@webproxys",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:19Z"
+  },
+  {
+   "name": "@v2trayproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:19Z"
+  },
+  {
+   "name": "@rojproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:19Z"
+  },
+  {
+   "name": "@xrayproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:19Z"
+  },
+  {
+   "name": "@proxytgtestperiod5",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:19Z"
+  },
+  {
+   "name": "@proxy_badss",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:19Z"
+  },
+  {
+   "name": "@proxy_hiddfy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:19Z"
+  },
+  {
+   "name": "@tg_ws_proxy_rs",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:20Z"
+  },
+  {
+   "name": "@youneedproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:20Z"
+  },
+  {
+   "name": "@vpn_proxyz",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:20Z"
+  },
+  {
+   "name": "@iiproxyIranTab",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:20Z"
+  },
+  {
+   "name": "@yastorovsky",
+   "type": "channel",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:20Z"
+  },
+  {
+   "name": "@foxyproxyadmin",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:20Z"
+  },
+  {
+   "name": "@share_proxy_001",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:20Z"
+  },
+  {
+   "name": "@iiproxyiran",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:20Z"
+  },
+  {
+   "name": "@meli_proxyy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:21Z"
+  },
+  {
+   "name": "@itsallproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:21Z"
+  },
+  {
+   "name": "@free_proxy_configs",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:21Z"
+  },
+  {
+   "name": "@new_proxy_channell",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:21Z"
+  },
+  {
+   "name": "@meko_mtprotofix",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:21Z"
+  },
+  {
+   "name": "@proxygogogo",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:21Z"
+  },
+  {
+   "name": "@proxycronegp",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:22Z"
+  },
+  {
+   "name": "@meli_proxyy1",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:22Z"
+  },
+  {
+   "name": "@proxyandvpnofficial1",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:22Z"
+  },
+  {
+   "name": "@nationalproxytelegram",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:22Z"
+  },
+  {
+   "name": "@proxycroneGP",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:22Z"
+  },
+  {
+   "name": "@happ_proxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:22Z"
+  },
+  {
+   "name": "@proxymtproto_russia",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:22Z"
+  },
+  {
+   "name": "@bislullproxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:23Z"
+  },
+  {
+   "name": "@vpns",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:23Z"
+  },
+  {
+   "name": "@new_proxy_channel",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:23Z"
+  },
+  {
+   "name": "@proxy_tm_unlimited",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:23Z"
+  },
+  {
+   "name": "@proxygodratmand",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:24Z"
+  },
+  {
+   "name": "@TGJHS",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:24Z"
+  },
+  {
+   "name": "@socks",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:24Z"
+  },
+  {
+   "name": "@mtproxy_everyday",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:24Z"
+  },
+  {
+   "name": "@proxyymeliii",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:24Z"
+  },
+  {
+   "name": "@vpn_proxy_custom",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:24Z"
+  },
+  {
+   "name": "@ADVPNN",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:24Z"
+  },
+  {
+   "name": "@jkvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:24Z"
+  },
+  {
+   "name": "@rvpnus",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:24Z"
+  },
+  {
+   "name": "@tgcnz",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:24Z"
+  },
+  {
+   "name": "@v2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:25Z"
+  },
+  {
+   "name": "@MTFVPN",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:25Z"
+  },
+  {
+   "name": "@trvpn1",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:25Z"
+  },
+  {
+   "name": "@tg_x64",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:26Z"
+  },
+  {
+   "name": "@wbnet",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:26Z"
+  },
+  {
+   "name": "@x0net",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:26Z"
+  },
+  {
+   "name": "@tab_sponsor_proxy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:26Z"
+  },
+  {
+   "name": "@VPNX4",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:26Z"
+  },
+  {
+   "name": "@Ash_Net",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:27Z"
+  },
+  {
+   "name": "@isvvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:27Z"
+  },
+  {
+   "name": "@vmessq",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:27Z"
+  },
+  {
+   "name": "@vpn_xw",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:27Z"
+  },
+  {
+   "name": "@ookvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:27Z"
+  },
+  {
+   "name": "@jd_vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:28Z"
+  },
+  {
+   "name": "@NTGreen",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:28Z"
+  },
+  {
+   "name": "@srcvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:28Z"
+  },
+  {
+   "name": "@fnet00",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:28Z"
+  },
+  {
+   "name": "@cov2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:29Z"
+  },
+  {
+   "name": "@vpnx1x",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:29Z"
+  },
+  {
+   "name": "@Max4VPN",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:29Z"
+  },
+  {
+   "name": "@vpn451",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:29Z"
+  },
+  {
+   "name": "@znetai",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:29Z"
+  },
+  {
+   "name": "@wvfvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:29Z"
+  },
+  {
+   "name": "@vpnx44",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:29Z"
+  },
+  {
+   "name": "@ablnet7",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:29Z"
+  },
+  {
+   "name": "@vpnhat",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:29Z"
+  },
+  {
+   "name": "@IDOLvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:30Z"
+  },
+  {
+   "name": "@ISVvpn2",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:30Z"
+  },
+  {
+   "name": "@Pov2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:30Z"
+  },
+  {
+   "name": "@filmnet",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:30Z"
+  },
+  {
+   "name": "@xv2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:30Z"
+  },
+  {
+   "name": "@max4vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:30Z"
+  },
+  {
+   "name": "@achavpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:31Z"
+  },
+  {
+   "name": "@arv2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:31Z"
+  },
+  {
+   "name": "@ruvovpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:31Z"
+  },
+  {
+   "name": "@mrvpnam",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:31Z"
+  },
+  {
+   "name": "@joonvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:32Z"
+  },
+  {
+   "name": "@son_vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:32Z"
+  },
+  {
+   "name": "@i3V2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:32Z"
+  },
+  {
+   "name": "@ipv2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:32Z"
+  },
+  {
+   "name": "@hat_vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:32Z"
+  },
+  {
+   "name": "@h110vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:32Z"
+  },
+  {
+   "name": "@msv2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:32Z"
+  },
+  {
+   "name": "@hin_vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:33Z"
+  },
+  {
+   "name": "@vpn4iri",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:33Z"
+  },
+  {
+   "name": "@v2rayn5",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:33Z"
+  },
+  {
+   "name": "@vpn_443",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:33Z"
+  },
+  {
+   "name": "@freekvn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:33Z"
+  },
+  {
+   "name": "@azadnet",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:33Z"
+  },
+  {
+   "name": "@netnewz",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:33Z"
+  },
+  {
+   "name": "@v2raytz",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:34Z"
+  },
+  {
+   "name": "@vlessdo",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:34Z"
+  },
+  {
+   "name": "@frv2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:34Z"
+  },
+  {
+   "name": "@tgx_log",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:34Z"
+  },
+  {
+   "name": "@tgmonet",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:35Z"
+  },
+  {
+   "name": "@kia_net",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:35Z"
+  },
+  {
+   "name": "@v2ray03",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:36Z"
+  },
+  {
+   "name": "@vpnferi",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:36Z"
+  },
+  {
+   "name": "@vpnaloo",
+   "type": "channel",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:36Z"
+  },
+  {
+   "name": "@LiLi_VPN",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:37Z"
+  },
+  {
+   "name": "@vpnpool",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:37Z"
+  },
+  {
+   "name": "@IRVLESS4",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:37Z"
+  },
+  {
+   "name": "@ixv2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:37Z"
+  },
+  {
+   "name": "@vpnlime",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:37Z"
+  },
+  {
+   "name": "@Roxifree",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:37Z"
+  },
+  {
+   "name": "@vpn_cat",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:37Z"
+  },
+  {
+   "name": "@uinqvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:37Z"
+  },
+  {
+   "name": "@xbitvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:38Z"
+  },
+  {
+   "name": "@DefyxVPN",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:38Z"
+  },
+  {
+   "name": "@V2ray_Ai",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:38Z"
+  },
+  {
+   "name": "@ZhilaVPN",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:38Z"
+  },
+  {
+   "name": "@xiv2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:38Z"
+  },
+  {
+   "name": "@v2rayan",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:38Z"
+  },
+  {
+   "name": "@LoudeVPN",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:38Z"
+  },
+  {
+   "name": "@cook_vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:39Z"
+  },
+  {
+   "name": "@vpngoma",
+   "type": "channel",
+   "ok": true,
+   "links": 10,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:39Z"
+  },
+  {
+   "name": "@ModulVPN",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:39Z"
+  },
+  {
+   "name": "@AmirSNet",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:39Z"
+  },
+  {
+   "name": "@V2ray_ai",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:39Z"
+  },
+  {
+   "name": "@SRCVPNGP",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:39Z"
+  },
+  {
+   "name": "@OwtlaNet",
+   "type": "channel",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:40Z"
+  },
+  {
+   "name": "@wlrustg",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:40Z"
+  },
+  {
+   "name": "@abdy_vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:40Z"
+  },
+  {
+   "name": "@MgVpn_ch",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:40Z"
+  },
+  {
+   "name": "@accarvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:40Z"
+  },
+  {
+   "name": "@Sobi_Vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:41Z"
+  },
+  {
+   "name": "@defyxvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:41Z"
+  },
+  {
+   "name": "@lagvpn13",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:41Z"
+  },
+  {
+   "name": "@isafenet",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:41Z"
+  },
+  {
+   "name": "@fvnetvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:42Z"
+  },
+  {
+   "name": "@iSafeNet",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:42Z"
+  },
+  {
+   "name": "@eliv2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:42Z"
+  },
+  {
+   "name": "@lvchavpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:42Z"
+  },
+  {
+   "name": "@g0dv2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:42Z"
+  },
+  {
+   "name": "@asak_vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:42Z"
+  },
+  {
+   "name": "@evay_vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:42Z"
+  },
+  {
+   "name": "@configms",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:43Z"
+  },
+  {
+   "name": "@iSafenet",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:43Z"
+  },
+  {
+   "name": "@mappfree",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:43Z"
+  },
+  {
+   "name": "@net2prox",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:43Z"
+  },
+  {
+   "name": "@avaalvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:43Z"
+  },
+  {
+   "name": "@uniqvpnn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:43Z"
+  },
+  {
+   "name": "@irCONFIG",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:43Z"
+  },
+  {
+   "name": "@keyvless",
+   "type": "channel",
+   "ok": true,
+   "links": 46,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:43Z"
+  },
+  {
+   "name": "@v2ray033",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:43Z"
+  },
+  {
+   "name": "@gtsvpntm",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:43Z"
+  },
+  {
+   "name": "@v2_vmess",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:44Z"
+  },
+  {
+   "name": "@frev2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:44Z"
+  },
+  {
+   "name": "@mdvpn184",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:44Z"
+  },
+  {
+   "name": "@flyv2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:44Z"
+  },
+  {
+   "name": "@vlessdoo",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:44Z"
+  },
+  {
+   "name": "@mtconfig",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:44Z"
+  },
+  {
+   "name": "@telegram",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:45Z"
+  },
+  {
+   "name": "@vpn_alex",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:45Z"
+  },
+  {
+   "name": "@v2ray030",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:45Z"
+  },
+  {
+   "name": "@v2ray_83",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:45Z"
+  },
+  {
+   "name": "@modulvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:45Z"
+  },
+  {
+   "name": "@vpnhouse",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:45Z"
+  },
+  {
+   "name": "@vpnlearn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:45Z"
+  },
+  {
+   "name": "@v2ray_tz",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:46Z"
+  },
+  {
+   "name": "@scalavpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:46Z"
+  },
+  {
+   "name": "@vpnsanya",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:47Z"
+  },
+  {
+   "name": "@v2ray_ar",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:47Z"
+  },
+  {
+   "name": "@moft_vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:47Z"
+  },
+  {
+   "name": "@v2rayroz",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:47Z"
+  },
+  {
+   "name": "@vpn_arta",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:47Z"
+  },
+  {
+   "name": "@vpn4ir_1",
+   "type": "channel",
+   "ok": true,
+   "links": 10,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:47Z"
+  },
+  {
+   "name": "@vlessrus",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:47Z"
+  },
+  {
+   "name": "@v2rayngn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:48Z"
+  },
+  {
+   "name": "@vpn_ioss",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:48Z"
+  },
+  {
+   "name": "@vmessorg",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:49Z"
+  },
+  {
+   "name": "@vpnplanB",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:49Z"
+  },
+  {
+   "name": "@Config_Ad",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:49Z"
+  },
+  {
+   "name": "@vpnsmega",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:49Z"
+  },
+  {
+   "name": "@v2rayvlp",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:49Z"
+  },
+  {
+   "name": "@xrayfree",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:49Z"
+  },
+  {
+   "name": "@NET_SPOOF",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:50Z"
+  },
+  {
+   "name": "@vmessvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:50Z"
+  },
+  {
+   "name": "@ajiasuvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:50Z"
+  },
+  {
+   "name": "@SP_KIANET",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:50Z"
+  },
+  {
+   "name": "@CyberVPNs",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:51Z"
+  },
+  {
+   "name": "@vpnruss1",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:51Z"
+  },
+  {
+   "name": "@AmyraxVPN",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:51Z"
+  },
+  {
+   "name": "@ADV2RAYNG",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:51Z"
+  },
+  {
+   "name": "@autoaivpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:51Z"
+  },
+  {
+   "name": "@V2Ray_4IR",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:51Z"
+  },
+  {
+   "name": "@config_Ad",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:51Z"
+  },
+  {
+   "name": "@entrynetn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:52Z"
+  },
+  {
+   "name": "@OWNVPNWIN",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:52Z"
+  },
+  {
+   "name": "@GOD_V2RAY",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:52Z"
+  },
+  {
+   "name": "@Stevenvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:52Z"
+  },
+  {
+   "name": "@Sp_KiaNet",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:52Z"
+  },
+  {
+   "name": "@config_ad",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:52Z"
+  },
+  {
+   "name": "@enjov_vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:52Z"
+  },
+  {
+   "name": "@argo_vpn1",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:52Z"
+  },
+  {
+   "name": "@gp_config",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:53Z"
+  },
+  {
+   "name": "@drvpn_net",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:53Z"
+  },
+  {
+   "name": "@godvpn888",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:53Z"
+  },
+  {
+   "name": "@SIL3NTVPN",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:53Z"
+  },
+  {
+   "name": "@bidal_vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 32,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:54Z"
+  },
+  {
+   "name": "@digiv2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:54Z"
+  },
+  {
+   "name": "@free_incy",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:54Z"
+  },
+  {
+   "name": "@foxie_vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:54Z"
+  },
+  {
+   "name": "@OWNVPNIOS",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:55Z"
+  },
+  {
+   "name": "@jokerrvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:55Z"
+  },
+  {
+   "name": "@hormozvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:55Z"
+  },
+  {
+   "name": "@free1_vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:55Z"
+  },
+  {
+   "name": "@fox_vpn66",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:55Z"
+  },
+  {
+   "name": "@iranv2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:55Z"
+  },
+  {
+   "name": "@argo_vpnn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:55Z"
+  },
+  {
+   "name": "@freevpnjd",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:56Z"
+  },
+  {
+   "name": "@injastvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:56Z"
+  },
+  {
+   "name": "@qulianvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:56Z"
+  },
+  {
+   "name": "@raviranet",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:56Z"
+  },
+  {
+   "name": "@freeland8",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:56Z"
+  },
+  {
+   "name": "@hamedvpns",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:56Z"
+  },
+  {
+   "name": "@msv2raynp",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:57Z"
+  },
+  {
+   "name": "@maramivpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:58Z"
+  },
+  {
+   "name": "@freeirant",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:58Z"
+  },
+  {
+   "name": "@networkti",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:58Z"
+  },
+  {
+   "name": "@nethoster",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:58Z"
+  },
+  {
+   "name": "@netifyvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:58Z"
+  },
+  {
+   "name": "@iranvpnet",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:58Z"
+  },
+  {
+   "name": "@spike_vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:58Z"
+  },
+  {
+   "name": "@iplanvpnn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:58Z"
+  },
+  {
+   "name": "@taynnovpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:58Z"
+  },
+  {
+   "name": "@melov2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:58Z"
+  },
+  {
+   "name": "@saghivpnx",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:58Z"
+  },
+  {
+   "name": "@svfreenet",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:59Z"
+  },
+  {
+   "name": "@rezaetvpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:59Z"
+  },
+  {
+   "name": "@v2ray_sub",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:59Z"
+  },
+  {
+   "name": "@sobyv2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:59Z"
+  },
+  {
+   "name": "@v2ray_new",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:49:59Z"
+  },
+  {
+   "name": "@paper_vpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:00Z"
+  },
+  {
+   "name": "@v2ray_4ir",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:00Z"
+  },
+  {
+   "name": "@v2rayng_v",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:00Z"
+  },
+  {
+   "name": "@v2rayvpn8",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:00Z"
+  },
+  {
+   "name": "@tls_v2ray",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:00Z"
+  },
+  {
+   "name": "@v2freevpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:01Z"
+  },
+  {
+   "name": "@savagenet",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:01Z"
+  },
+  {
+   "name": "@v2ray1_ng",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:01Z"
+  },
+  {
+   "name": "@vmessir4n",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:01Z"
+  },
+  {
+   "name": "@splatevpn",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:01Z"
+  },
+  {
+   "name": "@swiftgram",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:01Z"
+  },
+  {
+   "name": "@v2rayvpn2",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:02Z"
+  },
+  {
+   "name": "@vpn_skolp",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:02Z"
+  },
+  {
+   "name": "@netblocks",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:02Z"
+  },
+  {
+   "name": "@volantnet",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:02Z"
+  },
+  {
+   "name": "@zhujuenet",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:03Z"
+  },
+  {
+   "name": "@vpn_hubtm",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:03Z"
+  },
+  {
+   "name": "@vpnhubtmt",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:03Z"
+  },
+  {
+   "name": "@ultranett",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:03Z"
+  },
+  {
+   "name": "@vpn_beast",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:03Z"
+  },
+  {
+   "name": "@vpnnfngnb",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:03Z"
+  },
+  {
+   "name": "2FrogsStudio/mtproto-installer",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:03Z"
+  },
+  {
+   "name": "@CONFIGMOFT",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:03Z"
+  },
+  {
+   "name": "7kylor/mtprotoproxy-go",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:03Z"
+  },
+  {
+   "name": "@FreeJennie",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:03Z"
+  },
+  {
+   "name": "ALIILAPRO/MTProtoProxy",
+   "type": "repo",
+   "ok": true,
+   "links": 322,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:03Z"
+  },
+  {
+   "name": "@FluxVPNSup",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:03Z"
+  },
+  {
+   "name": "AlexMelanFromRingo/tg-proxy",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "AnnenkovLabs/girl-agent",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Argh94/Proxy-List",
+   "type": "repo",
+   "ok": true,
+   "links": 356,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Argh94/telegram-proxy-scraper",
+   "type": "repo",
+   "ok": true,
+   "links": 669,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Au1rxx/free-ssr-v2ray",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Chistovik92/HydraVPN",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "BomBilka1/tgwsproxy",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Chumbayoumba/free-telegram-proxy-russia-2026",
+   "type": "repo",
+   "ok": true,
+   "links": 20,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Chumbayoumba/free-mtproto-proxy",
+   "type": "repo",
+   "ok": true,
+   "links": 30,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "@vpnprosub",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "@v2rayngte",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "ERITEK/The-VPS-of-Eli",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Dushnilin/tachyon-ui",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Daigren/tg-ws-proxy-android",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "DepMSK37/proxy-list",
+   "type": "repo",
+   "ok": true,
+   "links": 48,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "@v2raytun0",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "ErfanBahramali/tping",
+   "type": "repo",
+   "ok": true,
+   "links": 4,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Egor051/vpnbot",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Flowseal/tg-ws-proxy",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "FLAT447/v2ray-lists",
+   "type": "repo",
+   "ok": true,
+   "links": 986,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Jolids/Zapret-Hub",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Internet-Helper/MTProto-MTProxy-Telegram",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "FunNikitos/Vlessich",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Liafanx/MTProxyL",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Liki4/subconverter-rs",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "MS-Prime-Tech-Services/Telegram-Proxy-Manager",
+   "type": "repo",
+   "ok": true,
+   "links": 3,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Mistgate/mistgate",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Nimku/Mtproxy-finder-app",
+   "type": "repo",
+   "ok": true,
+   "links": 100,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "Rainman69/MTPCH",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "SadinKai/mtproto-proxy-finder",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:04Z"
+  },
+  {
+   "name": "LoneKingCode/free-proxy-db",
+   "type": "repo",
+   "ok": true,
+   "links": 200,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "@vmessiran",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "SkyDeaD/mtproto-reality-stack",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "Shayanthn/V2ray-Tester-Pro",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "@vipvpnsia",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "SamNet-dev/MTProxyMax",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "Telegram-FZ-LLC/Telegram-Proxy",
+   "type": "repo",
+   "ok": true,
+   "links": 35,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "TelegramMessenger/MTProxy",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "SoliSpirit/SolVPN",
+   "type": "repo",
+   "ok": true,
+   "links": 403,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "Therealwh/MTProtoSERVER",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "Unknown-sir/ironpanel",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "V2RayRoot/V2Root-Marketplace",
+   "type": "repo",
+   "ok": true,
+   "links": 63,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "Vauth/mlmvpn_free",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "WireCatLabs/cli-docs",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "WireCatLabs/tg-cli",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "UzPython/telegram_proxy",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "T-r-3-M-0-L-0/Zapret2_based_by_bol-van",
+   "type": "repo",
+   "ok": true,
+   "links": 3,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "@vpnprosec",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "alex-celerius/tg-ws-proxy-ios",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "SoliSpirit/mtproto",
+   "type": "repo",
+   "ok": true,
+   "links": 4,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "alexdoesh/mtproxy",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "aneek0/heroku-mcp",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "bumbaRasch/telegram-proxy",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "avatarDD/zapret-gui",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "darkvibez456/mtproto-proxy-auto",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "deadboyccc/Burrow",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "digitalchild/easy-server-scripts",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "dpteam/AutoZapret",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "dxdyt/blog-web",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "eilvelia/pony-mtproxy",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "featherbisonunveil/tgws-proxy-1-7-3",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "foxhole-team/foxhole-guard",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "free18/v2ray",
+   "type": "repo",
+   "ok": true,
+   "links": 5,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "@AetheraVPN",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "frstrtr/p2poolBCH",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "Therealwh/MTPproxyLIST",
+   "type": "repo",
+   "ok": true,
+   "links": 855,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "freessr0/FREE-SSR",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "hamismartsystems/Hami-Telegram-Proxy",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "goth7mog/MTProxy",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "greenpandorik/tgproxy-panel",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "hardkor88/tg-ws-proxy-android-deepSeek-edition-",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "harichu/vps",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "itsproxyro/MTProxy-WEB",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "inferno1978/Chimera-Project",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "dpibreaker/mtbolt",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "janeblower/ours",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "kiineld/telemt-panel",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "liuchaowen/hugo-blog-papermod",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "linux8a/Docker-Cuba",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:05Z"
+  },
+  {
+   "name": "mateo-ki/vproxy",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "mehdi-hexing/mehdi-hexing",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "meniam/tg-cli",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "mlmvpn/mlmvpn_android",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "miaopasixx/tools-docx",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "nickan/tg-ws-proxy-linux",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "maybeknott/LumiNet",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "mreliseyyt/proxy-giver",
+   "type": "repo",
+   "ok": true,
+   "links": 22,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "@vpn_solve",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "novikovLDN/ATCbot",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "nolaxe/install-MTProxy",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "peshk0v/Zapret-Zen",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "10ium/VpnClashFaCollector",
+   "type": "repo",
+   "ok": true,
+   "links": 966,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "pohape/telegram-ru-proxy",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "ivanovkonstantin949-png/tg-ws-proxy-service",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "retroFWN/MTProto-ui",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "rxzsu/tg-ws-proxy-rust",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "rsrini7/Learnings",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "0xRadikal/Free-Telegram-Proxy",
+   "type": "repo",
+   "ok": true,
+   "links": 8686,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "slonprivacy/legal-docs",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "teamgram/tginternals",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "tgnav/tgwiki",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "phishdestroy/TgWitness",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "thekhabaroff/MTProto",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "tlgrcli/tlgr",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "vimagick/dockerfiles",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "watzon/tgmcp",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "urtaevS/scripts",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "ugDeDe/sharedd",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "whoahaow/rjsxrd",
+   "type": "repo",
+   "ok": true,
+   "links": 68,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "yzewe/mtproto-checker",
+   "type": "repo",
+   "ok": true,
+   "links": 4,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "zakky8/mtproto-proxy-pro",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "zhiyu1998/rrorange-and-friends-weekly",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "Kirillka645/KupuProxy",
+   "type": "repo",
+   "ok": true,
+   "links": 4485,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "rahgozar94725/MTProto-Checker",
+   "type": "repo",
+   "ok": true,
+   "links": 3,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "teleproxy/teleproxy",
+   "type": "repo",
+   "ok": true,
+   "links": 1,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "shiyi-log/MTProxyL",
+   "type": "repo",
+   "ok": false,
+   "links": 0,
+   "error": "no links found in files",
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "wikinikht/YADRO",
+   "type": "repo",
+   "ok": true,
+   "links": 2,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "shablin/mtproto-proxy",
+   "type": "repo",
+   "ok": true,
+   "links": 1226,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "zapret-discordyoutube/todo",
+   "type": "repo",
+   "ok": true,
+   "links": 3,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:06Z"
+  },
+  {
+   "name": "kort0881/telegram-proxy-collector",
+   "type": "repo",
+   "ok": true,
+   "links": 2359,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:07Z"
+  },
+  {
+   "name": "@vpnplusee",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:08Z"
+  },
+  {
+   "name": "@vpnstable",
+   "type": "channel",
+   "ok": true,
+   "links": 0,
+   "error": null,
+   "fetched_at": "2026-12-19T18:50:11Z"
+  }
+ ]
+}

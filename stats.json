@@ -1,0 +1,18 @@
+{
+ "generated_at": "2026-12-19T18:52:45Z",
+ "run_id": "",
+ "unique_candidates": 5108,
+ "checked": 5108,
+ "alive": 2510,
+ "alive_rate": 49.1,
+ "median_rtt_ms": 690.182272499996,
+ "tier_counts": {
+  "gold": 757,
+  "silver": 1753,
+  "bronze": 0
+ },
+ "quarantined_total": 3370,
+ "rescued_this_run": 4,
+ "sources_ok": 580,
+ "sources_total": 615
+}
